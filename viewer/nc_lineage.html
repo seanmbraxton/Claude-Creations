@@ -1,0 +1,193 @@
+<title>Noncommutative Lineage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: controls and verdict; the Hofstadter butterfly with the lineage's thetas marked; then
+   the lineage itself, one card per generation: the torus's phase lattice (each little square
+   encloses a theta-turn vortex), its counts and the remainder handed to the child. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#5a6676; --line:#d9dee6; --chip:#eef1f6;
+  --ok:#13875a; --accent:#2459c4; --path:#d11f5d; --loop:#c27c00; --wing:#2b3644;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e;
+  --ok:#3fcf8e; --accent:#6f9fff; --path:#ff5c93; --loop:#f0b033; --wing:#c9d3e0; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e;
+  --ok:#3fcf8e; --accent:#6f9fff; --path:#ff5c93; --loop:#f0b033; --wing:#c9d3e0; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1}
+h2{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:70ch;margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+canvas{display:block;width:100%;border-radius:6px;background:var(--bg)}
+#fly{aspect-ratio:1/1;cursor:crosshair;touch-action:manipulation}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:.84rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:500}
+button:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:.86rem}
+.ctl output{font-family:var(--f-mono);font-size:.84rem}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--accent);height:26px}
+.verdict{font-size:1rem;font-weight:500}
+.hint{font-size:.8rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.tile .k{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-family:var(--f-mono);font-size:.95rem;font-weight:500;overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lvl{border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.lvl canvas{aspect-ratio:1/1}
+.lvl.loop{border-color:var(--loop)}
+.lvl.rest{border-color:var(--ok)}
+.lvl .h{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.lvl .t{font-family:var(--f-mono);font-size:.95rem;font-weight:500;overflow-wrap:anywhere}
+.lvl .s{font-size:.76rem;color:var(--muted)}
+.notes{font-size:.9rem;max-width:75ch;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">two motions that don't commute · a lineage of tori · the butterfly they live in</div>
+    <h1>Noncommutative Lineage</h1>
+    <p class="lede">Each torus has two motions: a step along (succession) and a turn around (rotation). Doing them in one order or the other differs by a twist of θ of a turn, so every little loop on the torus encloses a vortex of charge θ. The parent keeps its whole turns as counts and hands its remainder to the child as the child's θ. The lineage either comes to rest, turns inward through its own opening, or goes on forever.</p>
+  </header>
+
+  <div class="card">
+    <div class="row" id="presets"></div>
+    <div class="ctl"><label for="th">θ, the twist between the two motions (slider values are thousandths, so always fractions)</label><output id="thO"></output><input type="range" id="th" min="1" max="999" step="1"></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="stats">
+      <div class="tile"><div class="k">Outcome</div><div class="v" id="sOut"></div></div>
+      <div class="tile"><div class="k">Counts brought back, level by level</div><div class="v" id="sCnt"></div></div>
+      <div class="tile"><div class="k">Bands at this θ</div><div class="v" id="sBand"></div></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>The butterfly: every θ at once</h2>
+      <canvas id="fly" aria-label="Hofstadter butterfly: theta across from 0 to 1, energy up; the lineage's thetas marked as vertical lines"></canvas>
+      <p class="hint">Across: θ from 0 to 1. Up: the energies a particle can have on that torus. At a fraction p/q they split into q bands (for even q the two middle bands touch). Pink lines mark this lineage's θ at each generation; gold marks the ones that loop. Tap anywhere to set θ there.</p>
+    </div>
+    <div class="card">
+      <h2>The lineage</h2>
+      <div class="levels" id="levels"></div>
+      <p class="hint">Each square is one torus opened flat as a lattice. A cell's colour is the phase it picks up from the twist: θ × (steps along) × (steps around). A fraction p/q repeats every q cells. An irrational never repeats.</p>
+    </div>
+  </div>
+
+  <section class="card notes">
+    <h2>What to look for</h2>
+    <ul>
+      <li><b>Fractions come to rest.</b> Each level hands down a smaller remainder until it's exactly zero: the neutral child, with no twist left. The counts along the way are the continued fraction of θ.</li>
+      <li><b>Square-root irrationals turn inward.</b> The remainder comes back to an earlier θ, so the lineage closes on itself: golden ratio after 1 level, √3 − 1 after 2, √7 − 2 after 4.</li>
+      <li><b>π and e go on forever.</b> They neither rest nor return.</li>
+      <li><b>The butterfly is the same story as a picture.</b> Its big wings sit at simple fractions and its smaller copies nest toward complicated ones, following the same climb θ → remainder of 1/θ. Zooming into a smaller wing is moving one generation down the lineage.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const TAU=Math.PI*2,$=id=>document.getElementById(id),QMAX=42,DEPTH=24;
+const PRESETS=[["2/3",{p:2,q:3}],["5/13",{p:5,q:13}],["7/11",{p:7,q:11}],["1/7",{p:1,q:7}],["golden",{x:(Math.sqrt(5)-1)/2}],["√2 − 1",{x:Math.SQRT2-1}],["√3 − 1",{x:Math.sqrt(3)-1}],["√7 − 2",{x:Math.sqrt(7)-2}],["π − 3",{x:Math.PI-3}],["e − 2",{x:Math.E-2}]];
+let S={th:{p:2,q:3},preset:0},C={},L=null,flyCache=null;
+function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","ok","accent","path","loop","wing"])C[c]=cs.getPropertyValue("--"+c).trim();}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const val=t=>t.x!==undefined?t.x:t.p/t.q;
+const show=t=>t.x!==undefined?t.x.toFixed(4):(t.p===0?"0":`${t.p}/${t.q}`);
+
+/* the climb: exact for fractions, floating for irrationals with loop detection */
+function climb(t){const thetas=[t],counts=[],seen=[];let cur=t;
+  const maxD=t.x===undefined?DEPTH:13;            /* floating remainders lose accuracy fast; stop while the counts are still exact */
+  for(let d=0;d<maxD;d++){
+    if(cur.x===undefined&&cur.p===0)return {outcome:"rest",thetas,counts};
+    if(cur.x!==undefined&&Math.abs(cur.x)<1e-9)return {outcome:"rest",thetas,counts};
+    for(let i=0;i<seen.length;i++){const a=seen[i];const same=cur.x===undefined?(a.p===cur.p&&a.q===cur.q):Math.abs(a.x-cur.x)<1e-7;
+      if(same)return {outcome:"inward",loopStart:i,loopLen:seen.length-i,thetas,counts};}
+    seen.push(cur);
+    if(cur.x===undefined){const n=Math.floor(cur.q/cur.p),r=cur.q%cur.p;counts.push(n);cur=r===0?{p:0,q:1}:{p:r,q:cur.p};}
+    else{const inv=1/cur.x,n=Math.floor(inv);counts.push(n);cur={x:inv-n};}
+    thetas.push(cur);}
+  return {outcome:"onward",thetas,counts};}
+
+/* the butterfly: for p/q, E is allowed iff |trace of the transfer matrix at phase pi/2q| <= 4 */
+function trace(p,q,E){const nu=Math.PI/(2*q);let a=1,b=0,c=0,d=1;
+  for(let n=0;n<q;n++){const v=E-2*Math.cos(TAU*p*n/q+nu),na=v*a-c,nb=v*b-d;c=a;d=b;a=na;b=nb;}return a+d;}
+function geom(){const cv=$("fly"),r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2.5);return {cv,dpr,w:r.width,h:r.height,ml:22,mb:16,mt:6,mr:6};}
+function buildFly(){const g=geom();flyCache=document.createElement("canvas");flyCache.width=Math.round(g.w*g.dpr);flyCache.height=Math.round(g.h*g.dpr);
+  const ctx=flyCache.getContext("2d");ctx.setTransform(g.dpr,0,0,g.dpr,0,0);const W=g.w-g.ml-g.mr,H=g.h-g.mt-g.mb,rows=Math.round(H*1.5);
+  const X=t=>g.ml+t*W,Y=E=>g.mt+(1-(E+4)/8)*H;
+  ctx.fillStyle=C.wing;
+  for(let q=1;q<=QMAX;q++)for(let p=1;p<q;p++){if(gcd(p,q)!==1)continue;const x=X(p/q),wpx=Math.max(1,W/(QMAX*2.2));let inside=false,start=0;
+    for(let k=0;k<=rows;k++){const E=-4+8*k/rows,ok=Math.abs(trace(p,q,E))<=4;
+      if(ok&&!inside){inside=true;start=E;}if((!ok||k===rows)&&inside){inside=false;ctx.globalAlpha=Math.max(.35,1-q/QMAX*0.6);ctx.fillRect(x-wpx/2,Y(E),wpx,Math.max(.8,Y(start)-Y(E)));}}}
+  ctx.globalAlpha=1;ctx.strokeStyle=C.line;ctx.strokeRect(g.ml,g.mt,W,H);
+  ctx.fillStyle=C.muted;ctx.font="10px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="center";ctx.textBaseline="top";
+  for(const [t,l] of [[0,"0"],[1/3,"1/3"],[.5,"1/2"],[2/3,"2/3"],[1,"1"]])ctx.fillText(l,X(t),g.mt+H+3);
+  ctx.textAlign="right";ctx.textBaseline="middle";for(const E of [-4,0,4])ctx.fillText(String(E),g.ml-4,Y(E));}
+function drawFly(){const g=geom();if(g.cv.width!==Math.round(g.w*g.dpr)||!flyCache){g.cv.width=Math.round(g.w*g.dpr);g.cv.height=Math.round(g.h*g.dpr);buildFly();}
+  const ctx=g.cv.getContext("2d");ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,g.cv.width,g.cv.height);ctx.drawImage(flyCache,0,0);ctx.setTransform(g.dpr,0,0,g.dpr,0,0);
+  const W=g.w-g.ml-g.mr,H=g.h-g.mt-g.mb;
+  L.thetas.forEach((t,i)=>{const v=val(t);if(v<=0||v>=1)return;const inLoop=L.outcome==="inward"&&i>=L.loopStart;
+    ctx.strokeStyle=inLoop?C.loop:C.path;ctx.globalAlpha=i===0?1:Math.max(.35,1-i*0.12);ctx.lineWidth=i===0?2.2:1.4;ctx.beginPath();ctx.moveTo(g.ml+v*W,g.mt);ctx.lineTo(g.ml+v*W,g.mt+H);ctx.stroke();
+    if(i<8){ctx.fillStyle=ctx.strokeStyle;ctx.font="500 10px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="center";ctx.textBaseline="top";ctx.fillText(String(i),g.ml+v*W,g.mt+2+(i%2)*11);}});
+  ctx.globalAlpha=1;}
+
+function hsl(h,s,l){const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1));};return `rgb(${Math.round(f(0)*255)},${Math.round(f(8)*255)},${Math.round(f(4)*255)})`;}
+function drawLattice(cv,t){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=r.width;if(w<2)return;cv.width=Math.round(w*dpr);cv.height=cv.width;
+  const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const N=21,c=w/N,dark=document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const v=val(t);if(v===0){ctx.fillStyle=dark?"#3a434f":"#cfd6df";ctx.fillRect(0,0,w,w);ctx.fillStyle=C.ok;ctx.font="500 11px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("no twist: at rest",w/2,w/2);return;}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const ph=t.x===undefined?((t.p*x*y)%t.q)/t.q:((v*x*y)%1);ctx.fillStyle=hsl(ph,dark?.6:.66,dark?.45:.6);ctx.fillRect(x*c,(N-1-y)*c,c+.5,c+.5);}
+  if(t.x===undefined&&t.q<=N){ctx.strokeStyle=C.ink;ctx.globalAlpha=.55;ctx.lineWidth=1.5;ctx.strokeRect(0.75,w-t.q*c+.75,t.q*c-1.5,t.q*c-1.5);ctx.globalAlpha=1;}}
+
+function update(){L=climb(S.th);const v=val(S.th);
+  $("thO").textContent=S.preset>=0?PRESETS[S.preset][0]+(S.th.x!==undefined?` ≈ ${v.toFixed(4)}`:""):show(S.th);
+  [...$("presets").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===S.preset));
+  const n=L.counts.length;
+  $("sOut").textContent=L.outcome==="rest"?`rests after ${n}`:L.outcome==="inward"?`turns inward, loop of ${L.loopLen}`:`onward (${n}+ levels)`;
+  $("sCnt").textContent=L.counts.slice(0,12).join(", ")+(L.counts.length>12||L.outcome!=="rest"?", …":"");
+  $("sBand").textContent=S.th.x===undefined?(S.th.q%2?`${S.th.q} bands`:`${S.th.q} bands (middle two touch)`):"a Cantor set: no bands, only gaps";
+  $("verdict").innerHTML=L.outcome==="rest"?`<span style="color:var(--ok)">Comes to rest.</span> After ${n} generation${n>1?"s":""} the remainder is exactly zero: a neutral child with no twist.`
+    :L.outcome==="inward"?`<span style="color:var(--loop)">Turns inward through its own opening.</span> Generation ${L.loopStart+L.loopLen} has the same θ as generation ${L.loopStart}, so the lineage closes on itself in a loop of ${L.loopLen}.`
+    :`<span style="color:var(--path)">Goes on.</span> In ${n} generations (as far as ordinary precision can follow it) it neither rests nor returns to an earlier θ.`;
+  const el=$("levels");el.innerHTML="";
+  L.thetas.slice(0,14).forEach((t,i)=>{const d=document.createElement("div");const isRest=val(t)===0,inLoop=L.outcome==="inward"&&i>=L.loopStart&&i<L.loopStart+L.loopLen;
+    d.className="lvl"+(isRest?" rest":"")+(inLoop?" loop":"");
+    const back=L.outcome==="inward"&&i===L.loopStart+L.loopLen-1?` · next returns to generation ${L.loopStart}`:"";
+    d.innerHTML=`<div class="h">generation ${i}${isRest?" · neutral":""}${inLoop?" · loop":""}</div><canvas></canvas><div class="t">θ = ${show(t)}</div><div class="s">${i<L.counts.length?`keeps ${L.counts[i]} whole turn${L.counts[i]>1?"s":""}, hands down the remainder${back}`:isRest?"nothing left to hand down":"…"}</div>`;
+    el.appendChild(d);requestAnimationFrame(()=>drawLattice(d.querySelector("canvas"),t));});
+  drawFly();}
+PRESETS.forEach(([name,t],i)=>{const b=document.createElement("button");b.textContent=name;b.addEventListener("click",()=>{S.th=t;S.preset=i;if(t.x===undefined)$("th").value=Math.round(t.p/t.q*1000);update();});$("presets").appendChild(b);});
+$("th").addEventListener("input",e=>{const k=+e.target.value,g=gcd(k,1000);S.th={p:k/g,q:1000/g};S.preset=-1;update();});
+$("fly").addEventListener("click",e=>{const g=geom(),r=e.currentTarget.getBoundingClientRect(),t=(e.clientX-r.left-g.ml)/(g.w-g.ml-g.mr);if(t<=0||t>=1)return;
+  let best=null;for(let q=1;q<=QMAX;q++){const p=Math.round(t*q);if(p<=0||p>=q||gcd(p,q)!==1)continue;const d=Math.abs(p/q-t);if(!best||d<best.d-1e-12)best={p,q,d};}   // snap to the nearest simple fraction
+  if(best&&best.d<0.004){S.th={p:best.p,q:best.q};$("th").value=Math.round(best.p/best.q*1000);}else{const k=Math.round(t*1000),gg=gcd(k,1000);S.th={p:k/gg,q:1000/gg};$("th").value=k;}
+  S.preset=-1;update();});
+window.__L=()=>L;window.__set=o=>{Object.assign(S,o);update();return L;};
+readColors();
+const onTheme=()=>{readColors();flyCache=null;update();},mq=matchMedia("(prefers-color-scheme: dark)");
+mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{flyCache=null;if(L)update();},150);}).observe($("fly"));
+$("th").value=667;update();
+})();
+</script>

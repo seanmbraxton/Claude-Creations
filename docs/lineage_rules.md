@@ -141,3 +141,12 @@ Stern-Brocot / Euclid path. Rationals end in their Ford (resting) circle after f
 generations; irrationals never do. Checked: hyperbolic distance to the resting circle does NOT
 track the superposed-pairing generation counts (correlation 0.10), so the disk shows the single
 path only.
+
+## Draft 9: a lineage of noncommutative tori (torus_count/nc_lineage.py, viewer/nc_lineage.html)
+
+Each torus has shift X (succession, toroidal) and clock Z (rotation, poloidal) with
+ZX = e^{2 pi i theta} XZ: every elementary loop encloses a theta-turn vortex. The parent keeps
+floor(1/theta) whole turns (counts) and hands the remainder frac(1/theta) to the child as its
+theta. Fractions rest (neutral child); quadratic irrationals turn inward (golden loop 1, sqrt3-1
+loop 2, sqrt7-2 loop 4); pi and e go onward. The Hofstadter butterfly shows every theta at once:
+q bands at p/q (|tr T_q(E)| <= 4 at phase pi/2q, checked against 1600 eigenvalues).
