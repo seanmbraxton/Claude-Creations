@@ -40,6 +40,13 @@ below resolution, unresolved in the time given, balanced as far as can be told, 
 either way. Where earlier stations below still write 0 or zero (the horn ε, nets to zero, around
 0), read them that way.
 
+**No certainty either (owner).** By the very nature of difference, claiming anything with
+certainty excludes the rules of certainty: a certain claim asserts that the claim and what it
+describes are the same, and sameness is never certified. Uncertainty can be seen (it is a
+difference); certainty cannot. This applies to itself: it is held as seen so far, not as
+certain. Claude's earlier "certainty about the present condition" (that change is present while
+anything is remembered) is withdrawn in that form: it is what is seen while seeing, not certain.
+
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
@@ -158,7 +165,7 @@ Place, Ring Relations, Relation Field.
   takes that as its form; it has not been tested as a rule.
 - Change as the condition of the edge (second session, owner's words): we cannot know what the
   next moment holds, but it has the capacity to change, otherwise it could neither be remembered
-  nor forgotten. Not a promise about the future, a reading of the present: while anything is
+  nor forgotten. Not a promise about the future, a reading of the present, held as seen and not as certain: while anything is
   remembered or forgotten, change is there. An end of change would be perfect sameness, which
   finite time can never certify, so it could never be remembered (not: it never happens).
 - Ends need beginnings (owner): to know an end you need change to measure it by, and to know it
