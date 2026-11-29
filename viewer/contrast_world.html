@@ -1,0 +1,154 @@
+<title>Contrast World</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: the flowing world leads (two quantities as colour, declared contrast as light lines, held
+   rules as solid lines); controls and counts beside it, with the history of how much holds. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#5a6676; --line:#d9dee6; --chip:#eef1f6; --accent:#2459c4;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e; --accent:#6f9fff; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e; --accent:#6f9fff; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1}
+h2{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:72ch;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+canvas{display:block;width:100%;border-radius:6px;background:#000}
+#world{aspect-ratio:4/3;image-rendering:auto}
+#held{height:90px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:.84rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:500}
+button.primary{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:500}
+button:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:.86rem}
+.ctl output{font-family:var(--f-mono);font-size:.84rem}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--accent);height:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.tile .k{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-family:var(--f-mono);font-size:1.05rem;font-weight:500}
+.hint{font-size:.8rem;color:var(--muted)}
+.notes{font-size:.9rem;max-width:75ch;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">no rules placed · contrast declares them · persistence lets them hold</div>
+    <h1>Contrast World</h1>
+    <p class="lede">A continuous world of two quantities (warm and cool), stirred by drifting eddies, spreading, and fed by moving sources. Nothing here is a rule to begin with. Wherever the contrast between neighbouring places exceeds the measurer's resolution ε, a declaration is made: a faint line. A declaration that keeps being made, moment after moment, holds and becomes a rule: a solid line. With feedback on, held rules push back on the world and slow what flows across them.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <canvas id="world" aria-label="The flowing world: warm and cool quantities as colour, faint lines where contrast is declared, solid lines where declarations have held"></canvas>
+      <p class="hint">Colour: how much of each quantity is present. Faint light lines: contrast declared right now. Solid lines: declarations that have held long enough to count as rules.</p>
+    </div>
+    <div class="card">
+      <div class="row"><button class="primary" id="run">❚❚ Pause</button><button id="fb" aria-pressed="false">Feedback off</button><button id="reset">Start over</button></div>
+      <div class="ctl"><label for="eps">ε, the measurer's resolution</label><output id="epsO"></output><input type="range" id="eps" min="0.005" max="0.15" step="0.005"></div>
+      <div class="ctl"><label for="stir">stirring</label><output id="stirO"></output><input type="range" id="stir" min="0" max="2" step="0.05"></div>
+      <div class="ctl"><label for="diff">spreading</label><output id="diffO"></output><input type="range" id="diff" min="0" max="0.24" step="0.01"></div>
+      <div class="ctl"><label for="hold">how long a declaration must last to hold</label><output id="holdO"></output><input type="range" id="hold" min="5" max="120" step="5"></div>
+      <div class="stats">
+        <div class="tile"><div class="k">Declared now</div><div class="v" id="sDecl"></div></div>
+        <div class="tile"><div class="k">Held as rules</div><div class="v" id="sHeld"></div></div>
+        <div class="tile"><div class="k">Held share of declared</div><div class="v" id="sRatio"></div></div>
+      </div>
+      <h2>How much holds, over time</h2>
+      <canvas id="held" aria-label="Share of the world held as rules over time"></canvas>
+    </div>
+  </div>
+
+  <section class="card notes">
+    <h2>What to watch</h2>
+    <ul>
+      <li><b>ε sets what exists for the measurer.</b> Fine resolution declares contrast almost everywhere, fleeting and restless. Coarse resolution declares only the sharpest fronts.</li>
+      <li><b>Holding is persistence.</b> Most declarations flicker and vanish as the world flows. A few keep being made in the same place: those are the rules the world reveals.</li>
+      <li><b>Stirring against spreading.</b> Strong stirring keeps everything moving, so declarations rarely stay in one place long enough to hold. Strong spreading smooths the world until there is less to declare.</li>
+      <li><b>Feedback turns it inside out again.</b> With feedback on, a rule that holds slows the flow across itself, so it sharpens its own contrast and keeps itself alive. The measured begins to shape the measure.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),NX=128,NY=96,N=NX*NY;
+let S={eps:0.04,stir:1,diff:0.08,hold:40,fb:false},C={},A,B,A2,B2,P,ux,uy,t=0,running=true,hist=[];
+let seed=5;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+let vort=[],src=[];
+function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","accent"])C[c]=cs.getPropertyValue("--"+c).trim();}
+function reset(){seed=5;A=new Float32Array(N);B=new Float32Array(N);A2=new Float32Array(N);B2=new Float32Array(N);P=new Float32Array(N);ux=new Float32Array(N);uy=new Float32Array(N);t=0;hist=[];
+  vort=Array.from({length:6},(_,i)=>({x:rnd()*NX,y:rnd()*NY,g:(i%2?1:-1)*(0.6+rnd()*0.8),ph:rnd()*6.28,r:8+rnd()*14}));
+  src=Array.from({length:4},(_,i)=>({kind:i%2,ph:rnd()*6.28,rx:0.25+rnd()*0.2,ry:0.2+rnd()*0.2,sp:0.6+rnd()*0.6}));
+  for(let i=0;i<N;i++){A[i]=rnd()*0.1;B[i]=rnd()*0.1;}}
+const id=(x,y)=>((y+NY)%NY)*NX+((x+NX)%NX);
+function velocity(){for(const v of vort){v.x=(v.x+0.08*Math.cos(t*0.004+v.ph)+NX)%NX;v.y=(v.y+0.08*Math.sin(t*0.005+v.ph)+NY)%NY;}
+  for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){let vx=0,vy=0;for(const v of vort){let dx=x-v.x,dy=y-v.y;dx-=NX*Math.round(dx/NX);dy-=NY*Math.round(dy/NY);const r2=dx*dx+dy*dy+v.r*v.r;vx+=-v.g*dy*v.r/r2;vy+=v.g*dx*v.r/r2;}
+    const i=y*NX+x,block=S.fb?1-0.9*Math.min(1,P[i]/S.hold):1;ux[i]=vx*S.stir*block;uy[i]=vy*S.stir*block;}}
+function sample(F,x,y){const x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0;return F[id(x0,y0)]*(1-fx)*(1-fy)+F[id(x0+1,y0)]*fx*(1-fy)+F[id(x0,y0+1)]*(1-fx)*fy+F[id(x0+1,y0+1)]*fx*fy;}
+function step(){t++;velocity();
+  for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=y*NX+x;A2[i]=sample(A,x-ux[i],y-uy[i]);B2[i]=sample(B,x-ux[i],y-uy[i]);}
+  // spreading, slowed across held rules when feedback is on
+  for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=y*NX+x,perm=S.fb?1-0.95*Math.min(1,P[i]/S.hold):1,d=S.diff*perm;
+    A[i]=A2[i]+d*(A2[id(x+1,y)]+A2[id(x-1,y)]+A2[id(x,y+1)]+A2[id(x,y-1)]-4*A2[i]);B[i]=B2[i]+d*(B2[id(x+1,y)]+B2[id(x-1,y)]+B2[id(x,y+1)]+B2[id(x,y-1)]-4*B2[i]);
+    A[i]*=0.997;B[i]*=0.997;}
+  for(const s of src){const cx=NX*(0.5+s.rx*Math.cos(t*0.006*s.sp+s.ph)),cy=NY*(0.5+s.ry*Math.sin(t*0.008*s.sp+s.ph)),F=s.kind?B:A;
+    for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const r2=dx*dx+dy*dy;if(r2<=9){const i=id(Math.round(cx)+dx,Math.round(cy)+dy);F[i]=Math.min(1,F[i]+0.06*(1-r2/10));}}}
+  // declarations: contrast between neighbours above eps; persistence builds where they keep being made
+  let decl=0,held=0;
+  for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const i=y*NX+x,ca=Math.hypot(A[id(x+1,y)]-A[id(x-1,y)],A[id(x,y+1)]-A[id(x,y-1)]),cb=Math.hypot(B[id(x+1,y)]-B[id(x-1,y)],B[id(x,y+1)]-B[id(x,y-1)]),c=Math.max(ca,cb)/2;
+    if(c>S.eps){P[i]=Math.min(S.hold*3,P[i]+1);decl++;}else P[i]=Math.max(0,P[i]-1.5);if(P[i]>=S.hold)held++;}
+  if(t%4===0){hist.push(held/N);if(hist.length>400)hist.shift();}
+  return {decl,held};}
+const off=document.createElement("canvas");off.width=NX;off.height=NY;
+let lastStats={decl:0,held:0};
+function draw(){const cv=$("world"),r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);}
+  const oc=off.getContext("2d"),img=oc.createImageData(NX,NY),d=img.data;
+  for(let i=0;i<N;i++){const a=Math.min(1,A[i]*1.6),b=Math.min(1,B[i]*1.6),p=P[i]/S.hold;
+    let rr=18+230*a+40*b,gg=20+90*a+120*b,bb=30+40*a+230*b;
+    if(p>=1){rr=gg=bb=250;}else if(p>0.05){const f=0.15+0.45*p;rr+=(255-rr)*f;gg+=(255-gg)*f;bb+=(255-bb)*f;}
+    d[i*4]=rr;d[i*4+1]=gg;d[i*4+2]=bb;d[i*4+3]=255;}
+  oc.putImageData(img,0,0);const ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,cv.width,cv.height);
+  // held share history
+  const hc=$("held"),hr=hc.getBoundingClientRect();hc.width=Math.round(hr.width*dpr);hc.height=Math.round(hr.height*dpr);const h=hc.getContext("2d");h.setTransform(dpr,0,0,dpr,0,0);
+  if(hist.length>1){const mx=Math.max(0.01,...hist)*1.2,X=i=>4+(hr.width-8)*i/(hist.length-1),Y=v=>hr.height-6-(hr.height-12)*v/mx;h.strokeStyle=C.accent;h.lineWidth=2;h.beginPath();hist.forEach((v,i)=>i?h.lineTo(X(i),Y(v)):h.moveTo(X(i),Y(v)));h.stroke();
+    h.fillStyle=C.muted;h.font="10px "+getComputedStyle(document.body).fontFamily;h.fillText(`${(mx*100).toFixed(1)}% of the world`,6,12);}
+  $("sDecl").textContent=(lastStats.decl/N*100).toFixed(1)+"%";$("sHeld").textContent=(lastStats.held/N*100).toFixed(1)+"%";$("sRatio").textContent=lastStats.decl?(lastStats.held/lastStats.decl*100).toFixed(0)+"%":"—";
+  for(const k of ["eps","stir","diff","hold"])$(k+"O").textContent=k==="hold"?S.hold+" steps":(+S[k]).toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+  $("fb").textContent=S.fb?"Feedback on":"Feedback off";$("fb").setAttribute("aria-pressed",S.fb);}
+function loop(){if(running){for(let k=0;k<2;k++)lastStats=step();draw();}requestAnimationFrame(loop);}
+$("run").addEventListener("click",()=>{running=!running;$("run").textContent=running?"❚❚ Pause":"▶ Run";});
+$("fb").addEventListener("click",()=>{S.fb=!S.fb;draw();});
+$("reset").addEventListener("click",()=>{reset();draw();});
+for(const k of ["eps","stir","diff","hold"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;draw();});
+window.__world={run:(n,o)=>{if(o)Object.assign(S,o);let s;for(let i=0;i<n;i++)s=step();lastStats=s;draw();
+  let lifeSum=0,c=0;for(let i=0;i<N;i++)if(P[i]>=S.hold){lifeSum++;}return {declared:+(s.decl/N).toFixed(4),held:+(s.held/N).toFixed(4)};},reset:()=>reset()};
+readColors();
+const onTheme=()=>{readColors();draw();},mq=matchMedia("(prefers-color-scheme: dark)");
+mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+for(const k of ["eps","stir","diff","hold"])$(k).value=S[k];
+reset();draw();requestAnimationFrame(loop);
+})();
+</script>
