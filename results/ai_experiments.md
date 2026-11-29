@@ -164,3 +164,26 @@ Findings:
   does little, and a whole-step basin (effectively discrete) hurts. Fuzzy beats discrete.
 - Unresolved: prime 17 gets stuck on a wrong ring in training (an optimisation problem; more
   seeds or steps untested).
+
+## G. What winding did each ring learn? (`winding_diag.py`)
+
+Primes 13 and 17 only, trained with returns, three random starts. For factors 2-9, the learned
+turn in ring steps, compared with the true step count (discrete log). m = best multiplier with
+learned = m x true (mod p-1).
+
+| start | prime | accuracy at 20-24 | learned winding | reading |
+|---|---|---|---|---|
+| 2 | 13 | 1.000 | m = 1, exact whole steps (2->1, 3->4, 4->2, ...) | true ring |
+| 0 | 13 | 0.000 | m = 11 (= -1, reversed) but every turn +0.62 of a step | fractional winding: a seam that accumulates |
+| 1 | 13 | 0.209 | m = 4, all turns near multiples of 4 | sub-ring of 3 positions (wrong winding) |
+| 0 | 17 | 0.106 | m = 10 (shares 2 with 16), off by 0.8 step | wrong + fractional |
+| 1 | 17 | 0.400 | no clean fit (2 steps off) | no ring |
+| 2 | 17 | 0.128 | m = 2 (shares 2 with 16), 3.5 steps off | wrong + fractional |
+
+Findings (support the user's hypothesis that winding angle is the issue):
+- Success = whole-step turns with a multiplier coprime to p-1 (a true generator of the ring).
+- Two failure kinds: (a) a multiplier sharing a factor with p-1 -> the model lives on a smaller
+  loop (sub-ring); (b) a fractional offset on every turn -> a residual winding that accumulates
+  with length (a seam that never closes).
+- Which ring is learned depends on the random start; 17 (ring of 16 = 2^4, many nested sub-rings)
+  never found a clean ring in three starts.
