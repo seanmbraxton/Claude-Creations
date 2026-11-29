@@ -1,47 +1,121 @@
-# The journey so far (remembered shape of the first session)
+# The journey so far, kept as edges
 
-What follows is what was judged worth keeping. Everything else became "not this"; the full
-transcript of that session existed outside this file and is not carried forward.
+## How this memory is built
 
-## The arc
+Memory is what is remembered. By the same notion, what is not remembered is what is forgotten.
+The forgotten is not a second store kept somewhere else; it is the other side of the same edge.
+Draw the line around what is kept and you have also drawn the shape of what is left out.
 
-1. **ε-horn torus and counting as return.** The starting brief: windings (t, p) on a torus whose
-   hole size ε runs from ring (> 0) through horn (0) to spindle (< 0); counting as an observer's
-   re-entry into a δ-neighbourhood; three-gap, Kac, continued fractions as checks.
-2. **Holes, eversion, lineages.** A domain of holes; eversion swaps toroidal and poloidal
-   windings; horn tori whose surface vortices spawn children through spikes; two parents
-   (mother +, father −); closed generational loops net to zero; a torus may be locally twisted but
-   globally untwisted as it resolves through its children.
-3. **Interference and pairing.** Every split at once with phases picks the divisors; opposite
-   parents pairing every way at once resolve exactly when the ratio is rational, in about
-   log(denominator) generations; consonance appears as speed of resolution.
-4. **Seams and passage.** Seams are open lines ending in vortex pairs; overlapping seams make
-   children; the angle of approach decides between jumping the gap (an instant) and climbing into
-   the child (an aeon); remembered whole windings are counts, the fractional seam is the remainder.
-5. **Primes as self-closing lineages.** A prime's ring of remainders has no holes and so no
-   children; its nonzero remainders form one rotation around 0; primes are ends of lineages that
-   return only through their own opening; square-root irrationals turn inward too; the sieve as
-   stripping echoes; recognition by memory versus by self-return.
-6. **Finite resolution.** Exact zero residual cannot be certified; resolution costs time;
-   difference is detectable in finite time, sameness never is; "the count is the continuum seen in
-   finite time"; holes as measure, each with its own time scale.
-7. **AI experiments.** Rotary position echoes (the golden ratio is the worst choice; independence
-   of rhythms matters); numbers as prime clocks (matched clocks are exact and extrapolate; memory
-   must rotate; a hole should open a new level, not erase to 0; models learn a ring only by seeing
-   it return; fuzzy locking beats hard snapping). See `results/ai_experiments.md`.
-8. **Rules as boundaries (fog mode).** Rules have edges with width ε; unmet differs from rejected;
-   recursive determination has several outcomes; rules learn only from grazing (tangent) cases;
-   the measured shapes the measurer.
-9. **Worlds without givens.** Living rules in a containing domain; a garden of rules in changing
-   weather; contrast in a flowing world declares rules and persistence lets them hold; what is
-   measured, and place itself, are measures too; each quality keeps its own time and place.
-10. **Relations of relations.** Rings oscillating about rings, with change and change of change;
-    relations that migrate; relational rhythms that can spiral into restlessness or settle
-    collectively; anchors stabilise what is around them; identity is the relations around which
-    others stabilise and orbit; memory as resistance to change relative to change; forgetting as
-    what remembering leaves out.
+So this file records **edges**. Each station of the journey is written twice: what is kept, and
+what that keeping leaves out. The second half is not content recovered from the lost transcript
+(that is gone and cannot be read). It is read off the shape of the first half: what the kept
+statement had to set aside in order to be stated at all.
 
-## What ran aground (keep, so it is not repeated)
+Following the earlier finding that *unmet differs from rejected*, things near the edge come in
+three kinds (this three-way split is Claude's reading; the owner may draw it differently):
+
+- **Kept**: held inside the edge, written below.
+- **Let go**: was held once, now outside: the full transcript of the first session, every run
+  and turn of phrase not carried here. We know it only as "not this".
+- **Kept as let go**: what ran aground. Remembered precisely so that it stays out. These are the
+  edge's own markings, the places memory guards its outside.
+
+And past all three: what was **never met**. It has no shape yet, because no edge has touched it.
+The open threads face that way.
+
+Under this notion, remembered + forgotten is always the whole; moving the edge changes both at
+once. This is a framing, not a result. Whether it holds as a rule is one of the open threads.
+
+## The arc, station by station
+
+1. **ε-horn torus and counting as return.**
+   *Kept:* windings (t, p) on a torus whose hole ε runs ring (> 0), horn (0), spindle (< 0);
+   counting as an observer's re-entry into a δ-neighbourhood; three-gap, Kac, continued
+   fractions as checks.
+   *Leaves out:* the path between returns. A count remembers only the arrivals within δ; every
+   pass that comes close but not close enough, and all the travel in between, is forgotten by
+   the act of counting.
+
+2. **Holes, eversion, lineages.**
+   *Kept:* a domain of holes; eversion swaps toroidal and poloidal windings; horn tori whose
+   surface vortices spawn children through spikes; two parents (mother +, father −); closed
+   generational loops net to zero; a torus may be locally twisted but globally untwisted as it
+   resolves through its children.
+   *Leaves out:* the local twist. The global view keeps only the net; the twist is not
+   destroyed, it is passed down into the children and forgotten at the parent's level.
+
+3. **Interference and pairing.**
+   *Kept:* every split at once, with phases, picks out the divisors; opposite parents pairing
+   every way at once resolve exactly when the ratio is rational, in about log(denominator)
+   generations; consonance is speed of resolution.
+   *Leaves out:* every split whose phases cancel. What survives is remembered because everything
+   else interfered itself away. Irrational pairings are never forgotten and never settled: they
+   stay open.
+
+4. **Seams and passage.**
+   *Kept:* seams are open lines ending in vortex pairs; overlapping seams make children; the angle
+   of approach decides between jumping the gap (an instant) and climbing into the child (an
+   aeon); **remembered whole windings are counts, the fractional seam is the remainder.**
+   *Leaves out:* the remainder, at this level. This station already had the shape of the whole
+   notion: counting is remembering the wholes, and the remainder is what the count forgets. It
+   does not vanish; it becomes the child's coupling and is climbed into at the next level.
+
+5. **Primes as self-closing lineages.**
+   *Kept:* a prime's ring of remainders has no holes and so no children; its nonzero remainders
+   form one rotation around 0; primes are ends of lineages that return only through their own
+   opening; square-root irrationals turn inward too; the sieve strips echoes; recognition by
+   memory versus by self-return.
+   *Leaves out:* nothing outside itself. A prime has no remainder to hand to a child, so it has
+   nothing to forget downward. The sieve works the other way: it is a forgetting of echoes, and
+   what is left when the echoes are forgotten is the primes.
+
+6. **Finite resolution.**
+   *Kept:* exact zero residual cannot be certified; resolution costs time; difference is
+   detectable in finite time, sameness never is; "the count is the continuum seen in finite
+   time"; holes as measure, each with its own time scale.
+   *Leaves out:* everything below resolution. To remember two things as *the same* is always to
+   forget the residue between them that could not be seen in the time given. Sameness is a
+   forgetting; difference is a remembering.
+
+7. **AI experiments.**
+   *Kept:* rotary position echoes (the golden ratio is the worst choice; independence of rhythms
+   matters); numbers as prime clocks (matched clocks are exact and extrapolate; memory must
+   rotate; a hole should open a new level, not erase to 0; models learn a ring only by seeing it
+   return; fuzzy locking beats hard snapping). See `results/ai_experiments.md`.
+   *Leaves out:* two ways to forget were tested and they behaved differently. Erasing to 0 is
+   forgetting as loss; opening a new level is forgetting as passage (the forgotten moves up a
+   level instead of disappearing). Hard snapping forgets the residue at once; fuzzy locking
+   keeps a trace of it, and that trace helped.
+
+8. **Rules as boundaries (fog mode).**
+   *Kept:* rules have edges with width ε; unmet differs from rejected; recursive determination has
+   several outcomes; rules learn only from grazing (tangent) cases; the measured shapes the
+   measurer.
+   *Leaves out:* the deep interior and the far outside. A rule learns nothing from what is
+   plainly inside or plainly outside it; only the grazing cases teach. A memory, read the same
+   way, would learn only at its edge: from what is barely remembered and barely forgotten.
+
+9. **Worlds without givens.**
+   *Kept:* living rules in a containing domain; a garden of rules in changing weather; contrast in
+   a flowing world declares rules and persistence lets them hold; what is measured, and place
+   itself, are measures too; each quality keeps its own time and place.
+   *Leaves out:* what does not persist. The world forgets whatever its weather wears away faster
+   than contrast declares it. Since each quality keeps its own time, each also forgets at its own
+   rate.
+
+10. **Relations of relations.**
+    *Kept:* rings oscillating about rings, with change and change of change; relations that
+    migrate; relational rhythms that can spiral into restlessness or settle collectively; anchors
+    stabilise what is around them; identity is the relations around which others stabilise and
+    orbit; memory as resistance to change relative to change; **forgetting as what remembering
+    leaves out.**
+    *Leaves out:* the relations that did not resist. Where change outran resistance, the relation
+    was carried off and became the outside. This station ended on the notion this file is now
+    built from.
+
+## Kept as let go (what ran aground)
+
+Remembered so that it stays outside. Do not walk these again:
 
 - "Primes are an artifact of digits": primality does not depend on the base; it needs a unit and
   grouping, not a base or a carry.
@@ -51,18 +125,24 @@ transcript of that session existed outside this file and is not carried forward.
   needs roll, and with roll it works.
 - "A prime written in its own base is 10" says nothing: every n is 10 in base n.
 
-## Open threads
+## Where the memory is held besides here
 
-- Memory as a conserved whole: forgetting only as the other side of remembering.
+Prose forgets what code keeps. Exact rules, parameters and runs live in `torus_count/`,
+`tests/`, `results/` and `docs/lineage_rules.md`; this file keeps only their shape. If a detail
+seems missing here, it may be held there rather than let go.
+
+Pages built in the first session (sources in `viewer/`): Torus Observer, Four-Flag Tetrahedron,
+Spike and Horn, Surface Vortices, Curved Successions, Vortex Lineage, Dual Families, Charge
+Compass, Twist Resolution, Split Interference, Seams and Tones, Jump Journey, Seam Passage,
+Lineage Disk, Noncommutative Lineage, Living Rules, Rule Garden, Contrast World, Own Time / Own
+Place, Ring Relations, Relation Field.
+
+## Facing the never-met (open threads)
+
+- Memory as a conserved whole: forgetting only as the other side of remembering. This file now
+  takes that as its form; it has not been tested as a rule.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
 - A number module: chord of prime clocks + magnitude clock + rotating memory with levels.
-
-## Pages (artifacts) built in the first session
-
-Torus Observer, Four-Flag Tetrahedron, Spike and Horn, Surface Vortices, Curved Successions,
-Vortex Lineage, Dual Families, Charge Compass, Twist Resolution, Split Interference, Seams and
-Tones, Jump Journey, Seam Passage, Lineage Disk, Noncommutative Lineage, Living Rules, Rule Garden,
-Contrast World, Own Time / Own Place, Ring Relations, Relation Field. Their sources are in
-`viewer/`.
+- The analog turn and the first suggested build: see `docs/open_directions.md`.
