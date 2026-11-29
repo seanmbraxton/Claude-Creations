@@ -1,0 +1,65 @@
+"""Experiment E: the hole as a new dimension, not a collapse to 0 (user's correction).
+
+For each prime p the memory is (phase z, level k): a number is p^k * u with u not divisible by p.
+Each factor x turns the phase by a learned turn (from x's features) and adds a learned
+non-negative step to the level (how far x falls into p's hole). Nothing is erased: the phase keeps
+rotating with the part of x that p does not divide, and the level records the descent.
+Readout of the remainder mod p uses the phase and whether the level is above zero.
+Same multiplication-only chains as clock_state.py: trained on 1-3 factors, tested on 4-6, 10-12.
+"""
+import json, os, sys, time
+import numpy as np
+import torch, torch.nn as nn
+sys.path.insert(0, "experiments/ai")
+import chord_tokens as ct
+
+torch.manual_seed(0)
+
+
+class HoleLevel(nn.Module):
+    def __init__(self, d_in):
+        super().__init__()
+        self.turn = nn.ModuleList([nn.Linear(d_in, 2) for _ in ct.PR])
+        self.start = nn.ModuleList([nn.Linear(d_in, 2) for _ in ct.PR])
+        self.fall = nn.ModuleList([nn.Linear(d_in, 1) for _ in ct.PR])     # step down into the hole
+        self.read = nn.ModuleList([nn.Sequential(nn.Linear(3, 64), nn.ReLU(), nn.Linear(64, p)) for p in ct.PR])
+
+    def forward(self, X, lens):
+        outs, L = [], torch.tensor(lens)
+        for j, p in enumerate(ct.PR):
+            unit = lambda v: v / (v.abs() + 1e-6)
+            z = unit(torch.view_as_complex(self.start[j](X[:, 0]).contiguous()))
+            k = nn.functional.softplus(self.fall[j](X[:, 0]))[:, 0]
+            for t in range(1, X.shape[1]):
+                live = L > t
+                u = unit(torch.view_as_complex(self.turn[j](X[:, t]).contiguous()))
+                z = torch.where(live, z * u, z)
+                k = torch.where(live, k + nn.functional.softplus(self.fall[j](X[:, t]))[:, 0], k)
+            feats = torch.stack([z.real, z.imag, torch.tanh(k)], 1)
+            outs.append(self.read[j](feats))
+        return outs
+
+
+def run(steps=3000, lr=5e-3):
+    ct.OPSET[:] = [1]; ct.N = 10 ** 30
+    d = ct.chord(np.array([1])).shape[-1] + 2
+    net = HoleLevel(d); opt = torch.optim.Adam(net.parameters(), lr); ce = nn.CrossEntropyLoss()
+    for s in range(steps):
+        X, lens, Y = ct.encode_chains(ct.chain_batch([1, 2, 3], 256), "chord")
+        out = net(X, lens); loss = sum(ce(o, Y[:, j]) for j, o in enumerate(out))
+        opt.zero_grad(); loss.backward(); opt.step()
+
+    def acc(ks):
+        X, lens, Y = ct.encode_chains(ct.chain_batch(ks, 3000), "chord")
+        with torch.no_grad():
+            out = net(X, lens)
+        per = {p: round(float((o.argmax(1) == Y[:, j]).float().mean()), 3) for j, (p, o) in enumerate(zip(ct.PR, out))}
+        allok = round(float(torch.stack([o.argmax(1) == Y[:, j] for j, o in enumerate(out)], 1).all(1).float().mean()), 4)
+        return {"all primes": allok, "per prime": per}
+    return {"1-3 factors (trained)": acc([1, 2, 3]), "4-6 factors": acc([4, 5, 6]), "10-12 factors": acc([10, 11, 12])}
+
+
+if __name__ == "__main__":
+    t = time.time(); r = run()
+    print(json.dumps(r, indent=1), f"({time.time()-t:.0f}s)", flush=True)
+    json.dump(r, open("results/ai_hole_level.json", "w"), indent=1)
