@@ -68,3 +68,49 @@ Findings:
   discovered), and converting results back to ordinary numbers (Chinese remainder theorem) is
   not measured. The result is about representation: carry-free parallel clocks make arithmetic
   geometric.
+
+## C. Chords as tokens, including the known weak spots (`chord_tokens.py`)
+
+Primes 7, 11, 13, 17, 19 (exact below 323,323). Chord = additive + multiplicative clocks per
+prime; hybrid = chord + one slow magnitude clock (log size).
+
+| task | digits | chord | hybrid |
+|---|---|---|---|
+| is a < b (MLP) | 0.996 | 0.498 (chance) | 0.984 |
+| chord -> digits of n, unseen n (MLP) | n/a | 0.000 | 0.001 |
+
+Arithmetic chains read step by step by a generic recurrent net (GRU), trained on 1-3 operations:
+
+| chain | model | 1-3 ops | 4-6 ops |
+|---|---|---|---|
+| mixed + and x | digits | 0.946 | 0.265 |
+| mixed + and x | chord | 0.815 | 0.039 |
+| + only | digits | 1.000 | 0.449 |
+| + only | chord | 1.000 | 0.418 |
+| x only | digits | 1.000 | 0.243 |
+| x only | chord | 1.000 | 0.258 |
+
+Findings: chord inputs alone do not help a generic recurrent net extrapolate (it memorises).
+Residue chords cannot compare sizes (chance) until one magnitude clock is added (98%), and a
+network cannot learn to convert a chord back to digits (0%). These are the classical weaknesses
+of residue number systems, reproduced.
+
+## D. Memory that rotates (`clock_state.py`)
+
+State = one unit phase per prime; each number turns it (complex multiplication by a learned
+turn). Trained on 1-3 operations.
+
+| chain | 1-3 ops | 4-6 ops | 10-12 ops |
+|---|---|---|---|
+| + only | 1.000 | 1.000 | 0.965 |
+| x only | 0.207 | 0.132 | 0.108 |
+| x only, turn may also collapse to 0 | 0.087 | 0.048 | 0.026 |
+
+Per prime (x only, short diagnostic run): 11 and 13 exact; 7 fails (factor 7 sends the remainder
+to 0, which no rotation can do: the hole at 0); 17 and 19 partial (training not converged / stuck
+at a wrong multiple of the angle). The collapse gate did not fix it in this run.
+
+Conclusion: the representation matters only when the model's memory is also a rotation. With
+rotating memory, addition extrapolates to 4x the trained length almost perfectly, where digits
+and chord-fed generic nets reach ~42-45% at 2x. Multiplication needs proper handling of the hole
+at 0 and better training; unresolved here.
