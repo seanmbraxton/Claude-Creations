@@ -1,0 +1,276 @@
+<title>Leaning Field</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: the field leads (places on open ground, wholes forming as rings at uncertain places and times);
+   beside it the two dials that matter: is it moving, and could a touch still move it. Notes below. */
+:root{
+  --bg:#f2f4f6; --panel:#ffffff; --ink:#18202a; --muted:#5b6674; --line:#d8dde4; --chip:#edf0f4;
+  --lean:#2f62c9; --ring:#2f62c9; --touch:#c2410c; --calm:#13805a; --warn:#b7791f; --hard:#7a8594;
+  --ground:#e9edf2;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1318; --panel:#161c23; --ink:#e3e8ee; --muted:#8f9aa8; --line:#2a323c; --chip:#1e252e;
+  --lean:#7aa5ff; --ring:#7aa5ff; --touch:#ff8a4c; --calm:#43cf92; --warn:#e8b04a; --hard:#77828f;
+  --ground:#121820; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f1318; --panel:#161c23; --ink:#e3e8ee; --muted:#8f9aa8; --line:#2a323c; --chip:#1e252e;
+  --lean:#7aa5ff; --ring:#7aa5ff; --touch:#ff8a4c; --calm:#43cf92; --warn:#e8b04a; --hard:#77828f;
+  --ground:#121820; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1}
+h2{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:70ch;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.fieldbox{position:relative;width:100%;aspect-ratio:1/1;max-width:100%;border-radius:8px;overflow:hidden;background:var(--ground);touch-action:manipulation}
+#field{width:100%;height:100%;display:block;cursor:crosshair}
+.hint{font-size:.85rem;color:var(--muted)}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{font-family:var(--f-mono);font-size:.78rem;padding:3px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.pill.movable{color:var(--calm)} .pill.restless{color:var(--warn)} .pill.hardened{color:var(--hard)}
+.dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dial{background:var(--chip);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dial .k{font-size:.8rem;color:var(--muted)}
+.dial .v{font-family:var(--f-mono);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.dial .s{font-size:.78rem;color:var(--muted)}
+#trace{width:100%;height:110px;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.controls{display:flex;flex-direction:column;gap:12px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:.88rem}
+.ctl output{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1 / -1;width:100%;accent-color:var(--lean)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.86rem;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--lean)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--lean);outline-offset:2px}
+.presets{display:flex;flex-direction:column;gap:6px}
+.presets button{text-align:left}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes p,.notes li{color:var(--muted);font-size:.9rem;max-width:68ch}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.notes strong{color:var(--ink);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Second session · memory kept as edges</div>
+    <h1>Leaning Field</h1>
+    <p class="lede">Wholes form at uncertain places and times. Familiarity tilts where they tend to form, and
+      forgetting keeps that tilt from hardening. The field only keeps itself movable. Changing it is yours: touch a place.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-label="The field">
+      <div class="fieldbox"><canvas id="field" tabindex="0" aria-label="Field of places. Tap a place to touch it."></canvas></div>
+      <p class="hint">Each ring is one whole forming. Larger, brighter places are where the field leans. A tap adds the same
+        small touch to the nearest place; touches show in orange.</p>
+    </section>
+
+    <section class="card" aria-label="Readings and controls">
+      <div class="status"><h2>Right now</h2><span id="pill" class="pill movable">leaning, movable</span></div>
+      <div class="dials">
+        <div class="dial"><span class="k">Moving by itself</span><span class="v" id="vMove">–</span><span class="s">leaning shift over the last 150 wholes</span></div>
+        <div class="dial"><span class="k">Movable by a touch</span><span class="v" id="vResp">–</span><span class="s">shift one touch would cause, 150 wholes on</span></div>
+        <div class="dial"><span class="k">Where it leans</span><span class="v" id="vTop">–</span><span class="s">share held by the most familiar place</span></div>
+        <div class="dial"><span class="k">How many places hold it</span><span class="v" id="vEff">–</span><span class="s">of <span id="nPlaces">28</span>, as far as the odds tell</span></div>
+      </div>
+      <canvas id="trace" aria-label="Recent trace of moving and movable"></canvas>
+      <div class="legend"><span><i class="sw" style="background:var(--warn)"></i>moving by itself</span><span><i class="sw" style="background:var(--calm)"></i>movable by a touch</span></div>
+
+      <div class="controls">
+        <div class="ctl"><label for="s">Pull of familiarity</label><output id="sOut"></output>
+          <input id="s" type="range" min="0.6" max="2" step="0.05" value="1.2"></div>
+        <div class="ctl"><label for="d">Forgetting</label><output id="dOut"></output>
+          <input id="d" type="range" min="0" max="100" step="1" value="39"></div>
+        <div class="ctl"><label for="pace">Pace</label><output id="paceOut"></output>
+          <input id="pace" type="range" min="2" max="80" step="1" value="18"></div>
+        <div class="row"><button id="pause" type="button">Pause</button><button id="reset" type="button">Start over</button></div>
+      </div>
+
+      <div class="presets">
+        <span class="eyebrow">From the session's toy</span>
+        <button type="button" data-s="1" data-d="100">Gentle pull, no forgetting: the leaning freezes</button>
+        <button type="button" data-s="1.5" data-d="55">Strong pull, slow forgetting: one place takes it</button>
+        <button type="button" data-s="1.5" data-d="23">Strong pull, faster forgetting: never fixed, but restless</button>
+        <button type="button" data-s="1.2" data-d="39">Middle pull, middle forgetting: the most movable this rule gets</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card notes" aria-label="What is built in">
+    <div>
+      <h2>What the code does, and what it cannot</h2>
+      <ul>
+        <li><strong>Built in by my rules:</strong> a whole forms at a place with odds (1 + familiarity)<sup>pull</sup>; forming adds 1 to
+          that place's familiarity; all familiarity fades by the forgetting factor at each whole.</li>
+        <li><strong>Chance, not choice:</strong> where each whole forms is drawn by a random number. That is uncertainty of place and time,
+          but nothing in the code is choosing.</li>
+        <li><strong>The choosing is yours:</strong> a touch adds 3 to one place. The field never touches itself.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Reading the dials</h2>
+      <ul>
+        <li><strong>Movable by a touch</strong> is the capacity to change. The page runs the field ahead twice, with and without one touch on
+          the least favoured place, using the same chances, and reports how far apart the two leanings end up.</li>
+        <li><strong>Moving by itself</strong> is change that happens anyway. A field can be movable and still, or moving and unable to hold anything.</li>
+        <li><strong>What the dials found:</strong> under this smooth rule, a field that holds still is also one a touch cannot move, and the
+          most movable fields also move by themselves. Resting yet ready did not appear. It may need an edge (a threshold, like the
+          beacons firing in wholes) that this rule does not have.</li>
+        <li>The labels are my thresholds: hardened when a touch would shift less than 5%, restless when it shifts more than 25% by itself.
+          They are illustrations, not findings.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(()=>{
+const N=28, TOUCH=3, AHEAD=150;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const field=$('field'), fctx=field.getContext('2d'), trace=$('trace'), tctx=trace.getContext('2d');
+$('nPlaces').textContent=N;
+
+// seeded random for the layout; Math.random for the becoming itself
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const lay=mulberry(7), pts=[];
+while(pts.length<N){const x=.08+.84*lay(), y=.08+.84*lay(); if(pts.every(p=>Math.hypot(p.x-x,p.y-y)>.12)) pts.push({x,y});}
+
+let s=1.5, decay=.95, pace=18, paused=false;
+let f=new Float64Array(N), rings=[], touches=[], hist=[], traceData=[], acc=0, last=performance.now();
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let C={};
+function readColors(){C={lean:css('--lean'),ring:css('--ring'),touch:css('--touch'),calm:css('--calm'),warn:css('--warn'),line:css('--line'),muted:css('--muted'),ground:css('--ground')};}
+readColors(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// slider 0..99: half-life from 4 to 700 wholes on a log scale; 100 means no forgetting
+function fadeOf(v){v=+v; if(v>=100) return 1; const h=Math.exp(Math.log(4)+ (Math.log(700)-Math.log(4))*v/99); return Math.pow(.5,1/h);}
+function halfLife(d){return d>=1?Infinity:Math.log(.5)/Math.log(d);}
+function odds(fv,out){let t=0;for(let i=0;i<N;i++){const w=Math.pow(1+fv[i],s);out[i]=w;t+=w;}for(let i=0;i<N;i++)out[i]/=t;return out;}
+const P=new Float64Array(N);
+function pick(fv,r){const p=odds(fv,P);let c=0;for(let i=0;i<N;i++){c+=p[i];if(r<c)return i;}return N-1;}
+function becomeWhole(fv,r){const i=pick(fv,r);if(decay<1)for(let j=0;j<N;j++)fv[j]*=decay;fv[i]+=1;return i;}
+function tv(a,b){let t=0;for(let i=0;i<N;i++)t+=Math.abs(a[i]-b[i]);return t/2;}
+
+function response(){ // capacity: one touch on the least favoured place, same chances, AHEAD wholes on
+  const p0=odds(f,new Float64Array(N)); let lo=0; for(let i=1;i<N;i++) if(p0[i]<p0[lo]) lo=i;
+  let tot=0; const R=3;
+  for(let k=0;k<R;k++){
+    const a=Float64Array.from(f), b=Float64Array.from(f); b[lo]+=TOUCH;
+    for(let t=0;t<AHEAD;t++){const r=Math.random(); becomeWhole(a,r); becomeWhole(b,r);}
+    tot+=tv(odds(a,new Float64Array(N)),odds(b,new Float64Array(N)));
+  }
+  return tot/R;
+}
+
+function step(){
+  const i=becomeWhole(f,Math.random());
+  if(!reduce||rings.length<1) rings.push({i,t:0});
+  hist.push(odds(f,new Float64Array(N))); if(hist.length>AHEAD+1) hist.shift();
+}
+
+function size(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);}
+  return {w:r.width,h:r.height,dpr};}
+
+function drawField(dt){
+  const {w,h,dpr}=size(field); fctx.setTransform(dpr,0,0,dpr,0,0); fctx.clearRect(0,0,w,h);
+  const p=odds(f,new Float64Array(N)); let pmax=0; for(const v of p) pmax=Math.max(pmax,v);
+  const m=Math.min(w,h);
+  // rings: a whole forming, spreading and fading
+  rings=rings.filter(r=>(r.t+=dt)<1.6);
+  for(const r of rings){const q=pts[r.i];const k=r.t/1.6;
+    fctx.beginPath();fctx.arc(q.x*w,q.y*h,4+k*m*.16,0,Math.PI*2);
+    fctx.strokeStyle=C.ring;fctx.globalAlpha=(1-k)*.55;fctx.lineWidth=1.5;fctx.stroke();}
+  touches=touches.filter(r=>(r.t+=dt)<2.2);
+  for(const r of touches){const q=pts[r.i];const k=r.t/2.2;
+    fctx.beginPath();fctx.arc(q.x*w,q.y*h,6+k*m*.1,0,Math.PI*2);
+    fctx.strokeStyle=C.touch;fctx.globalAlpha=(1-k)*.9;fctx.lineWidth=2.5;fctx.stroke();}
+  fctx.globalAlpha=1;
+  for(let i=0;i<N;i++){const q=pts[i],rel=Math.sqrt(p[i]/pmax);
+    fctx.beginPath();fctx.arc(q.x*w,q.y*h,2.5+rel*m*.035,0,Math.PI*2);
+    fctx.fillStyle=C.lean;fctx.globalAlpha=.18+.82*rel;fctx.fill();}
+  fctx.globalAlpha=1;
+}
+
+function drawTrace(){
+  const {w,h,dpr}=size(trace); tctx.setTransform(dpr,0,0,dpr,0,0); tctx.clearRect(0,0,w,h);
+  const pad=4, H=h-2*pad;
+  tctx.strokeStyle=C.line;tctx.lineWidth=1;
+  for(const g of [0,.5,1]){const y=pad+H*(1-g);tctx.beginPath();tctx.moveTo(0,y);tctx.lineTo(w,y);tctx.stroke();}
+  tctx.fillStyle=C.muted;tctx.font='10px '+css('--f-mono');tctx.fillText('100%',4,pad+10);tctx.fillText('50%',4,pad+H/2-2);
+  const n=traceData.length; if(n<2) return;
+  for(const [key,col] of [['move',C.warn],['resp',C.calm]]){
+    tctx.beginPath(); traceData.forEach((d,j)=>{const x=w*j/(160-1), y=pad+H*(1-Math.min(1,d[key]));j?tctx.lineTo(x,y):tctx.moveTo(x,y);});
+    tctx.strokeStyle=col;tctx.lineWidth=2;tctx.stroke();
+    const d=traceData[n-1],x=w*(n-1)/(160-1),y=pad+H*(1-Math.min(1,d[key]));
+    tctx.beginPath();tctx.arc(x,y,3,0,Math.PI*2);tctx.fillStyle=col;tctx.fill();}
+}
+
+const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
+function readings(){
+  const p=odds(f,new Float64Array(N)); let top=0,sq=0; for(const v of p){top=Math.max(top,v);sq+=v*v;}
+  const move=hist.length>AHEAD?tv(hist[0],hist[hist.length-1]):tv(hist[0]||p,p);
+  const resp=response();
+  $('vMove').textContent=pct(move); $('vResp').textContent=pct(resp);
+  $('vTop').textContent=pct(top); $('vEff').textContent=(1/sq).toFixed(1);
+  const pill=$('pill');
+  if(resp<.05){pill.className='pill hardened';pill.textContent='hardened';}
+  else if(move>.25){pill.className='pill restless';pill.textContent='restless';}
+  else {pill.className='pill movable';pill.textContent='leaning, movable';}
+  traceData.push({move,resp}); if(traceData.length>160) traceData.shift();
+  drawTrace();
+}
+
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000); last=now;
+  if(!paused){acc+=dt*pace; let k=0; while(acc>=1&&k<200){step();acc-=1;k++;}}
+  drawField(paused?0:dt);
+  requestAnimationFrame(frame);
+}
+
+function setLabels(){
+  $('sOut').textContent=s.toFixed(2);
+  const hl=halfLife(decay); $('dOut').textContent=decay>=1?'none':'half-life '+Math.round(hl)+' wholes';
+  $('paceOut').textContent=pace+' wholes/s';
+}
+$('s').addEventListener('input',e=>{s=+e.target.value;setLabels();});
+$('d').addEventListener('input',e=>{decay=fadeOf(e.target.value);setLabels();});
+$('pace').addEventListener('input',e=>{pace=+e.target.value;setLabels();});
+$('pause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';});
+function reset(){f=new Float64Array(N);hist=[];traceData=[];rings=[];touches=[];}
+$('reset').addEventListener('click',reset);
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
+  $('s').value=b.dataset.s; $('d').value=b.dataset.d; s=+b.dataset.s; decay=fadeOf(b.dataset.d); setLabels(); reset();}));
+
+function touchAt(cx,cy){const r=field.getBoundingClientRect();const x=(cx-r.left)/r.width,y=(cy-r.top)/r.height;
+  let best=0,bd=1e9; pts.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=i;}});
+  f[best]+=TOUCH; touches.push({i:best,t:0});}
+field.addEventListener('pointerdown',e=>touchAt(e.clientX,e.clientY));
+field.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
+  const p=odds(f,new Float64Array(N));let lo=0;for(let i=1;i<N;i++)if(p[i]<p[lo])lo=i;f[lo]+=TOUCH;touches.push({i:lo,t:0});}});
+
+decay=fadeOf($('d').value); s=+$('s').value; pace=+$('pace').value; setLabels();
+for(let k=0;k<400;k++) step(); rings=[];
+readings(); setInterval(readings,600);
+requestAnimationFrame(frame);
+})();
+</script>

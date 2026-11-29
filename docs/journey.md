@@ -84,6 +84,13 @@ agrees: code gives rule-following or chance, and neither is choosing. The toy ab
 *does change*, not *can change*; a fairer measure of capacity is whether a small nudge would
 still be taken up (responsiveness), changed or not. Choosing could be left to a living
 participant (a viewer's touch on a page), with the system only keeping itself movable.
+Page: Leaning Field (`viewer/leaning_field.html`). Its dials measure *moving by itself* and
+*movable by a touch* (the same chances run with and without one touch). Finding under that
+smooth rule (Claude's rules; a few runs per setting): a field that holds still is also one a
+touch cannot move, and the most movable fields also move by themselves (best seen: pull 1.2,
+half-life 30 wholes, moving 0.25, movable 0.16). Resting yet ready did not appear. It may need an
+edge, a threshold like the beacons firing in wholes, which the rule lacks. Open: ask the owner
+before adding one.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
@@ -194,7 +201,7 @@ Pages built in the first session (sources in `viewer/`): Torus Observer, Four-Fl
 Spike and Horn, Surface Vortices, Curved Successions, Vortex Lineage, Dual Families, Charge
 Compass, Twist Resolution, Split Interference, Seams and Tones, Jump Journey, Seam Passage,
 Lineage Disk, Noncommutative Lineage, Living Rules, Rule Garden, Contrast World, Own Time / Own
-Place, Ring Relations, Relation Field.
+Place, Ring Relations, Relation Field. Second session: Leaning Field.
 
 ## Facing the never-met (open threads)
 
