@@ -46,12 +46,15 @@ class HoleLevel(nn.Module):
         return outs
 
 
+TRAIN_KS = [1, 2, 3]
+
+
 def run(steps=3000, lr=5e-3, snap_after=False):
     ct.OPSET[:] = [1]; ct.N = 10 ** 30
     d = ct.chord(np.array([1])).shape[-1] + 2
     net = HoleLevel(d); opt = torch.optim.Adam(net.parameters(), lr); ce = nn.CrossEntropyLoss()
     for s in range(steps):
-        X, lens, Y = ct.encode_chains(ct.chain_batch([1, 2, 3], 256), "chord")
+        X, lens, Y = ct.encode_chains(ct.chain_batch(TRAIN_KS, 256), "chord")
         out = net(X, lens); loss = sum(ce(o, Y[:, j]) for j, o in enumerate(out))
         opt.zero_grad(); loss.backward(); opt.step()
     net.snap = snap_after
@@ -64,11 +67,14 @@ def run(steps=3000, lr=5e-3, snap_after=False):
         allok = round(float(torch.stack([o.argmax(1) == Y[:, j] for j, o in enumerate(out)], 1).all(1).float().mean()), 4)
         return {"all primes": allok, "per prime": per}
     return {"1-3 factors (trained)": acc([1, 2, 3]), "4-6 factors": acc([4, 5, 6]), "10-12 factors": acc([10, 11, 12]),
-            "20-24 factors": acc([20, 22, 24])}
+            "20-24 factors": acc([20, 22, 24]), "30-36 factors": acc([30, 33, 36])}
 
 
 if __name__ == "__main__":
     snap = "snap" in sys.argv
+    if "returns" in sys.argv:            # train on chains long enough to go round the ring and return
+        TRAIN_KS[:] = [1, 2, 3, 8, 9, 10, 11, 12]
     t = time.time(); r = run(snap_after=snap)
     print(json.dumps(r, indent=1), f"({time.time()-t:.0f}s)", flush=True)
-    json.dump(r, open("results/ai_hole_level_snapped_after.json" if snap else "results/ai_hole_level.json", "w"), indent=1)
+    name = "results/ai_hole_level" + ("_returns" if "returns" in sys.argv else "") + ("_snapped_after" if snap else "") + ".json"
+    json.dump(r, open(name, "w"), indent=1)
