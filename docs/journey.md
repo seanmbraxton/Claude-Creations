@@ -53,6 +53,14 @@ either side. Read with the guiding idea in `open_directions.md`: a loop that is 
 digital reader is, held as paradox, a standing rhythm; it keeps the gap open, the way only a
 held lag kept the toy loop ringing.
 
+Expanded (owner): **"certainly uncertainty persists if what is uncertain can become certain."**
+Readings (Claude's): "become certain" read as becoming whole (a lock, a count, a firing), not as
+uncertainty gone. Without that becoming, uncertainty would be a frozen state, a sameness, which
+cannot be remembered; so uncertainty persists as something living only through its exchange with
+becoming-certain. In the ring illustration: where the centre never refocuses, the spread grows
+until the rhythm dissolves and there is nothing left to be uncertain about; where it refocuses,
+each pass becomes whole and fresh uncertainty arises, pass after pass. The paradox now carries
+something, like the beacons.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
