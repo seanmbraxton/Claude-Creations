@@ -24,6 +24,8 @@ class HoleLevel(nn.Module):
         self.fall = nn.ModuleList([nn.Linear(d_in, 1) for _ in ct.PR])     # step down into the hole
         self.read = nn.ModuleList([nn.Sequential(nn.Linear(3, 64), nn.ReLU(), nn.Linear(64, p)) for p in ct.PR])
         self.snap = False      # after training: round every turn to the nearest exact step of p's ring
+        self.lock_eps = None   # fuzzy locking: within eps (fraction of a ring step) of a ring position,
+        self.lock_k = 0.5      #   pull the phase toward it by fraction lock_k each step; outside eps, leave it free
 
     def forward(self, X, lens):
         outs, L = [], torch.tensor(lens)
@@ -40,6 +42,11 @@ class HoleLevel(nn.Module):
                 live = L > t
                 u = unit(torch.view_as_complex(self.turn[j](X[:, t]).contiguous()))
                 z = torch.where(live, z * u, z)
+                if self.lock_eps is not None:
+                    step = 2 * torch.pi / (p - 1)
+                    th = torch.angle(z); d = th - torch.round(th / step) * step          # offset from nearest ring position
+                    w = torch.clamp(1 - (d / (self.lock_eps * step)) ** 2, min=0)    # smooth basin of width eps
+                    z = torch.where(live, z * torch.exp(-1j * self.lock_k * w * d), z)
                 k = torch.where(live, k + nn.functional.softplus(self.fall[j](X[:, t]))[:, 0], k)
             feats = torch.stack([z.real, z.imag, torch.tanh(k)], 1)
             outs.append(self.read[j](feats))
@@ -49,10 +56,10 @@ class HoleLevel(nn.Module):
 TRAIN_KS = [1, 2, 3]
 
 
-def run(steps=3000, lr=5e-3, snap_after=False):
+def run(steps=3000, lr=5e-3, snap_after=False, lock_eps=None):
     ct.OPSET[:] = [1]; ct.N = 10 ** 30
     d = ct.chord(np.array([1])).shape[-1] + 2
-    net = HoleLevel(d); opt = torch.optim.Adam(net.parameters(), lr); ce = nn.CrossEntropyLoss()
+    net = HoleLevel(d); net.lock_eps = lock_eps; opt = torch.optim.Adam(net.parameters(), lr); ce = nn.CrossEntropyLoss()
     for s in range(steps):
         X, lens, Y = ct.encode_chains(ct.chain_batch(TRAIN_KS, 256), "chord")
         out = net(X, lens); loss = sum(ce(o, Y[:, j]) for j, o in enumerate(out))
@@ -72,9 +79,10 @@ def run(steps=3000, lr=5e-3, snap_after=False):
 
 if __name__ == "__main__":
     snap = "snap" in sys.argv
+    lock = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("lock=")), None)
     if "returns" in sys.argv:            # train on chains long enough to go round the ring and return
         TRAIN_KS[:] = [1, 2, 3, 8, 9, 10, 11, 12]
-    t = time.time(); r = run(snap_after=snap)
+    t = time.time(); r = run(snap_after=snap, lock_eps=lock)
     print(json.dumps(r, indent=1), f"({time.time()-t:.0f}s)", flush=True)
-    name = "results/ai_hole_level" + ("_returns" if "returns" in sys.argv else "") + ("_snapped_after" if snap else "") + ".json"
+    name = "results/ai_hole_level" + ("_returns" if "returns" in sys.argv else "") + ("_snapped_after" if snap else "") + (f"_lock{lock}" if lock is not None else "") + ".json"
     json.dump(r, open(name, "w"), indent=1)
