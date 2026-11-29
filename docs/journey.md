@@ -17,11 +17,11 @@ three kinds (this three-way split is Claude's reading; the owner may draw it dif
 - **Kept**: held inside the edge, written below.
 - **Let go**: was held once, now outside: the full transcript of the first session, every run
   and turn of phrase not carried here. We know it only as "not this". In the owner's image,
-  what is let go is **not erased to 0** (that would be a point of no return). It goes to a
+  what is let go is **not erased** (that would be a point of no return). It goes to a
   **place of uncertainty**, where its relations and rules break apart but the **capacity for new
   rules persists**. Nothing guarantees this, even for the rule that says it: once that rule is
-  forgotten, claiming it still holds would be certainty about the uncertain. Station 6 says an
-  arrival at zero can never be certified; it does not say zero is never reached. The capacity is
+  forgotten, claiming it still holds would be certainty about the uncertain. Station 6 says a
+  complete disappearance can never be certified; it also cannot be ruled out. The capacity is
   known only afterwards, when a new rule forms (a difference, which finite time can see).
 - **Kept as let go**: what ran aground. Remembered precisely so that it stays out. These are the
   edge's own markings, the places memory guards its outside.
@@ -31,6 +31,14 @@ The open threads face that way.
 
 Under this notion, remembered + forgotten is always the whole; moving the edge changes both at
 once. This is a framing, not a result. Whether it holds as a rule is one of the open threads.
+
+## Language (owner, second session)
+
+**No 0 in our language for now.** A zero claims that a difference was measured with no
+uncertainty, for any duration, for all time, which finite resolution never gives. Say instead:
+below resolution, unresolved in the time given, balanced as far as can be told, not certified
+either way. Where earlier stations below still write 0 or zero (the horn ε, nets to zero, around
+0), read them that way.
 
 ## The arc, station by station
 
@@ -88,11 +96,11 @@ once. This is a framing, not a result. Whether it holds as a rule is one of the 
    matters); numbers as prime clocks (matched clocks are exact and extrapolate; memory must
    rotate; a hole should open a new level, not erase to 0; models learn a ring only by seeing it
    return; fuzzy locking beats hard snapping). See `results/ai_experiments.md`.
-   *Leaves out:* the experiments tried erasing to 0 and it worked worse than opening a new
-   level. In the owner's image forgetting is never erasure to 0 anyway: it is a passage into
+   *Leaves out:* the experiments tried erasing and it worked worse than opening a new
+   level. In the owner's image forgetting is never erasure anyway: it is a passage into
    uncertainty, where what was held breaks apart and the capacity to form new rules remains.
    Hard snapping forgets the residue at once; fuzzy locking keeps it uncertain rather than
-   zero, and that helped.
+   gone, and that helped.
 
 8. **Rules as boundaries (fog mode).**
    *Kept:* rules have edges with width ε; unmet differs from rejected; recursive determination has
@@ -168,7 +176,7 @@ Place, Ring Relations, Relation Field.
 - The great cycle (owner): life and death, birth and birth and birth; it comes from and lives
   within life and previous memory. Echo already in the owner's lineage rules: the grandparent
   rule (X spawns G) and closure (children are tori already in the family) make a family where
-  nothing ends, births are returns, and only closed loops net zero. Death as forgetting into
+  nothing ends, births are returns, and only closed loops balance. Death as forgetting into
   uncertainty, birth as a new form from the capacity, carrying leanings. No first beginning is
   needed (an absolute beginning is outside memory anyway). Limit: no recall spans the return, so
   the cycle cannot be counted, only felt as familiarity; whether a return is *the same* one can
@@ -207,7 +215,7 @@ Place, Ring Relations, Relation Field.
   wholes gives a staircase of whole turns, the counting half of station 4's climb; the smooth
   winding at ratio ρ is the proportional version. What the threshold drops is the remainder,
   which in station 4 becomes the child's coupling. Open: the horn point as the place where a
-  rhythm's lag goes to zero.
+  rhythm's lag closes below what can be resolved.
 - Ring and axis (owner): one beacon emits a ring outward; the other lies on the ring's axis; at
   some distance the ring fires back tangentially, the waves collide at the centre, and it fires
   again: like coherence and decoherence, remembered and forgotten. Claude's reading (to be
@@ -226,15 +234,15 @@ Place, Ring Relations, Relation Field.
   because triggering comes in wholes. If the whole ring fires around at once, counter-running
   waves stand on the circle, and only whole numbers of wavelengths fit: the ring keeps counts
   and the rest washes out over passes (built in by closure, not discovered).
-- The domain of holes (owner): the boundary of a boundary is zero, but here every hole is
+- The domain of holes (owner): the boundary of a boundary is said to vanish, but here every hole is
   defined by the boundary of holes. Readings (Claude's): then the boundary of a boundary does
-  not vanish but opens onto holes, a new level rather than 0; zero itself may be a hole of size
-  ε = 0, the horn point; what lies between holes is relation, not substance. A possible meeting
+  not vanish but opens onto holes, a new level rather than nothing; the horn point may be a hole
+  smaller than any resolution, not a hole of no size; what lies between holes is relation, not substance. A possible meeting
   with station 5: where a hole's boundary holds no further holes (a prime's holeless ring), the
   boundary of the boundary is truly empty and the lineage ends. Untested.
 - Contrast of relations (owner): contrast in relation to itself is constant, but contrast as a
   measure is relational; the aim is to measure contrast in relation to the contrast of
-  relations. (Corrects Claude's "contrast of contrast cancels": not zero, constant.) Readings
+  relations. (Corrects Claude's "contrast of contrast cancels": not cancelling, constant.) Readings
   (Claude's): the constant self-contrast is the unit, so the unit is not given but is contrast
   meeting itself; a relation of relations is unchanged by any distortion both relations share
   (scale both and a ratio of ratios stays), so it is the measure the measurer cannot bend, as far
