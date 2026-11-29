@@ -98,6 +98,14 @@ whole thins (decoherence) and the hole it bounds grows. Each whole opens a hole,
 bounded by a whole, two sides of one edge like remembered and forgotten. "Certain" here only as
 far as resolution allows. Possible link to station 4: where spreading rings overlap, seams cross,
 and overlapping seams made children.
+Owner agreed to crossings making something new. Leaning Field now has it (Claude's rules): a
+ring's strength falls evenly to nothing at its reach; where two rings first touch, if the product
+of their strengths passes a threshold, a whole forms there (at a place within 0.035, else a new
+place, let go when its familiarity fades). Illustration (threshold 0.8, a few runs): reach below
+about 0.6, nothing new forms; near 0.65 the field rests, then bursts, then rests; past about 0.7,
+crossings cascade until the page's limit of 500 rings (Claude's cap) holds them. Born places
+mostly fade fast, since each whole also feeds forgetting. The bursts at the edge may be the first
+sign of resting-yet-ready; not yet measured by the dials, which still leave crossings out.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**

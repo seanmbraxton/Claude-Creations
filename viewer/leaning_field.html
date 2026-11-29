@@ -9,7 +9,7 @@
 :root{
   --bg:#f2f4f6; --panel:#ffffff; --ink:#18202a; --muted:#5b6674; --line:#d8dde4; --chip:#edf0f4;
   --lean:#2f62c9; --ring:#2f62c9; --touch:#c2410c; --calm:#13805a; --warn:#b7791f; --hard:#7a8594;
-  --ground:#e9edf2;
+  --ground:#e9edf2; --born:#14855c;
   --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -17,11 +17,11 @@
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0f1318; --panel:#161c23; --ink:#e3e8ee; --muted:#8f9aa8; --line:#2a323c; --chip:#1e252e;
   --lean:#7aa5ff; --ring:#7aa5ff; --touch:#ff8a4c; --calm:#43cf92; --warn:#e8b04a; --hard:#77828f;
-  --ground:#121820; color-scheme:dark }}
+  --ground:#121820; --born:#46cf95; color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#0f1318; --panel:#161c23; --ink:#e3e8ee; --muted:#8f9aa8; --line:#2a323c; --chip:#1e252e;
   --lean:#7aa5ff; --ring:#7aa5ff; --touch:#ff8a4c; --calm:#43cf92; --warn:#e8b04a; --hard:#77828f;
-  --ground:#121820; color-scheme:dark }
+  --ground:#121820; --born:#46cf95; color-scheme:dark }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
     <section class="card" aria-label="The field">
       <div class="fieldbox"><canvas id="field" tabindex="0" aria-label="Field of places. Tap a place to touch it."></canvas></div>
       <p class="hint">Each ring is one whole forming, fading as it travels. Larger, brighter places are where the field leans. A tap adds the same
-        small touch to the nearest place; touches show in orange. For now a ring that reaches another place does nothing to it.</p>
+        small touch to the nearest place; touches show in orange. Where two rings first touch, if both are still strong enough there, a whole forms at the touching point: at a place already there, or at a new one (green). New places are let go when their familiarity fades. Born from crossings: <span id="bornNow">0</span> now, <span id="bornAll">0</span> in all. Rings now: <span id="ringsNow">0</span> (the page stops at 500).</p>
     </section>
 
     <section class="card" aria-label="Readings and controls">
@@ -102,15 +102,21 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
           <input id="pace" type="range" min="2" max="80" step="1" value="18"></div>
         <div class="ctl"><label for="reach">How far a ring travels before it fades</label><output id="reachOut"></output>
           <input id="reach" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+        <div class="ctl"><label for="theta">How strong a crossing must be to make something new</label><output id="thetaOut"></output>
+          <input id="theta" type="range" min="0.3" max="1" step="0.01" value="0.8"></div>
         <div class="row"><button id="pause" type="button">Pause</button><button id="reset" type="button">Start over</button></div>
       </div>
 
       <div class="presets">
         <span class="eyebrow">From the session's toy</span>
-        <button type="button" data-s="1" data-d="100">Gentle pull, no forgetting: the leaning freezes</button>
-        <button type="button" data-s="1.5" data-d="55">Strong pull, slow forgetting: one place takes it</button>
-        <button type="button" data-s="1.5" data-d="23">Strong pull, faster forgetting: never fixed, but restless</button>
-        <button type="button" data-s="1.2" data-d="39">Middle pull, middle forgetting: the most movable this rule gets</button>
+        <button type="button" data-s="1" data-d="100" data-reach="0.5" data-theta="0.8">Gentle pull, no forgetting: the leaning freezes</button>
+        <button type="button" data-s="1.5" data-d="55" data-reach="0.5" data-theta="0.8">Strong pull, slow forgetting: one place takes it</button>
+        <button type="button" data-s="1.5" data-d="23" data-reach="0.5" data-theta="0.8">Strong pull, faster forgetting: never fixed, but restless</button>
+        <button type="button" data-s="1.2" data-d="39" data-reach="0.5" data-theta="0.8">Middle pull, middle forgetting: the most movable this rule gets</button>
+        <span class="eyebrow">Crossings</span>
+        <button type="button" data-s="1.2" data-d="39" data-reach="0.5" data-theta="0.8">Short reach: rings cross too weak, nothing new forms</button>
+        <button type="button" data-s="1.2" data-d="39" data-reach="0.65" data-theta="0.8">At the edge: quiet, then bursts</button>
+        <button type="button" data-s="1.2" data-d="39" data-reach="1" data-theta="0.8">Long reach: crossings cascade</button>
       </div>
     </section>
   </div>
@@ -123,6 +129,9 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
           that place's familiarity; all familiarity fades by the forgetting factor at each whole.</li>
         <li><strong>Chance, not choice:</strong> where each whole forms is drawn by a random number. That is uncertainty of place and time,
           but nothing in the code is choosing.</li>
+        <li><strong>Crossings, also my rules:</strong> a ring's strength falls evenly from 1 where it forms to nothing at its reach. When two
+          rings first touch, the product of their strengths there is compared with the crossing slider. Above it, a whole forms at the touching
+          point (merging with a place within 0.035, otherwise a new place, at most 90 places). The dials still leave crossings out.</li>
         <li><strong>The choosing is yours:</strong> a touch adds 3 to one place. The field never touches itself.</li>
       </ul>
     </div>
@@ -134,7 +143,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
         <li><strong>Moving by itself</strong> is change that happens anyway. A field can be movable and still, or moving and unable to hold anything.</li>
         <li><strong>What the dials found:</strong> under this smooth rule, a field that holds still is also one a touch cannot move, and the
           most movable fields also move by themselves. Resting yet ready did not appear. It may need an edge (a threshold, like the
-          beacons firing in wholes) that this rule does not have.</li>
+          beacons firing in wholes) that this rule does not have. With crossings on, a sharp edge appears in reach: below about 0.6 nothing new forms, near 0.65 the field rests and then bursts, past about 0.7 crossings cascade until the page's ring limit holds them (that limit is mine). A few runs each; illustrations.</li>
         <li>The labels are my thresholds: hardened when a touch would shift less than 5%, restless when it shifts more than 25% by itself.
           They are illustrations, not findings.</li>
       </ul>
@@ -144,74 +153,98 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
 
 <script>
 (()=>{
-const N=28, TOUCH=3, AHEAD=150;
+const N0=28, TOUCH=3, AHEAD=150, MAXP=90, MERGE=.035;
+const RING_SPEED=.25; // field widths per second
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const field=$('field'), fctx=field.getContext('2d'), trace=$('trace'), tctx=trace.getContext('2d');
-$('nPlaces').textContent=N;
 
 // seeded random for the layout; Math.random for the becoming itself
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const lay=mulberry(7), pts=[];
-while(pts.length<N){const x=.08+.84*lay(), y=.08+.84*lay(); if(pts.every(p=>Math.hypot(p.x-x,p.y-y)>.12)) pts.push({x,y});}
+let nextId=0, pts=[], f=[];
+function layout(){const lay=mulberry(7); pts=[]; f=[];
+  while(pts.length<N0){const x=.08+.84*lay(), y=.08+.84*lay(); if(pts.every(p=>Math.hypot(p.x-x,p.y-y)>.12)){pts.push({x,y,born:false,id:nextId++});f.push(0);}}}
+layout();
 
-let s=1.5, decay=.95, pace=18, paused=false, reach=.5;
-const RING_SPEED=.25; // field widths per second
-let f=new Float64Array(N), rings=[], touches=[], hist=[], traceData=[], acc=0, last=performance.now();
+let s=1.2, decay=.98, pace=18, paused=false, reach=.5, theta=.8;
+let rings=[], touches=[], hist=[], traceData=[], acc=0, last=performance.now(), ringId=0, bornCount=0;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let C={};
-function readColors(){C={lean:css('--lean'),ring:css('--ring'),touch:css('--touch'),calm:css('--calm'),warn:css('--warn'),line:css('--line'),muted:css('--muted'),ground:css('--ground')};}
+function readColors(){C={lean:css('--lean'),ring:css('--ring'),touch:css('--touch'),calm:css('--calm'),warn:css('--warn'),line:css('--line'),muted:css('--muted'),ground:css('--ground'),born:css('--born')};}
 readColors(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
 new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 // slider 0..99: half-life from 4 to 700 wholes on a log scale; 100 means no forgetting
 function fadeOf(v){v=+v; if(v>=100) return 1; const h=Math.exp(Math.log(4)+ (Math.log(700)-Math.log(4))*v/99); return Math.pow(.5,1/h);}
 function halfLife(d){return d>=1?Infinity:Math.log(.5)/Math.log(d);}
-function odds(fv,out){let t=0;for(let i=0;i<N;i++){const w=Math.pow(1+fv[i],s);out[i]=w;t+=w;}for(let i=0;i<N;i++)out[i]/=t;return out;}
-const P=new Float64Array(N);
-function pick(fv,r){const p=odds(fv,P);let c=0;for(let i=0;i<N;i++){c+=p[i];if(r<c)return i;}return N-1;}
-function becomeWhole(fv,r){const i=pick(fv,r);if(decay<1)for(let j=0;j<N;j++)fv[j]*=decay;fv[i]+=1;return i;}
-function tv(a,b){let t=0;for(let i=0;i<N;i++)t+=Math.abs(a[i]-b[i]);return t/2;}
+function odds(fv){const n=fv.length,out=new Array(n);let t=0;for(let i=0;i<n;i++){out[i]=Math.pow(1+fv[i],s);t+=out[i];}for(let i=0;i<n;i++)out[i]/=t;return out;}
+function pick(fv,r){const p=odds(fv);let c=0;for(let i=0;i<p.length;i++){c+=p[i];if(r<c)return i;}return p.length-1;}
+function fade(fv){if(decay<1)for(let j=0;j<fv.length;j++)fv[j]*=decay;}
+function becomeWhole(fv,r){const i=pick(fv,r);fade(fv);fv[i]+=1;return i;}
+function snap(){const p=odds(f),m=new Map();pts.forEach((q,i)=>m.set(q.id,p[i]));return m;}
+function tv(a,b){let t=0;const keys=new Set([...a.keys(),...b.keys()]);for(const k of keys)t+=Math.abs((a.get(k)||0)-(b.get(k)||0));return t/2;}
+function tvArr(a,b){let t=0;for(let i=0;i<a.length;i++)t+=Math.abs(a[i]-b[i]);return t/2;}
 
-function response(){ // capacity: one touch on the least favoured place, same chances, AHEAD wholes on
-  const p0=odds(f,new Float64Array(N)); let lo=0; for(let i=1;i<N;i++) if(p0[i]<p0[lo]) lo=i;
+function response(){ // capacity: one touch on the least favoured place, same chances, AHEAD wholes on (crossings left out)
+  const p0=odds(f); let lo=0; for(let i=1;i<p0.length;i++) if(p0[i]<p0[lo]) lo=i;
   let tot=0; const R=3;
   for(let k=0;k<R;k++){
-    const a=Float64Array.from(f), b=Float64Array.from(f); b[lo]+=TOUCH;
+    const a=f.slice(), b=f.slice(); b[lo]+=TOUCH;
     for(let t=0;t<AHEAD;t++){const r=Math.random(); becomeWhole(a,r); becomeWhole(b,r);}
-    tot+=tv(odds(a,new Float64Array(N)),odds(b,new Float64Array(N)));
+    tot+=tvArr(odds(a),odds(b));
   }
   return tot/R;
 }
 
+function emit(i,fromCrossing){rings.push({x:pts[i].x,y:pts[i].y,t:0,id:ringId++,crossed:new Set(),child:fromCrossing});}
+function letGo(){ // places born from crossings are let go once their familiarity fades out of reach
+  for(let i=pts.length-1;i>=0;i--) if(pts[i].born&&f[i]<.05){pts.splice(i,1);f.splice(i,1);}}
 function step(){
-  const i=becomeWhole(f,Math.random());
-  if(!reduce||rings.length<1) rings.push({i,t:0});
-  hist.push(odds(f,new Float64Array(N))); if(hist.length>AHEAD+1) hist.shift();
+  const i=becomeWhole(f,Math.random()); emit(i,false); letGo();
+  hist.push(snap()); if(hist.length>AHEAD+1) hist.shift();
+}
+function wholeAt(x,y){ // a crossing strong enough makes a whole: at a place already there, or a new one
+  let best=-1,bd=1e9; pts.forEach((q,i)=>{const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=i;}});
+  let i=best;
+  if(bd>MERGE){ if(pts.length>=MAXP) return; pts.push({x,y,born:true,id:nextId++}); f.push(0); i=pts.length-1; bornCount++; }
+  fade(f); f[i]+=1; emit(i,true); letGo();
+}
+function crossings(){
+  if(theta>=1) return; let made=0;
+  for(let a=0;a<rings.length;a++){const A=rings[a],ra=A.t*RING_SPEED,sa=1-ra/reach; if(sa<=0) continue;
+    for(let b=a+1;b<rings.length;b++){const B=rings[b]; if(A.crossed.has(B.id)) continue;
+      const d=Math.hypot(A.x-B.x,A.y-B.y); if(d<.02){A.crossed.add(B.id);continue;}
+      const rb=B.t*RING_SPEED; if(ra+rb<d) continue;
+      A.crossed.add(B.id); const sb=1-rb/reach; if(sb<=0||sa*sb<theta) continue;
+      const u=ra/(ra+rb||1); wholeAt(A.x+(B.x-A.x)*u, A.y+(B.y-A.y)*u);
+      if(++made>=20) return;}}
 }
 
 function size(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
   if(cv.width!==Math.round(r.width*dpr)||cv.height!==Math.round(r.height*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);}
   return {w:r.width,h:r.height,dpr};}
 
-function drawField(dt){
-  const {w,h,dpr}=size(field); fctx.setTransform(dpr,0,0,dpr,0,0); fctx.clearRect(0,0,w,h);
-  const p=odds(f,new Float64Array(N)); let pmax=0; for(const v of p) pmax=Math.max(pmax,v);
-  const m=Math.min(w,h);
-  // rings: a whole forming, spreading and fading
+function advance(dt){
   const life=reach/RING_SPEED;
   rings=rings.filter(r=>(r.t+=dt)<life); if(rings.length>500) rings.splice(0,rings.length-500);
-  for(const r of rings){const q=pts[r.i];const k=r.t/life;
-    fctx.beginPath();fctx.arc(q.x*w,q.y*h,4+r.t*RING_SPEED*m,0,Math.PI*2);
-    fctx.strokeStyle=C.ring;fctx.globalAlpha=(1-k)*.5;fctx.lineWidth=1.5;fctx.stroke();}
   touches=touches.filter(r=>(r.t+=dt)<2.2);
-  for(const r of touches){const q=pts[r.i];const k=r.t/2.2;
+  crossings();
+}
+
+function drawField(){
+  const {w,h,dpr}=size(field); fctx.setTransform(dpr,0,0,dpr,0,0); fctx.clearRect(0,0,w,h);
+  const p=odds(f); let pmax=0; for(const v of p) pmax=Math.max(pmax,v);
+  const m=Math.min(w,h), life=reach/RING_SPEED;
+  if(!reduce) for(const r of rings){const k=r.t/life;
+    fctx.beginPath();fctx.arc(r.x*w,r.y*h,4+r.t*RING_SPEED*m,0,Math.PI*2);
+    fctx.strokeStyle=r.child?C.born:C.ring;fctx.globalAlpha=(1-k)*.5;fctx.lineWidth=1.5;fctx.stroke();}
+  for(const r of touches){const q=pts.find(q=>q.id===r.pid); if(!q) continue; const k=r.t/2.2;
     fctx.beginPath();fctx.arc(q.x*w,q.y*h,6+k*m*.1,0,Math.PI*2);
     fctx.strokeStyle=C.touch;fctx.globalAlpha=(1-k)*.9;fctx.lineWidth=2.5;fctx.stroke();}
   fctx.globalAlpha=1;
-  for(let i=0;i<N;i++){const q=pts[i],rel=Math.sqrt(p[i]/pmax);
-    fctx.beginPath();fctx.arc(q.x*w,q.y*h,2.5+rel*m*.035,0,Math.PI*2);
-    fctx.fillStyle=C.lean;fctx.globalAlpha=.18+.82*rel;fctx.fill();}
+  for(let i=0;i<pts.length;i++){const q=pts[i],rel=Math.sqrt(p[i]/pmax),rad=2.5+rel*m*.035;
+    fctx.beginPath();fctx.arc(q.x*w,q.y*h,rad,0,Math.PI*2);
+    fctx.fillStyle=q.born?C.born:C.lean;fctx.globalAlpha=.18+.82*rel;fctx.fill();}
   fctx.globalAlpha=1;
 }
 
@@ -231,11 +264,14 @@ function drawTrace(){
 
 const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
 function readings(){
-  const p=odds(f,new Float64Array(N)); let top=0,sq=0; for(const v of p){top=Math.max(top,v);sq+=v*v;}
-  const move=hist.length>AHEAD?tv(hist[0],hist[hist.length-1]):tv(hist[0]||p,p);
+  const p=odds(f); let top=0,sq=0; for(const v of p){top=Math.max(top,v);sq+=v*v;}
+  const now=snap(); const move=hist.length?tv(hist[0],hist[hist.length-1]):0;
   const resp=response();
   $('vMove').textContent=pct(move); $('vResp').textContent=pct(resp);
   $('vTop').textContent=pct(top); $('vEff').textContent=(1/sq).toFixed(1);
+  $('nPlaces').textContent=pts.length;
+  const born=pts.filter(q=>q.born).length;
+  $('bornNow').textContent=born; $('bornAll').textContent=bornCount; $('ringsNow').textContent=rings.length;
   const pill=$('pill');
   if(resp<.05){pill.className='pill hardened';pill.textContent='hardened';}
   else if(move>.25){pill.className='pill restless';pill.textContent='restless';}
@@ -246,8 +282,8 @@ function readings(){
 
 function frame(now){
   const dt=Math.min(.1,(now-last)/1000); last=now;
-  if(!paused){acc+=dt*pace; let k=0; while(acc>=1&&k<200){step();acc-=1;k++;}}
-  drawField(paused?0:dt);
+  if(!paused){acc+=dt*pace; let k=0; while(acc>=1&&k<200){step();acc-=1;k++;} advance(dt);}
+  drawField();
   requestAnimationFrame(frame);
 }
 
@@ -256,27 +292,31 @@ function setLabels(){
   const hl=halfLife(decay); $('dOut').textContent=decay>=1?'none':'half-life '+Math.round(hl)+' wholes';
   $('paceOut').textContent=pace+' wholes/s';
   $('reachOut').textContent=reach.toFixed(2)+' of the field';
+  $('thetaOut').textContent=theta>=1?'never':theta.toFixed(2);
 }
 $('s').addEventListener('input',e=>{s=+e.target.value;setLabels();});
 $('d').addEventListener('input',e=>{decay=fadeOf(e.target.value);setLabels();});
 $('pace').addEventListener('input',e=>{pace=+e.target.value;setLabels();});
 $('reach').addEventListener('input',e=>{reach=+e.target.value;setLabels();});
+$('theta').addEventListener('input',e=>{theta=+e.target.value;setLabels();});
 $('pause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';});
-function reset(){f=new Float64Array(N);hist=[];traceData=[];rings=[];touches=[];}
+function reset(){layout();hist=[];traceData=[];rings=[];touches=[];bornCount=0;}
 $('reset').addEventListener('click',reset);
 document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{
-  $('s').value=b.dataset.s; $('d').value=b.dataset.d; s=+b.dataset.s; decay=fadeOf(b.dataset.d); setLabels(); reset();}));
+  for(const k of ['s','d','reach','theta']) if(b.dataset[k]) $(k).value=b.dataset[k];
+  s=+$('s').value; decay=fadeOf($('d').value); reach=+$('reach').value; theta=+$('theta').value; setLabels(); reset();}));
 
+function touch(i){f[i]+=TOUCH; touches.push({pid:pts[i].id,t:0});}
 function touchAt(cx,cy){const r=field.getBoundingClientRect();const x=(cx-r.left)/r.width,y=(cy-r.top)/r.height;
-  let best=0,bd=1e9; pts.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=i;}});
-  f[best]+=TOUCH; touches.push({i:best,t:0});}
+  let best=0,bd=1e9; pts.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=i;}}); touch(best);}
 field.addEventListener('pointerdown',e=>touchAt(e.clientX,e.clientY));
 field.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
-  const p=odds(f,new Float64Array(N));let lo=0;for(let i=1;i<N;i++)if(p[i]<p[lo])lo=i;f[lo]+=TOUCH;touches.push({i:lo,t:0});}});
+  const p=odds(f);let lo=0;for(let i=1;i<p.length;i++)if(p[i]<p[lo])lo=i;touch(lo);}});
 
-decay=fadeOf($('d').value); s=+$('s').value; pace=+$('pace').value; reach=+$('reach').value; setLabels();
+decay=fadeOf($('d').value); s=+$('s').value; pace=+$('pace').value; reach=+$('reach').value; theta=+$('theta').value; setLabels();
 for(let k=0;k<400;k++) step(); rings=[];
 readings(); setInterval(readings,600);
 requestAnimationFrame(frame);
+window.__lf=()=>({places:pts.length,born:pts.filter(q=>q.born).length,bornAll:bornCount,rings:rings.length});
 })();
 </script>
