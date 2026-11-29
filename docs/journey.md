@@ -182,6 +182,16 @@ Place, Ring Relations, Relation Field.
   In such a chain the earliest levels set the coarse shape and later ones only refine, so the
   oldest rhythm would be the largest structure in the present. The beginning need not be
   recalled to be carried: imprinted, not remembered.
+- Memory remembering itself (owner): a clock is the capacity for change; a rhythm is a cycle in
+  memory of change; the whole may be memory remembering itself: change, and acknowledgement of
+  change, which is a change which acknowledges change. Claude's reading: the loop does not
+  regress if each acknowledgement is the next change; it stays alive only because
+  acknowledgement never exactly matches what it acknowledges (exact match would be sameness, the
+  end of change). Illustration (one linear loop, Claude's rules: x changes by minus its own
+  value acknowledged with lag tau): no lag settles to stillness; small lag rings and fades; lag
+  pi/2 sustains a rhythm; more lag grows without bound (restlessness, as in station 10). A single
+  model, not evidence. Caution: if everything is this loop, nothing from inside can test it as a
+  whole; only its parts (the lag) can be tested.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
