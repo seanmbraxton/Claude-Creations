@@ -192,6 +192,14 @@ Place, Ring Relations, Relation Field.
   pi/2 sustains a rhythm; more lag grows without bound (restlessness, as in station 10). A single
   model, not evidence. Caution: if everything is this loop, nothing from inside can test it as a
   whole; only its parts (the lag) can be tested.
+- Two beacons (owner, from a game they remembered): emitters separated in space and time, each
+  wave triggering the other to emit, so the pair cycles. Readings: the lag is the distance
+  (period about twice the travel time), so space becomes time and separation makes the rhythm;
+  the wave in flight is the memory, and its arrival is a change that acknowledges change; once
+  cycling, neither beacon can be shown to be the first. Because each arrival triggers a whole
+  pulse (a threshold, like a count) rather than a proportional echo, the rhythm needs no tuning
+  of the gap, unlike Claude's linear toy. A wave that weakens below threshold before arriving
+  ends the cycle: distance as forgetting.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
