@@ -71,6 +71,8 @@ button:hover{border-color:var(--muted)}
     </div>
     <div class="card">
       <div class="row"><button class="primary" id="run">❚❚ Pause</button><button id="anch" aria-pressed="true">Anchors on</button><button id="seasons" aria-pressed="true">Seasons on</button><button id="reset">Start over</button></div>
+      <div class="row"><span class="hint">memory:</span><button id="memOn" aria-pressed="false">relations remember and forget</button><button id="memOff" aria-pressed="true">no memory</button></div>
+      <div class="ctl"><label for="forget">forgetting rate</label><output id="forgetO"></output><input type="range" id="forget" min="0" max="1" step="0.02"></div>
       <div class="ctl"><label for="na">anchored pairs</label><output id="naO"></output><input type="range" id="na" min="0" max="6" step="1"></div>
       <div class="ctl"><label for="relK">how strongly relations' rhythms are coupled</label><output id="relKO"></output><input type="range" id="relK" min="0" max="1.5" step="0.05"></div>
       <div class="ctl"><label for="jerk">change of change</label><output id="jerkO"></output><input type="range" id="jerk" min="0" max="1" step="0.05"></div>
@@ -79,6 +81,9 @@ button:hover{border-color:var(--muted)}
         <div class="tile"><div class="k">Free rules locked</div><div class="v" id="sLock"></div></div>
         <div class="tile"><div class="k">Relations pointing at anchors</div><div class="v" id="sPoint"></div></div>
         <div class="tile"><div class="k">Ages (own ticks), young to old</div><div class="v" id="sAge"></div></div>
+        <div class="tile"><div class="k">Identities (remembered relations pointing at a rule ≥ 1)</div><div class="v" id="sId"></div></div>
+        <div class="tile"><div class="k">Average memory of current relations</div><div class="v" id="sMem"></div></div>
+        <div class="tile"><div class="k">Returns to a remembered partner</div><div class="v" id="sRet"></div></div>
       </div>
       <h2>Locked, by relational distance from the nearest anchor</h2>
       <canvas id="bydist" aria-label="Share of free rules locked at each number of relation steps from an anchor"></canvas>
@@ -92,6 +97,8 @@ button:hover{border-color:var(--muted)}
       <li><b>Anchors as seeds of stability.</b> An anchored pair keeps a fixed, exact relation. Its steady rhythm is easy to lock to, so rules nearby can re-form their relations toward it, and their own steadiness can in turn steady their neighbours.</li>
       <li><b>Turn anchors off</b> and compare: without fixed relations, does anything settle?</li>
       <li><b>Relational coupling</b> decides whether calm spreads or restlessness feeds itself (as in Ring Relations).</li>
+      <li><b>Memory makes identities.</b> With memory on, a relation that keeps holding is remembered: its coupling strengthens and it is rarely reconsidered. One that fails is forgotten. Rules that many remembered relations point at grow larger: they are the identities others orbit. Forgotten partners leave fading traces, and a rule leans back toward partners it remembers.</li>
+      <li><b>Forgetting rate.</b> Forget too fast and little persists long enough to become an identity. Forget too slowly and one early identity tends to dominate, with rules circling back to old partners again and again. In between, several identities form and the most relations hold.</li>
       <li><b>Own clocks:</b> in a restless field, rules in steady relations change less and so age less (anchored rules aged about 28 ticks, locked ones about 52, unlocked ones about 90 in one run). In a calm field the difference mostly disappears.</li>
     </ul>
   </section>
@@ -102,21 +109,21 @@ button:hover{border-color:var(--muted)}
 "use strict";
 const $=id=>document.getElementById(id),TAU=Math.PI*2,NF=40,DT=0.02,WIN=240;
 const g=(a,b)=>b?g(b,a%b):a,RATIOS=[];for(let n=1;n<=4;n++)for(let m=1;m<=4;m++)if(g(m,n)===1)RATIOS.push([m,n]);
-let S={na:3,anch:true,relK:1.0,jerk:0.3,eps:0.12,seasons:true},C={},F=[],t=0,running=true,distStats=null;
+let S={na:3,anch:true,relK:1.0,jerk:0.3,eps:0.12,seasons:true,memory:false,forget:0.15},returns=0,C={},F=[],t=0,running=true,distStats=null;
 let seed=13;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);};
 function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","accent","lock","free","anchor","flow"])C[c]=cs.getPropertyValue("--"+c).trim();}
 const bestRatio=r=>{let b=null;for(const [m,n] of RATIOS){const e=Math.abs(r-m/n);if(!b||e<b.e)b={m,n,e};}return b;};
 function weather(x,y){return Math.atan2(y,x)+Math.PI/2+(S.seasons?t*0.0004:0);}
-function reset(){seed=13;F=[];t=0;
+function reset(){seed=13;F=[];t=0;returns=0;
   for(let i=0;i<NF;i++)F.push({x:gauss()*.6,y:gauss()*.6,shape:rnd()*Math.PI,th:rnd()*TAU,w:0.5+rnd()*1.5,a:0,p:(i+1+Math.floor(rnd()*(NF-1)))%NF,psi:rnd()*TAU,mu:0.4+rnd()*0.4,
-    hist:[],lock:null,anchor:false,ticks:0,lastShape:0,lastW:0});
+    hist:[],lock:null,anchor:false,ticks:0,lastShape:0,lastW:0,m:0,past:{}});
   F.forEach((f,i)=>{if(f.p===i)f.p=(i+1)%NF;f.lastShape=f.shape;f.lastW=f.w;});
   applyAnchors();}
 function applyAnchors(){F.forEach(f=>f.anchor=false);if(!S.anch)return;
   for(let k=0;k<S.na;k++){const i=2*k,j=2*k+1;F[i].anchor=F[j].anchor=true;F[i].p=j;F[j].p=i;F[j].w=F[i].w*(k%2?2:1);F[i].a=F[j].a=0;F[i].mu=F[j].mu=0;}}
 function step(){t++;
-  const nth=F.map(f=>{const P=F[f.p],b=bestRatio(f.w/P.w),K=f.anchor?2.5:0.6;return f.th+(f.w+K*Math.sin(b.m*P.th-b.n*f.th)/b.n)*DT;});
-  const nps=F.map(f=>f.psi+(f.mu+S.relK*Math.sin(F[f.p].psi-f.psi))*DT);
+  const nth=F.map(f=>{const P=F[f.p],b=bestRatio(f.w/P.w),K=f.anchor?2.5:0.6+(S.memory?2.0*f.m:0);return f.th+(f.w+K*Math.sin(b.m*P.th-b.n*f.th)/b.n)*DT;});
+  const nps=F.map(f=>f.psi+(f.mu*(S.memory?1-0.9*f.m:1)+S.relK*Math.sin(F[f.p].psi-f.psi))*DT);
   const due=[];
   F.forEach((f,i)=>{const P=F[f.p];
     if(!f.anchor){const b=bestRatio(f.w/P.w);f.a+=(-0.6*f.a+S.jerk*0.8*gauss()+0.6*(P.w*b.m/b.n-f.w))*DT;f.w=Math.max(0.2,Math.min(3,f.w+f.a*DT));
@@ -124,6 +131,8 @@ function step(){t++;
       f.mu+=(-(f.lock?0.25:-0.15)*f.mu*0.5+S.relK*0.3*(P.mu-f.mu))*DT;f.mu=Math.max(0.02,Math.min(3,f.mu));
       if(Math.floor(nps[i]/TAU)>Math.floor(f.psi/TAU))due.push(i);}
     f.th=nth[i];f.psi=nps[i];
+    // memory: a relation that holds is remembered (grows); one that fails is forgotten (decays); old partners fade too
+    if(S.memory&&!f.anchor){f.m+=(f.lock?0.25*(1-f.m):-S.forget*f.m)*DT;for(const k in f.past){f.past[k]*=1-S.forget*0.3*DT;if(f.past[k]<0.01)delete f.past[k];}}
     // the rule's shape: turned toward the weather where it stands, and toward its partner's shape
     const wd=weather(f.x,f.y);f.shape+=DT*(0.8*Math.sin(2*(wd-f.shape))+0.6*Math.sin(2*(P.shape-f.shape))+0.3*gauss());
     // place is made of relations: drift toward the partner, away from crowding
@@ -136,8 +145,10 @@ function step(){t++;
     if(f.hist.length===WIN&&f.hist.every(h=>h[2]===f.p)){const d1=f.hist[WIN-1][0]-f.hist[0][0],d2=f.hist[WIN-1][1]-f.hist[0][1];
       if(Math.abs(d2)>0.5){const b=bestRatio(d1/d2);if(b.e<0.008){let mn=Infinity,mx=-Infinity;for(const h of f.hist){const r=b.m*h[1]-b.n*h[0];mn=Math.min(mn,r);mx=Math.max(mx,r);}if(mx-mn<2.2)f.lock=`${b.m}:${b.n}`;}}}});
   // free rules reconsider their relation when their relational rhythm comes round
-  for(const i of due){const f=F[i];if(f.lock)continue;const score=j=>{const b=bestRatio(f.w/F[j].w);return b.e*(b.m+b.n)*(F[j].anchor||F[j].lock?0.6:1);};
-    let best=f.p,bs=score(f.p);for(let j=0;j<NF;j++){if(j===i)continue;const s=score(j);if(s<bs*0.7){bs=s;best=j;}}if(best!==f.p){f.p=best;f.hist=[];}}}
+  for(const i of due){const f=F[i];if(f.lock)continue;const score=j=>{const b=bestRatio(f.w/F[j].w);return b.e*(b.m+b.n)*(F[j].anchor||F[j].lock?0.6:1)*(S.memory?1-0.6*(f.past[j]||0):1);};
+    let best=f.p,bs=score(f.p);for(let j=0;j<NF;j++){if(j===i)continue;const s=score(j);if(s<bs*0.7){bs=s;best=j;}}
+    if(best!==f.p){if(S.memory){f.past[f.p]=Math.max(f.past[f.p]||0,f.m);if(f.past[best])returns++;f.m=f.past[best]||0;delete f.past[best];}f.p=best;f.hist=[];}}}
+function identity(){const w=Array(NF).fill(0);F.forEach(f=>{w[f.p]+=f.anchor?1:f.m;});return w;}
 function distances(){const adj=F.map(()=>[]);F.forEach((f,i)=>{adj[i].push(f.p);adj[f.p].push(i);});const d=Array(NF).fill(Infinity),q=[];F.forEach((f,i)=>{if(f.anchor){d[i]=0;q.push(i);}});
   while(q.length){const c=q.shift();for(const n of adj[c])if(d[n]===Infinity){d[n]=d[c]+1;q.push(n);}}return d;}
 function measure(){const d=distances(),bins={1:[0,0],2:[0,0],3:[0,0],"4+":[0,0]};F.forEach((f,i)=>{if(f.anchor||d[i]===Infinity)return;const k=d[i]>=4?"4+":String(d[i]);bins[k][1]++;if(f.lock)bins[k][0]++;});
@@ -147,9 +158,10 @@ function drawField(){const {ctx,w,h}=fit($("field"));ctx.clearRect(0,0,w,h);cons
   let ext=0.5;for(const f of F)ext=Math.max(ext,Math.abs(f.x-cx),Math.abs(f.y-cy));const sc=Math.min(w,h)*0.44/ext,X=x=>w/2+(x-cx)*sc,Y=y=>h/2-(y-cy)*sc;
   ctx.strokeStyle=C.flow;ctx.lineWidth=1;for(let gx=0;gx<8;gx++)for(let gy=0;gy<8;gy++){const px=(gx+.5)/8*w,py=(gy+.5)/8*h,wx=(px-w/2)/sc+cx,wy=-(py-h/2)/sc+cy,d=weather(wx,wy),L=w/40;
     ctx.beginPath();ctx.moveTo(px-Math.cos(d)*L,py+Math.sin(d)*L);ctx.lineTo(px+Math.cos(d)*L,py-Math.sin(d)*L);ctx.stroke();}
-  for(const f of F){const P=F[f.p];ctx.strokeStyle=f.anchor?C.anchor:f.lock?C.lock:C.free;ctx.globalAlpha=f.anchor?1:f.lock?.85:.45;ctx.lineWidth=f.anchor?2.5:f.lock?1.6:1;ctx.beginPath();ctx.moveTo(X(f.x),Y(f.y));ctx.lineTo(X(P.x),Y(P.y));ctx.stroke();}
+  for(const f of F){const P=F[f.p];ctx.strokeStyle=f.anchor?C.anchor:f.lock?C.lock:C.free;ctx.globalAlpha=f.anchor?1:f.lock?.85:.45;ctx.lineWidth=f.anchor?2.5:S.memory?1+4*f.m:f.lock?1.6:1;ctx.beginPath();ctx.moveTo(X(f.x),Y(f.y));ctx.lineTo(X(P.x),Y(P.y));ctx.stroke();}
   ctx.globalAlpha=1;
-  for(const f of F){const col=f.anchor?C.anchor:f.lock?C.lock:C.free,px=X(f.x),py=Y(f.y),L=7+Math.min(6,f.ticks/30);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(px,py,L,L*0.38,-f.shape,0,TAU);ctx.fill();
+  const idw=identity();
+  for(const [i,f] of F.entries()){const col=f.anchor?C.anchor:f.lock?C.lock:C.free,px=X(f.x),py=Y(f.y),L=S.memory?6+5*Math.min(2.4,idw[i]):7+Math.min(6,f.ticks/30);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(px,py,L,L*0.38,-f.shape,0,TAU);ctx.fill();
     ctx.fillStyle=C.panel;ctx.beginPath();ctx.arc(px+Math.cos(f.th)*3,py-Math.sin(f.th)*3,1.6,0,TAU);ctx.fill();}}
 function drawDist(){const {ctx,w,h}=fit($("bydist"));ctx.clearRect(0,0,w,h);if(!distStats)return;const keys=["1","2","3","4+"],bw=(w-8)/keys.length;ctx.font="10px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="center";
   keys.forEach((k,i)=>{const [l,n]=distStats.bins[k],v=n?l/n:0,bh=(h-30)*v;ctx.fillStyle=C.lock;ctx.globalAlpha=n?1:.25;ctx.fillRect(4+i*bw+bw*.2,h-18-bh,bw*.6,bh);ctx.globalAlpha=1;ctx.fillStyle=C.muted;
@@ -157,7 +169,9 @@ function drawDist(){const {ctx,w,h}=fit($("bydist"));ctx.clearRect(0,0,w,h);if(!
 let acc={lock:[],bins:null};
 function ui(){const m=measure();distStats=m;$("sLock").textContent=(m.lockFree*100).toFixed(0)+"%";$("sPoint").textContent=S.anch&&S.na?`${m.point} of ${NF-2*S.na}`:"—";
   const ages=F.map(f=>f.ticks).sort((a,b)=>a-b);$("sAge").textContent=`${ages[0]} → ${ages[ages.length-1]}`;
-  for(const k of ["na","relK","jerk","eps"])$(k+"O").textContent=k==="na"?S.na:(+S[k]).toFixed(2);
+  for(const k of ["na","relK","jerk","eps","forget"])$(k+"O").textContent=k==="na"?S.na:(+S[k]).toFixed(2);
+  const idw=identity();$("sId").textContent=S.memory?String(idw.filter(v=>v>=1).length):"—";$("sMem").textContent=S.memory?(F.filter(f=>!f.anchor).reduce((a,f)=>a+f.m,0)/F.filter(f=>!f.anchor).length).toFixed(2):"—";$("sRet").textContent=S.memory?returns:"—";
+  $("memOn").setAttribute("aria-pressed",S.memory);$("memOff").setAttribute("aria-pressed",!S.memory);
   $("anch").textContent=S.anch?"Anchors on":"Anchors off";$("anch").setAttribute("aria-pressed",S.anch);$("seasons").textContent=S.seasons?"Seasons on":"Seasons off";$("seasons").setAttribute("aria-pressed",S.seasons);}
 function draw(){drawField();ui();drawDist();}
 let fr=0;function loop(){if(running){for(let k=0;k<3;k++)step();if(++fr%2===0)draw();}requestAnimationFrame(loop);}
@@ -166,17 +180,19 @@ $("anch").addEventListener("click",()=>{S.anch=!S.anch;applyAnchors();ui();});
 $("seasons").addEventListener("click",()=>{S.seasons=!S.seasons;ui();});
 $("reset").addEventListener("click",()=>{reset();draw();});
 $("na").addEventListener("input",e=>{S.na=+e.target.value;applyAnchors();ui();});
+$("memOn").addEventListener("click",()=>{S.memory=true;ui();});$("memOff").addEventListener("click",()=>{S.memory=false;ui();});
+$("forget").addEventListener("input",e=>{S.forget=+e.target.value;ui();});
 for(const k of ["relK","jerk","eps"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;ui();});
 window.__ages=()=>{const avg=a=>a.length?+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):null;return {anchored:avg(F.filter(f=>f.anchor).map(f=>f.ticks)),lockedFree:avg(F.filter(f=>!f.anchor&&f.lock).map(f=>f.ticks)),unlockedFree:avg(F.filter(f=>!f.anchor&&!f.lock).map(f=>f.ticks))};};
 window.__field={run:(n,o)=>{if(o)Object.assign(S,o);reset();let sums={lock:0,c:0},binSum={1:[0,0],2:[0,0],3:[0,0],"4+":[0,0]},pointSum=0;
   for(let i=0;i<n;i++){step();if(i>n/2&&i%25===0){const m=measure();sums.lock+=m.lockFree;sums.c++;pointSum+=m.point;for(const k in binSum){binSum[k][0]+=m.bins[k][0];binSum[k][1]+=m.bins[k][1];}}}
-  draw();const out={freeLocked:+(sums.lock/sums.c).toFixed(3),pointingAtAnchors:+(pointSum/sums.c).toFixed(1)};for(const k in binSum)out["dist "+k]=binSum[k][1]?+(binSum[k][0]/binSum[k][1]).toFixed(3)+` (n≈${(binSum[k][1]/sums.c).toFixed(1)})`:"none";return out;}};
+  draw();const idw=identity(),sorted=idw.slice().sort((a,b)=>b-a);const out={identities:idw.filter(v=>v>=1).length,topIdentity:+sorted[0].toFixed(2),meanMemory:+(F.filter(f=>!f.anchor).reduce((a,f)=>a+f.m,0)/F.filter(f=>!f.anchor).length).toFixed(2),returns,freeLocked:+(sums.lock/sums.c).toFixed(3),pointingAtAnchors:+(pointSum/sums.c).toFixed(1)};for(const k in binSum)out["dist "+k]=binSum[k][1]?+(binSum[k][0]/binSum[k][1]).toFixed(3)+` (n≈${(binSum[k][1]/sums.c).toFixed(1)})`:"none";return out;}};
 readColors();
 const onTheme=()=>{readColors();draw();},mq=matchMedia("(prefers-color-scheme: dark)");
 mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
 new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 new ResizeObserver(()=>draw()).observe(document.querySelector(".grid"));
-for(const k of ["na","relK","jerk","eps"])$(k).value=S[k];
+for(const k of ["na","relK","jerk","eps","forget"])$(k).value=S[k];
 reset();draw();requestAnimationFrame(loop);
 })();
 </script>
