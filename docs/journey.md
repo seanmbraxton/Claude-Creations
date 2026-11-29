@@ -218,6 +218,14 @@ Place, Ring Relations, Relation Field.
   coherent enough (threshold 0.5), the cycle survives every pass up to jitter 0.9 and dies at
   1.2: a sharp edge. The focus at the centre is where the spread is forgotten and the rhythm
   remembered whole.
+  Owner's answer: the firing back is tangential, around the ring's circle, a hand-off between the
+  two windings "where each is defined by the other". Readings (Claude's): the radius defines the
+  circle and the circle the radius, with π between them, so the outward leg and the around leg
+  can never be whole multiples of each other (at equal speed, a point firing both ways meets
+  itself at the opposite point after πR, against R out and R back); the loop closes only
+  because triggering comes in wholes. If the whole ring fires around at once, counter-running
+  waves stand on the circle, and only whole numbers of wavelengths fit: the ring keeps counts
+  and the rest washes out over passes (built in by closure, not discovered).
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
