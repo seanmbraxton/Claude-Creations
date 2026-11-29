@@ -23,11 +23,17 @@ class HoleLevel(nn.Module):
         self.start = nn.ModuleList([nn.Linear(d_in, 2) for _ in ct.PR])
         self.fall = nn.ModuleList([nn.Linear(d_in, 1) for _ in ct.PR])     # step down into the hole
         self.read = nn.ModuleList([nn.Sequential(nn.Linear(3, 64), nn.ReLU(), nn.Linear(64, p)) for p in ct.PR])
+        self.snap = False      # after training: round every turn to the nearest exact step of p's ring
 
     def forward(self, X, lens):
         outs, L = [], torch.tensor(lens)
         for j, p in enumerate(ct.PR):
-            unit = lambda v: v / (v.abs() + 1e-6)
+            def unit(v, p=p):
+                v = v / (v.abs() + 1e-6)
+                if self.snap:
+                    step = 2 * torch.pi / (p - 1)
+                    v = torch.exp(1j * torch.round(torch.angle(v) / step) * step)
+                return v
             z = unit(torch.view_as_complex(self.start[j](X[:, 0]).contiguous()))
             k = nn.functional.softplus(self.fall[j](X[:, 0]))[:, 0]
             for t in range(1, X.shape[1]):
@@ -40,7 +46,7 @@ class HoleLevel(nn.Module):
         return outs
 
 
-def run(steps=3000, lr=5e-3):
+def run(steps=3000, lr=5e-3, snap_after=False):
     ct.OPSET[:] = [1]; ct.N = 10 ** 30
     d = ct.chord(np.array([1])).shape[-1] + 2
     net = HoleLevel(d); opt = torch.optim.Adam(net.parameters(), lr); ce = nn.CrossEntropyLoss()
@@ -48,6 +54,7 @@ def run(steps=3000, lr=5e-3):
         X, lens, Y = ct.encode_chains(ct.chain_batch([1, 2, 3], 256), "chord")
         out = net(X, lens); loss = sum(ce(o, Y[:, j]) for j, o in enumerate(out))
         opt.zero_grad(); loss.backward(); opt.step()
+    net.snap = snap_after
 
     def acc(ks):
         X, lens, Y = ct.encode_chains(ct.chain_batch(ks, 3000), "chord")
@@ -56,10 +63,12 @@ def run(steps=3000, lr=5e-3):
         per = {p: round(float((o.argmax(1) == Y[:, j]).float().mean()), 3) for j, (p, o) in enumerate(zip(ct.PR, out))}
         allok = round(float(torch.stack([o.argmax(1) == Y[:, j] for j, o in enumerate(out)], 1).all(1).float().mean()), 4)
         return {"all primes": allok, "per prime": per}
-    return {"1-3 factors (trained)": acc([1, 2, 3]), "4-6 factors": acc([4, 5, 6]), "10-12 factors": acc([10, 11, 12])}
+    return {"1-3 factors (trained)": acc([1, 2, 3]), "4-6 factors": acc([4, 5, 6]), "10-12 factors": acc([10, 11, 12]),
+            "20-24 factors": acc([20, 22, 24])}
 
 
 if __name__ == "__main__":
-    t = time.time(); r = run()
+    snap = "snap" in sys.argv
+    t = time.time(); r = run(snap_after=snap)
     print(json.dumps(r, indent=1), f"({time.time()-t:.0f}s)", flush=True)
-    json.dump(r, open("results/ai_hole_level.json", "w"), indent=1)
+    json.dump(r, open("results/ai_hole_level_snapped_after.json" if snap else "results/ai_hole_level.json", "w"), indent=1)
