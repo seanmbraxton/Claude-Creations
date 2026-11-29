@@ -1,0 +1,183 @@
+<title>Ring Relations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: the 3D scene of rings leads (each ring tilted about its own axis, a dot at its phase, a line to
+   the partner whose axis it turns around, coloured by whether they are locked); beside it controls, the
+   share locked, and which ratios the locks take. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#5a6676; --line:#d9dee6; --chip:#eef1f6; --accent:#2459c4;
+  --lock:#13875a; --free:#c3cad4; --ring:#2459c4;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e; --accent:#6f9fff;
+  --lock:#3fcf8e; --free:#3a434f; --ring:#6f9fff; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e; --accent:#6f9fff;
+  --lock:#3fcf8e; --free:#3a434f; --ring:#6f9fff; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1}
+h2{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:72ch;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+canvas{display:block;width:100%;border-radius:6px;background:var(--bg)}
+#scene{aspect-ratio:1/1}
+#lockh{height:100px}
+#ratios{height:120px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:.84rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:500}
+button:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:.86rem}
+.ctl output{font-family:var(--f-mono);font-size:.84rem}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--accent);height:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.tile .k{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-family:var(--f-mono);font-size:1.05rem;font-weight:500}
+.hint{font-size:.8rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.notes{font-size:.9rem;max-width:75ch;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">rings about rings · change, change of change · relations that migrate</div>
+    <h1>Ring Relations</h1>
+    <p class="lede">Each ring turns at its own rate, and that rate itself changes. Each ring has a partner: its own axis circles around the partner's axis, and its phase is pulled relative to the partner's phase. When two rates settle near a simple ratio and stay there, the pair locks. Nothing is fixed: rates drift, the drift of the rates drifts, rings migrate toward their partners, and a ring can let go and re-attach to a partner whose rhythm fits it better.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <canvas id="scene" aria-label="Rings in space, each tilted about its own axis, with a dot at its phase and a line to its partner"></canvas>
+      <div class="legend"><span><i class="sw" style="background:var(--lock)"></i>locked to its partner (label: its turns : partner's turns)</span><span><i class="sw" style="background:var(--free)"></i>not locked</span><span>short line from each ring's centre: its axis</span></div>
+    </div>
+    <div class="card">
+      <div class="row"><button class="primary" id="run">❚❚ Pause</button><button id="shake">Shake every rate</button><button id="reset">Start over</button></div>
+      <div class="ctl"><label for="K">pull between partners' phases</label><output id="KO"></output><input type="range" id="K" min="0" max="1.5" step="0.05"></div>
+      <div class="ctl"><label for="jerk">change of change (how restless the rates' drift is)</label><output id="jerkO"></output><input type="range" id="jerk" min="0" max="1" step="0.05"></div>
+      <div class="ctl"><label for="mig">migration (how readily relations re-form)</label><output id="migO"></output><input type="range" id="mig" min="0" max="1" step="0.05"></div>
+      <div class="ctl"><label for="ratepull">rates drawn toward their lock</label><output id="ratepullO"></output><input type="range" id="ratepull" min="0" max="1" step="0.05"></div>
+      <div class="stats">
+        <div class="tile"><div class="k">Locked pairs</div><div class="v" id="sLock"></div></div>
+        <div class="tile"><div class="k">Relations re-formed</div><div class="v" id="sMig"></div></div>
+        <div class="tile"><div class="k">Longest lock held</div><div class="v" id="sLong"></div></div>
+      </div>
+      <h2>Share locked, over time</h2>
+      <canvas id="lockh" aria-label="Share of rings locked to their partner over time"></canvas>
+      <h2>Which ratios the locks take (accumulated)</h2>
+      <canvas id="ratios" aria-label="How often each lock ratio has been held"></canvas>
+    </div>
+  </div>
+
+  <section class="card notes">
+    <h2>What to watch</h2>
+    <ul>
+      <li><b>Stability is relational.</b> A ring alone has nothing to be stable against. A lock exists only between a ring and the partner it turns around.</li>
+      <li><b>Change of change.</b> At zero, rates drift steadily and locks that form tend to last. Turned up, the rates' drift itself wanders, and only locks with enough pull survive it.</li>
+      <li><b>Migration.</b> Relations re-form toward partners with a simpler ratio. Watch whether the whole set settles into a few lasting relations or keeps rearranging.</li>
+      <li><b>Which ratios.</b> The histogram shows which locks the rings actually find and hold. Simple ratios have the widest basins; watch which ones the system favours.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),TAU=Math.PI*2,NR=14,DT=0.02,WIN=300;
+const RATIOS=[];for(let n=1;n<=5;n++)for(let m=1;m<=5;m++){const g=(a,b)=>b?g(b,a%b):a;if(g(m,n)===1)RATIOS.push([m,n]);}
+let S={K:0.6,jerk:0.3,mig:0.4,ratepull:0.4},C={},R=[],t=0,running=true,lockHist=[],ratioCount={},migrations=0,cam=0;
+let seed=9;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);};
+function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","accent","lock","free","ring"])C[c]=cs.getPropertyValue("--"+c).trim();}
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function rotAbout(v,k,a){const c=Math.cos(a),s=Math.sin(a),kv=cross(k,v),kd=dot(k,v);return v.map((x,i)=>x*c+kv[i]*s+k[i]*kd*(1-c));}
+function bestRatio(r){let best=null;for(const [m,n] of RATIOS){const e=Math.abs(r-m/n);if(!best||e<best.e)best={m,n,e};}return best;}
+function reset(){seed=9;R=[];t=0;lockHist=[];ratioCount={};migrations=0;
+  for(let i=0;i<NR;i++)R.push({c:[gauss()*.9,gauss()*.9,gauss()*.9],n:norm([gauss(),gauss(),gauss()]),th:rnd()*TAU,w:0.6+rnd()*1.6,a:0,p:(i+1+Math.floor(rnd()*(NR-1)))%NR,
+    hist:[],lockAge:0,lockRatio:null,longest:0});
+  R.forEach((r,i)=>{if(r.p===i)r.p=(i+1)%NR;});}
+function step(){t++;
+  const newTh=R.map((r,i)=>{const P=R[r.p],br=bestRatio(r.w/P.w);let pull=0;
+    // pulled relative to the partner's phase at the nearest simple ratio: m*partner - n*self
+    pull=S.K*Math.sin(br.m*P.th-br.n*r.th)/br.n;return r.th+(r.w+pull)*DT;});
+  R.forEach((r,i)=>{const P=R[r.p],br=bestRatio(r.w/P.w);
+    // change of change: the drift of the rate wanders, is damped, and is drawn toward the locked ratio
+    r.a+=(-0.6*r.a+S.jerk*0.8*gauss()+S.ratepull*1.5*(P.w*br.m/br.n-r.w))*DT;
+    r.w=Math.max(0.2,Math.min(3,r.w+r.a*DT));
+    r.th=newTh[i];
+    // the ring's axis circles around its partner's axis
+    r.n=norm(rotAbout(r.n,P.n,0.4*r.w*DT));
+    // the ring migrates toward its partner, kept apart from the others
+    for(let k=0;k<3;k++){r.c[k]+=0.02*(P.c[k]+0.5*P.n[k]-r.c[k])*DT*10;}
+    for(const o of R){if(o===r)continue;const d=r.c.map((x,k)=>x-o.c[k]),l=Math.hypot(...d);if(l<0.55){for(let k=0;k<3;k++)r.c[k]+=0.01*d[k]/(l+1e-3);}}
+    // lock detection over a window: rate ratio settled on a simple ratio, with no phase slips
+    r.hist.push([r.th,P.th,r.p]);if(r.hist.length>WIN)r.hist.shift();
+    let locked=false,lr=null;
+    if(r.hist.length===WIN&&r.hist.every(h=>h[2]===r.p)){const d1=r.hist[WIN-1][0]-r.hist[0][0],d2=r.hist[WIN-1][1]-r.hist[0][1];
+      if(Math.abs(d2)>0.5){const ratio=d1/d2,b=bestRatio(ratio);if(b.e<0.006){
+        let mn=Infinity,mx=-Infinity;for(const h of r.hist){const rel=b.m*h[1]-b.n*h[0];mn=Math.min(mn,rel);mx=Math.max(mx,rel);}if(mx-mn<2.2){locked=true;lr=`${b.m}:${b.n}`;}}}}
+    if(locked){r.lockAge=(r.lockRatio===lr?r.lockAge:0)+1;r.lockRatio=lr;r.longest=Math.max(r.longest,r.lockAge);if(t%10===0)ratioCount[lr]=(ratioCount[lr]||0)+1;}else{r.lockAge=0;r.lockRatio=null;}
+  });
+  // migration: an unlocked ring may re-attach to a partner whose rate makes a simpler ratio
+  if(S.mig>0&&t%20===0){const i=Math.floor(rnd()*NR),r=R[i];if(!r.lockRatio&&rnd()<S.mig){
+      const score=j=>{const b=bestRatio(r.w/R[j].w);return b.e*(b.m+b.n);};let best=r.p,bs=score(r.p);
+      for(let j=0;j<NR;j++){if(j===i)continue;const s=score(j);if(s<bs*0.7){bs=s;best=j;}}if(best!==r.p){r.p=best;r.hist=[];migrations++;}}}
+  if(t%10===0){lockHist.push(R.filter(r=>r.lockRatio).length/NR);if(lockHist.length>400)lockHist.shift();}
+  cam+=0.0015;}
+function shake(){for(const r of R){r.w=Math.max(0.2,Math.min(3,r.w*(0.7+0.6*rnd())));r.a=0;}}
+function fit(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2.5),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w:r.width,h:r.height};}
+function drawScene(){const {ctx,w,h}=fit($("scene"));ctx.clearRect(0,0,w,h);const sc=Math.min(w,h)*0.22,cx=w/2,cy=h/2,ca=Math.cos(cam),sa=Math.sin(cam),tilt=0.45;
+  const cen=[0,1,2].map(k=>R.reduce((acc,r)=>acc+r.c[k],0)/R.length);
+  const P=v0=>{const v=v0.map((x,k)=>x-cen[k]),x=v[0]*ca+v[2]*sa,z=-v[0]*sa+v[2]*ca,y=v[1]*Math.cos(tilt)-z*Math.sin(tilt),zz=v[1]*Math.sin(tilt)+z*Math.cos(tilt),f=3.2/(3.2+zz);return [cx+x*sc*f,cy-y*sc*f,zz];};
+  // partner lines
+  for(const r of R){const a=P(r.c),b=P(R[r.p].c);ctx.strokeStyle=r.lockRatio?C.lock:C.free;ctx.lineWidth=r.lockRatio?2:1;ctx.globalAlpha=r.lockRatio?.9:.6;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+  ctx.globalAlpha=1;
+  const order=R.map((r,i)=>[P(r.c)[2],i]).sort((a,b)=>b[0]-a[0]);
+  for(const [,i] of order){const r=R[i],u0=norm(cross(r.n,Math.abs(r.n[0])<.9?[1,0,0]:[0,1,0])),v0=cross(r.n,u0),rad=0.28;
+    ctx.strokeStyle=r.lockRatio?C.lock:C.ring;ctx.lineWidth=1.8;ctx.beginPath();
+    for(let k=0;k<=40;k++){const a=TAU*k/40,pt=P(r.c.map((x,j)=>x+rad*(u0[j]*Math.cos(a)+v0[j]*Math.sin(a))));k?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]);}ctx.stroke();
+    const ax=P(r.c.map((x,j)=>x+0.42*r.n[j])),c0=P(r.c);ctx.strokeStyle=C.muted;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c0[0],c0[1]);ctx.lineTo(ax[0],ax[1]);ctx.stroke();
+    const dp=P(r.c.map((x,j)=>x+rad*(u0[j]*Math.cos(r.th)+v0[j]*Math.sin(r.th))));ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(dp[0],dp[1],3,0,TAU);ctx.fill();
+    if(r.lockRatio){ctx.fillStyle=C.lock;ctx.font="500 10px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="center";ctx.fillText(r.lockRatio,c0[0],c0[1]-14);}}}
+function drawLockH(){const {ctx,w,h}=fit($("lockh"));ctx.clearRect(0,0,w,h);if(lockHist.length<2)return;const X=i=>4+(w-8)*i/(lockHist.length-1),Y=v=>h-6-(h-12)*v;
+  ctx.strokeStyle=C.line;ctx.beginPath();ctx.moveTo(4,Y(.5));ctx.lineTo(w-4,Y(.5));ctx.stroke();ctx.fillStyle=C.muted;ctx.font="10px "+getComputedStyle(document.body).fontFamily;ctx.fillText("half",6,Y(.5)-3);
+  ctx.strokeStyle=C.lock;ctx.lineWidth=2;ctx.beginPath();lockHist.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();}
+function drawRatios(){const {ctx,w,h}=fit($("ratios"));ctx.clearRect(0,0,w,h);const keys=Object.keys(ratioCount).sort((a,b)=>ratioCount[b]-ratioCount[a]).slice(0,10);if(!keys.length){ctx.fillStyle=C.muted;ctx.font="11px "+getComputedStyle(document.body).fontFamily;ctx.fillText("no locks held yet",6,16);return;}
+  const mx=Math.max(...keys.map(k=>ratioCount[k])),bw=(w-8)/keys.length;ctx.font="10px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="center";
+  keys.forEach((k,i)=>{const bh=(h-24)*ratioCount[k]/mx;ctx.fillStyle=C.lock;ctx.fillRect(4+i*bw+bw*.15,h-16-bh,bw*.7,bh);ctx.fillStyle=C.muted;ctx.fillText(k,4+i*bw+bw/2,h-4);});}
+function ui(){$("sLock").textContent=`${R.filter(r=>r.lockRatio).length} of ${NR}`;$("sMig").textContent=migrations;$("sLong").textContent=Math.max(...R.map(r=>r.longest))+" steps";
+  for(const k of ["K","jerk","mig","ratepull"])$(k+"O").textContent=(+S[k]).toFixed(2);}
+function draw(){drawScene();drawLockH();drawRatios();ui();}
+let fr=0;function loop(){if(running){for(let k=0;k<3;k++)step();if(++fr%2===0)draw();}requestAnimationFrame(loop);}
+$("run").addEventListener("click",()=>{running=!running;$("run").textContent=running?"❚❚ Pause":"▶ Run";});
+$("shake").addEventListener("click",()=>shake());
+$("reset").addEventListener("click",()=>{reset();draw();});
+for(const k of ["K","jerk","mig","ratepull"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;ui();});
+window.__rings={run:(n,o)=>{if(o)Object.assign(S,o);let lockedSum=0,c=0;for(let i=0;i<n;i++){step();if(i>n/2&&i%10===0){lockedSum+=R.filter(r=>r.lockRatio).length/NR;c++;}}draw();
+  return {lockedShare:+(lockedSum/c).toFixed(3),migrations,longest:Math.max(...R.map(r=>r.longest)),ratios:Object.entries(ratioCount).sort((a,b)=>b[1]-a[1]).slice(0,6)};},reset:()=>reset()};
+readColors();
+const onTheme=()=>{readColors();draw();},mq=matchMedia("(prefers-color-scheme: dark)");
+mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+new ResizeObserver(()=>draw()).observe(document.querySelector(".grid"));
+for(const k of ["K","jerk","mig","ratepull"])$(k).value=S[k];
+reset();draw();requestAnimationFrame(loop);
+})();
+</script>
