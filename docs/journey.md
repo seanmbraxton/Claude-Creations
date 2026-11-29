@@ -200,6 +200,14 @@ Place, Ring Relations, Relation Field.
   pulse (a threshold, like a count) rather than a proportional echo, the rhythm needs no tuning
   of the gap, unlike Claude's linear toy. A wave that weakens below threshold before arriving
   ends the cycle: distance as forgetting.
+- Beacons as the torus's two windings (owner): the beacon pair is almost a coupling between
+  toroidal and poloidal winding on an ε-horn torus. Readings: each winding is a beacon's loop,
+  and finishing one triggers the other; ε plays the separation (ring: apart; horn: the two meet
+  at the horn point, where the lag closes; spindle: they pass through each other). Triggering in
+  wholes gives a staircase of whole turns, the counting half of station 4's climb; the smooth
+  winding at ratio ρ is the proportional version. What the threshold drops is the remainder,
+  which in station 4 becomes the child's coupling. Open: the horn point as the place where a
+  rhythm's lag goes to zero.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
