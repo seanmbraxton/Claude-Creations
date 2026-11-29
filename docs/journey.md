@@ -1,0 +1,68 @@
+# The journey so far (remembered shape of the first session)
+
+What follows is what was judged worth keeping. Everything else became "not this"; the full
+transcript of that session existed outside this file and is not carried forward.
+
+## The arc
+
+1. **ε-horn torus and counting as return.** The starting brief: windings (t, p) on a torus whose
+   hole size ε runs from ring (> 0) through horn (0) to spindle (< 0); counting as an observer's
+   re-entry into a δ-neighbourhood; three-gap, Kac, continued fractions as checks.
+2. **Holes, eversion, lineages.** A domain of holes; eversion swaps toroidal and poloidal
+   windings; horn tori whose surface vortices spawn children through spikes; two parents
+   (mother +, father −); closed generational loops net to zero; a torus may be locally twisted but
+   globally untwisted as it resolves through its children.
+3. **Interference and pairing.** Every split at once with phases picks the divisors; opposite
+   parents pairing every way at once resolve exactly when the ratio is rational, in about
+   log(denominator) generations; consonance appears as speed of resolution.
+4. **Seams and passage.** Seams are open lines ending in vortex pairs; overlapping seams make
+   children; the angle of approach decides between jumping the gap (an instant) and climbing into
+   the child (an aeon); remembered whole windings are counts, the fractional seam is the remainder.
+5. **Primes as self-closing lineages.** A prime's ring of remainders has no holes and so no
+   children; its nonzero remainders form one rotation around 0; primes are ends of lineages that
+   return only through their own opening; square-root irrationals turn inward too; the sieve as
+   stripping echoes; recognition by memory versus by self-return.
+6. **Finite resolution.** Exact zero residual cannot be certified; resolution costs time;
+   difference is detectable in finite time, sameness never is; "the count is the continuum seen in
+   finite time"; holes as measure, each with its own time scale.
+7. **AI experiments.** Rotary position echoes (the golden ratio is the worst choice; independence
+   of rhythms matters); numbers as prime clocks (matched clocks are exact and extrapolate; memory
+   must rotate; a hole should open a new level, not erase to 0; models learn a ring only by seeing
+   it return; fuzzy locking beats hard snapping). See `results/ai_experiments.md`.
+8. **Rules as boundaries (fog mode).** Rules have edges with width ε; unmet differs from rejected;
+   recursive determination has several outcomes; rules learn only from grazing (tangent) cases;
+   the measured shapes the measurer.
+9. **Worlds without givens.** Living rules in a containing domain; a garden of rules in changing
+   weather; contrast in a flowing world declares rules and persistence lets them hold; what is
+   measured, and place itself, are measures too; each quality keeps its own time and place.
+10. **Relations of relations.** Rings oscillating about rings, with change and change of change;
+    relations that migrate; relational rhythms that can spiral into restlessness or settle
+    collectively; anchors stabilise what is around them; identity is the relations around which
+    others stabilise and orbit; memory as resistance to change relative to change; forgetting as
+    what remembering leaves out.
+
+## What ran aground (keep, so it is not repeated)
+
+- "Primes are an artifact of digits": primality does not depend on the base; it needs a unit and
+  grouping, not a base or a carry.
+- F1·F2 − (F1 + F2) is not always prime (it is the largest total the two cannot build by adding).
+- No recurrence or polynomial built from adding and multiplying yields only primes.
+- Cube roots do not need a new imaginary unit (all roots live in the complex plane); but 3D phase
+  needs roll, and with roll it works.
+- "A prime written in its own base is 10" says nothing: every n is 10 in base n.
+
+## Open threads
+
+- Memory as a conserved whole: forgetting only as the other side of remembering.
+- Ring qualities: do stable place counts favour or avoid primes?
+- A lineage zeta from closed lineages under the owner's rules.
+- Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
+- A number module: chord of prime clocks + magnitude clock + rotating memory with levels.
+
+## Pages (artifacts) built in the first session
+
+Torus Observer, Four-Flag Tetrahedron, Spike and Horn, Surface Vortices, Curved Successions,
+Vortex Lineage, Dual Families, Charge Compass, Twist Resolution, Split Interference, Seams and
+Tones, Jump Journey, Seam Passage, Lineage Disk, Noncommutative Lineage, Living Rules, Rule Garden,
+Contrast World, Own Time / Own Place, Ring Relations, Relation Field. Their sources are in
+`viewer/`.
