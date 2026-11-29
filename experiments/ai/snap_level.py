@@ -26,11 +26,14 @@ class SnapLevel(nn.Module):
         self.hard = False
 
     def step(self, logits, j):
+        hard = self.roots[j][logits.argmax(1)]
         if self.hard:
-            return self.roots[j][logits.argmax(1)]
+            return hard
+        # straight-through: the forward pass uses the exact step (same as at test time); gradients
+        # flow through the soft mixture
         w = torch.softmax(logits, 1).to(torch.complex64)
-        u = (w * self.roots[j][None, :]).sum(1)
-        return u / (u.abs() + 1e-6)
+        soft = (w * self.roots[j][None, :]).sum(1)
+        return hard + (soft - soft.detach())
 
     def forward(self, X, lens):
         outs, L = [], torch.tensor(lens)
