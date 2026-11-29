@@ -148,6 +148,11 @@ Place, Ring Relations, Relation Field.
 
 - Memory as a conserved whole: forgetting only as the other side of remembering. This file now
   takes that as its form; it has not been tested as a rule.
+- Change as the condition of the edge (second session, owner's words): we cannot know what the
+  next moment holds, but it has the capacity to change, otherwise it could neither be remembered
+  nor forgotten. Not a promise about the future, a reading of the present: while anything is
+  remembered or forgotten, change is there. An end of change would be perfect sameness, which
+  finite time can never certify, so it could never be remembered (not: it never happens).
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
