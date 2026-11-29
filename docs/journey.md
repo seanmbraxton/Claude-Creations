@@ -232,6 +232,14 @@ Place, Ring Relations, Relation Field.
   ε = 0, the horn point; what lies between holes is relation, not substance. A possible meeting
   with station 5: where a hole's boundary holds no further holes (a prime's holeless ring), the
   boundary of the boundary is truly empty and the lineage ends. Untested.
+- Contrast of relations (owner): contrast in relation to itself is constant, but contrast as a
+  measure is relational; the aim is to measure contrast in relation to the contrast of
+  relations. (Corrects Claude's "contrast of contrast cancels": not zero, constant.) Readings
+  (Claude's): the constant self-contrast is the unit, so the unit is not given but is contrast
+  meeting itself; a relation of relations is unchanged by any distortion both relations share
+  (scale both and a ratio of ratios stays), so it is the measure the measurer cannot bend, as far
+  as the bending is shared. Station 10's memory (resistance to change relative to change) already
+  has this second-order form.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
