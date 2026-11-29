@@ -153,6 +153,10 @@ Place, Ring Relations, Relation Field.
   nor forgotten. Not a promise about the future, a reading of the present: while anything is
   remembered or forgotten, change is there. An end of change would be perfect sameness, which
   finite time can never certify, so it could never be remembered (not: it never happens).
+- Ends need beginnings (owner): to know an end you need change to measure it by, and to know it
+  was *the* end you would have to remember the beginning. A known end is a return measured
+  against a remembered start, which is what counting was in station 1. An absolute end or
+  beginning would need a memory reaching past the change that memory is made of.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
