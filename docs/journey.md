@@ -157,6 +157,14 @@ Place, Ring Relations, Relation Field.
   was *the* end you would have to remember the beginning. A known end is a return measured
   against a remembered start, which is what counting was in station 1. An absolute end or
   beginning would need a memory reaching past the change that memory is made of.
+- Familiarity as memory not confined to time (owner): we call birth the beginning because we
+  remember nothing before it, choosing to confine remembering to time. But patterns, sensations,
+  likes and recurrences that draw us in may be memory too: recognition rather than recall. Echoes
+  in the journey: being drawn in is locking (the child entrained to the mother at birth);
+  familiar may mean *resolves fast* (consonance as speed of resolution); identity as the patterns
+  one locks to; pieces of forgotten rules carried as leanings rather than as rules. Limit: from
+  inside, familiarity carried from before cannot be told apart from a shape that simply resonates
+  (that would be a sameness claim); the pull itself, a difference, can be seen.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
