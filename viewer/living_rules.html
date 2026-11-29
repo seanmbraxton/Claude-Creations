@@ -1,0 +1,202 @@
+<title>Living Rules</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: the rule seen as one slice with the arriving case (left); the whole containing domain as a
+   map of the rule across every slice (right); counts of what happened, and the spread of the rule
+   against its drifting target. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#5a6676; --line:#d9dee6; --chip:#eef1f6;
+  --rule:#2459c4; --case:#d11f5d; --acc:#13875a; --rej:#7a8899; --shape:#c27c00; --unmet:#8a3ffc;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e;
+  --rule:#6f9fff; --case:#ff5c93; --acc:#3fcf8e; --rej:#8d9bb0; --shape:#f0b033; --unmet:#b48cff; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e;
+  --rule:#6f9fff; --case:#ff5c93; --acc:#3fcf8e; --rej:#8d9bb0; --shape:#f0b033; --unmet:#b48cff; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1}
+h2{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:72ch;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+canvas{display:block;width:100%;border-radius:6px;background:var(--bg)}
+#slice{aspect-ratio:1/1}
+#domain{aspect-ratio:4/3}
+#spread{height:110px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:.84rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--rule);color:var(--panel);border-color:var(--rule);font-weight:500}
+button:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--rule);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:.86rem}
+.ctl output{font-family:var(--f-mono);font-size:.84rem}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--rule);height:26px}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.tile .k{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-family:var(--f-mono);font-size:1.05rem;font-weight:500}
+.hint{font-size:.8rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.last{font-size:.95rem;font-weight:500;min-height:1.5em}
+.notes{font-size:.9rem;max-width:75ch;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">rules as boundaries · cases that roll · a domain where the rules can vary</div>
+    <h1>Living Rules</h1>
+    <p class="lede">The rule is a boundary, and it is not a single boundary. It is a family of boundaries stacked through a containing domain, so the rule varies with depth. Each case travels toward it along a path while rolling out of the plane, so it meets whichever version of the rule its roll has reached. Steep meetings get a verdict. Grazing meetings, within ε of tangent, reshape the rule toward the path. A case whose roll carries it beyond the domain finds no rule at all, and the domain grows a new slice. The spread of the rule across its domain is held near a target, and the target itself drifts.</p>
+  </header>
+
+  <div class="card">
+    <div class="row"><button class="primary" id="run">❚❚ Pause</button><button id="burst">Send 200 cases</button><button id="reset">Start over</button></div>
+    <div class="ctls">
+      <div class="ctl"><label for="eps">ε, the grazing band (degrees from tangent)</label><output id="epsO"></output><input type="range" id="eps" min="0" max="80" step="1"></div>
+      <div class="ctl"><label for="amp">roll out of the plane (amplitude)</label><output id="ampO"></output><input type="range" id="amp" min="0" max="2" step="0.05"></div>
+      <div class="ctl"><label for="freq">roll rate (turns along the path)</label><output id="freqO"></output><input type="range" id="freq" min="0" max="4" step="0.1"></div>
+      <div class="ctl"><label for="drift">how fast the target spread itself drifts</label><output id="driftO"></output><input type="range" id="drift" min="0" max="1" step="0.05"></div>
+    </div>
+    <p class="last" id="last"></p>
+    <div class="stats">
+      <div class="tile"><div class="k" style="color:var(--acc)">Judged: inside</div><div class="v" id="nAcc">0</div></div>
+      <div class="tile"><div class="k" style="color:var(--rej)">Judged: outside</div><div class="v" id="nRej">0</div></div>
+      <div class="tile"><div class="k" style="color:var(--shape)">Reshaped the rule</div><div class="v" id="nShape">0</div></div>
+      <div class="tile"><div class="k" style="color:var(--unmet)">Unmet: domain grew</div><div class="v" id="nUnmet">0</div></div>
+      <div class="tile"><div class="k">Slices in the domain</div><div class="v" id="nSlices">0</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 id="sliceTitle">The rule where the last case met it</h2>
+      <canvas id="slice" aria-label="The rule's boundary at the depth where the latest case met it, with the case's path"></canvas>
+      <div class="legend"><span><i class="sw" style="background:var(--rule)"></i>the rule at this depth</span><span><i class="sw" style="background:var(--case)"></i>the case's path (thicker where its roll is near this depth)</span><span><i class="sw" style="background:var(--shape)"></i>grazing contact</span></div>
+    </div>
+    <div class="card">
+      <h2>The whole containing domain</h2>
+      <canvas id="domain" aria-label="Map of the rule across the domain: angle around across, depth up; colour shows how far the boundary sits from its average"></canvas>
+      <p class="hint">Across: around the boundary. Up: depth in the containing domain (each row is one version of the rule). Warm means the boundary bulges outward there, cool means it's pulled in. New rows appear at the top and bottom when cases roll beyond the domain. Gold dots are grazing contacts, which reshape; purple marks unmet cases.</p>
+      <h2>Spread of the rule, against its drifting target</h2>
+      <canvas id="spread" aria-label="Variance of the rule across the domain over time, with the target"></canvas>
+      <p class="hint">Solid: the rule's spread. Dashed: the target it is held near. The target itself wanders: variance is the invariant, and eventually that changes too.</p>
+    </div>
+  </div>
+
+  <section class="card notes">
+    <h2>What to watch</h2>
+    <ul>
+      <li><b>ε = 0:</b> nothing ever grazes. Every case is judged and the rule never changes. That is the sharp cliff.</li>
+      <li><b>ε large:</b> more and more of the cases reshape the rule rather than being judged, and the rule is increasingly made of whatever touches it.</li>
+      <li><b>In between:</b> the rule judges most cases and is shaped by the few that graze it. It becomes the envelope of its nearest encounters.</li>
+      <li><b>Roll:</b> with no roll every case meets the same slice. With roll, the same path can be judged at one phase and reshape at another. Roll beyond the domain and the rule meets things it has no rule for, so it grows.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const TAU=Math.PI*2,$=id=>document.getElementById(id),NT=72,R0=1;
+let S={eps:12,amp:0.9,freq:1.2,drift:0.3},C={},W,lo,hi,R,counts,contacts,spreadHist,target,running=true,last=null,tick=0;
+function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","rule","case","acc","rej","shape","unmet"])C[c]=cs.getPropertyValue("--"+c).trim();}
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+function reset(){W=[];R=[];lo=-1;hi=1;for(let i=0;i<=8;i++){const w=-1+i*0.25;W.push(w);R.push(Array.from({length:NT},(_,k)=>R0+0.12*Math.cos(2*TAU*k/NT+w)+0.05*Math.sin(3*TAU*k/NT)));}
+  counts={acc:0,rej:0,shape:0,unmet:0};contacts=[];spreadHist=[];target=variance();last=null;}
+function variance(){let s=0,s2=0,n=0;for(const row of R)for(const v of row){s+=v;s2+=v*v;n++;}const m=s/n;return s2/n-m*m;}
+function rowAt(w){/* linear interpolation between slices */let i=0;while(i<W.length-1&&W[i+1]<w)i++;if(w<=W[0])return {i0:0,i1:0,f:0};if(w>=W[W.length-1])return {i0:W.length-1,i1:W.length-1,f:0};
+  const f=(w-W[i])/(W[i+1]-W[i]);return {i0:i,i1:i+1,f};}
+function radius(theta,w){const t=((theta%TAU)+TAU)%TAU/TAU*NT,k0=Math.floor(t)%NT,k1=(k0+1)%NT,g=t-Math.floor(t),{i0,i1,f}=rowAt(w);
+  const a=R[i0][k0]*(1-g)+R[i0][k1]*g,b=R[i1][k0]*(1-g)+R[i1][k1]*g;return a*(1-f)+b*f;}
+function growDomain(top){const src=top?R[R.length-1]:R[0],w=top?hi+0.25:lo-0.25;const child=src.map((v,k)=>v+0.06*(rnd()-.5)+0.04*Math.cos(TAU*k/NT*(1+Math.floor(rnd()*3))+rnd()*TAU));
+  if(top){W.push(w);R.push(child);hi=w;}else{W.unshift(w);R.unshift(child);lo=w;}}
+
+/* one case: a straight path in the plane toward the rule, rolling out of the plane as it goes */
+function sendCase(){const dirA=rnd()*TAU,off=(rnd()*2-1)*1.25,phase=rnd()*TAU;
+  const d=[Math.cos(dirA),Math.sin(dirA)],nrm=[-d[1],d[0]],start=[-d[0]*2.6+nrm[0]*off,-d[1]*2.6+nrm[1]*off];
+  const steps=520,ds=5.2/steps;let prevIn=null,hit=null,path=[];
+  for(let s=0;s<=steps;s++){const p=[start[0]+d[0]*s*ds,start[1]+d[1]*s*ds],w=S.amp*Math.sin(TAU*S.freq*s/steps+phase);path.push([p[0],p[1],w]);
+    if(w>hi+1e-9||w<lo-1e-9){hit={type:"unmet",p,w};break;}
+    const th=Math.atan2(p[1],p[0]),inside=Math.hypot(p[0],p[1])<radius(th,w);
+    if(prevIn===false&&inside){hit={type:"cross",p,w,th};break;}prevIn=inside;}
+  let rec;
+  if(!hit){counts.rej++;rec={type:"outside",path};}
+  else if(hit.type==="unmet"){counts.unmet++;growDomain(hit.w>0);rec={type:"unmet",path,at:hit.p,w:hit.w};contacts.push({th:Math.atan2(hit.p[1],hit.p[0]),w:hit.w,type:"unmet",t:tick});}
+  else{/* incidence: angle between the path and the boundary's tangent at the crossing */
+    const th=hit.th,r=radius(th,hit.w),dr=(radius(th+0.01,hit.w)-radius(th-0.01,hit.w))/0.02;
+    const radial=[Math.cos(th),Math.sin(th)],tang=[-Math.sin(th),Math.cos(th)],n=[radial[0]*r-tang[0]*dr,radial[1]*r-tang[1]*dr],nl=Math.hypot(n[0],n[1]);
+    const incid=Math.asin(Math.min(1,Math.abs((d[0]*n[0]+d[1]*n[1])/nl)))*180/Math.PI;     // 90 = head-on, 0 = tangent
+    if(incid<S.eps){counts.shape++;
+      /* reshape: pull the boundary out to the path's closest distance, so the path becomes tangent to it */
+      const dmin=Math.abs(start[0]*nrm[0]+start[1]*nrm[1]),{i0,i1,f}=rowAt(hit.w),kc=Math.round(((th%TAU)+TAU)%TAU/TAU*NT);
+      for(let dk=-6;dk<=6;dk++){const k=((kc+dk)%NT+NT)%NT,g=Math.exp(-dk*dk/8);for(const [i,wt] of [[i0,1-f],[i1,f]]){R[i][k]+=0.5*g*wt*(dmin-R[i][k]);}}
+      rec={type:"shape",path,at:hit.p,w:hit.w,incid};contacts.push({th,w:hit.w,type:"shape",t:tick});}
+    else{counts.acc++;rec={type:"inside",path,at:hit.p,w:hit.w,incid};}}
+  last=rec;if(contacts.length>400)contacts.shift();
+  /* variance is held near a target; the target drifts */
+  const V=variance(),gain=0.02*(target-V)/Math.max(V,1e-6);let m=0,n=0;for(const row of R)for(const v of row){m+=v;n++;}m/=n;
+  for(const row of R)for(let k=0;k<NT;k++)row[k]=m+(row[k]-m)*(1+Math.max(-0.05,Math.min(0.05,gain)));
+  target=Math.max(0.0005,target*(1+S.drift*0.03*(rnd()-.5)));spreadHist.push([variance(),target]);if(spreadHist.length>600)spreadHist.shift();tick++;}
+
+function fit(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2.5),Wd=Math.round(r.width*dpr),Hd=Math.round(r.height*dpr);
+  if(cv.width!==Wd||cv.height!==Hd){cv.width=Wd;cv.height=Hd;}const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w:r.width,h:r.height};}
+function drawSlice(){const {ctx,w,h}=fit($("slice"));ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2,sc=Math.min(w,h)/5.4,wv=last&&last.w!==undefined?last.w:0;
+  const P=([x,y])=>[cx+x*sc,cy-y*sc];
+  // faint neighbouring slices
+  for(const [dw,a] of [[-0.5,.18],[0.5,.18]]){const ww=Math.max(lo,Math.min(hi,wv+dw));ctx.strokeStyle=C.rule;ctx.globalAlpha=a;ctx.lineWidth=1;ctx.beginPath();for(let k=0;k<=180;k++){const th=TAU*k/180,r=radius(th,ww),[X,Y]=P([r*Math.cos(th),r*Math.sin(th)]);k?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();}
+  ctx.globalAlpha=1;ctx.strokeStyle=C.rule;ctx.lineWidth=2.4;ctx.beginPath();for(let k=0;k<=180;k++){const th=TAU*k/180,r=radius(th,wv),[X,Y]=P([r*Math.cos(th),r*Math.sin(th)]);k?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();
+  if(last){for(let i=1;i<last.path.length;i++){const a=last.path[i-1],b=last.path[i],near=Math.exp(-Math.pow((b[2]-wv)/0.25,2));ctx.strokeStyle=C.case;ctx.globalAlpha=0.25+0.75*near;ctx.lineWidth=1+3*near;ctx.beginPath();ctx.moveTo(...P(a));ctx.lineTo(...P(b));ctx.stroke();}
+    ctx.globalAlpha=1;if(last.at){const [X,Y]=P(last.at);ctx.fillStyle=last.type==="shape"?C.shape:last.type==="unmet"?C.unmet:C.acc;ctx.beginPath();ctx.arc(X,Y,6,0,TAU);ctx.fill();}}
+  $("sliceTitle").textContent=last&&last.w!==undefined?`The rule at depth ${wv.toFixed(2)}, where the last case met it`:"The rule (no meeting yet at a depth)";}
+function drawDomain(){const {ctx,w,h}=fit($("domain"));ctx.clearRect(0,0,w,h);const ml=34,mb=16,Wd=w-ml-6,Hd=h-mb-6,span=hi-lo;
+  let m=0,n=0,mx=0;for(const row of R)for(const v of row){m+=v;n++;}m/=n;for(const row of R)for(const v of row)mx=Math.max(mx,Math.abs(v-m));mx=Math.max(mx,0.05);
+  const rgb=h=>{const v=parseInt(h.slice(1),16);return [(v>>16)&255,(v>>8)&255,v&255];},cw=rgb(C.shape),cc=rgb(C.rule),cb=rgb(C.bg);
+  const rowH=Hd/(span/0.25+1);
+  R.forEach((row,i)=>{const y=6+Hd-(W[i]-lo)/span*(Hd-rowH)-rowH;row.forEach((v,k)=>{const t=(v-m)/mx,c=t>0?cw:cc,a=Math.min(1,Math.abs(t));ctx.fillStyle=`rgb(${cb.map((b,j)=>Math.round(b+(c[j]-b)*a)).join(",")})`;ctx.fillRect(ml+k/NT*Wd,y,Wd/NT+.6,rowH+.6);});});
+  ctx.fillStyle=C.muted;ctx.font="10px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="right";ctx.textBaseline="middle";
+  for(const wv of [lo,0,hi]){const y=6+Hd-(wv-lo)/span*(Hd-rowH)-rowH/2;ctx.fillText(wv.toFixed(1),ml-4,y);}
+  ctx.textAlign="center";ctx.textBaseline="top";ctx.fillText("around the boundary →",ml+Wd/2,h-mb+3);
+  for(const c of contacts){const x=ml+((c.th%TAU)+TAU)%TAU/TAU*Wd,y=6+Hd-(Math.max(lo,Math.min(hi,c.w))-lo)/span*(Hd-rowH)-rowH/2,age=Math.max(.25,1-(tick-c.t)/300);
+    ctx.globalAlpha=age;ctx.fillStyle=c.type==="shape"?C.shape:C.unmet;ctx.beginPath();ctx.arc(x,y,c.type==="shape"?2.4:3.2,0,TAU);ctx.fill();}ctx.globalAlpha=1;}
+function drawSpread(){const {ctx,w,h}=fit($("spread"));ctx.clearRect(0,0,w,h);if(spreadHist.length<2)return;const all=spreadHist.flat(),mn=Math.min(...all),mx0=Math.max(...all),pad=(mx0-mn)*0.15+1e-6,lo2=mn-pad,hi2=mx0+pad,X=i=>4+(w-8)*i/(spreadHist.length-1),Y=v=>h-6-(h-12)*(v-lo2)/(hi2-lo2);
+  ctx.strokeStyle=C.muted;ctx.setLineDash([4,3]);ctx.lineWidth=1.2;ctx.beginPath();spreadHist.forEach((s,i)=>i?ctx.lineTo(X(i),Y(s[1])):ctx.moveTo(X(i),Y(s[1])));ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=C.rule;ctx.lineWidth=2;ctx.beginPath();spreadHist.forEach((s,i)=>i?ctx.lineTo(X(i),Y(s[0])):ctx.moveTo(X(i),Y(s[0])));ctx.stroke();}
+function ui(){$("nAcc").textContent=counts.acc;$("nRej").textContent=counts.rej;$("nShape").textContent=counts.shape;$("nUnmet").textContent=counts.unmet;$("nSlices").textContent=R.length;
+  for(const k of ["eps","amp","freq","drift"])$(k+"O").textContent=k==="eps"?S.eps+"°":(+S[k]).toFixed(2);
+  if(last)$("last").innerHTML=last.type==="inside"?`<span style="color:var(--acc)">Judged inside.</span> Met the rule at ${last.incid.toFixed(0)}° from tangent: steep, so it was simply judged.`
+    :last.type==="outside"?`<span style="color:var(--rej)">Judged outside.</span> Its path passed the rule without touching.`
+    :last.type==="shape"?`<span style="color:var(--shape)">Reshaped the rule.</span> Met it ${last.incid.toFixed(1)}° from tangent, within ε, so the rule bent toward its path.`
+    :`<span style="color:var(--unmet)">Unmet.</span> Its roll carried it to depth ${last.w.toFixed(2)}, beyond any rule. The domain grew a new slice.`;}
+function draw(){drawSlice();drawDomain();drawSpread();ui();}
+let acc=0;function loop(ts){if(running){acc++;if(acc%6===0){sendCase();draw();}}requestAnimationFrame(loop);}
+$("run").addEventListener("click",()=>{running=!running;$("run").textContent=running?"❚❚ Pause":"▶ Run";});
+$("burst").addEventListener("click",()=>{for(let i=0;i<200;i++)sendCase();draw();});
+$("reset").addEventListener("click",()=>{seed=7;reset();draw();});
+for(const k of ["eps","amp","freq","drift"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;ui();});
+window.__sim={send:n=>{for(let i=0;i<n;i++)sendCase();draw();return {...counts,slices:R.length,variance:variance(),target};},set:o=>Object.assign(S,o),reset:()=>{seed=7;reset();}};
+readColors();
+const onTheme=()=>{readColors();draw();},mq=matchMedia("(prefers-color-scheme: dark)");
+mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+new ResizeObserver(()=>draw()).observe(document.querySelector(".grid"));
+for(const k of ["eps","amp","freq","drift"])$(k).value=S[k];
+reset();draw();requestAnimationFrame(loop);
+})();
+</script>
