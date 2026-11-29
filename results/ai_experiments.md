@@ -114,3 +114,24 @@ Conclusion: the representation matters only when the model's memory is also a ro
 rotating memory, addition extrapolates to 4x the trained length almost perfectly, where digits
 and chord-fed generic nets reach ~42-45% at 2x. Multiplication needs proper handling of the hole
 at 0 and better training; unresolved here.
+
+## E. The hole as a new dimension (`hole_level.py`)
+
+User's correction: falling into a prime's hole should not erase (0); it should open a new level.
+Memory per prime = (phase, level): n = p^k * u; factors turn the phase and add to the level.
+Multiplication-only chains, trained on 1-3 factors.
+
+| model | 1-3 factors | 4-6 factors | 10-12 factors |
+|---|---|---|---|
+| digits, generic net | 1.000 | 0.243 | - |
+| chord, generic net | 1.000 | 0.258 | - |
+| rotation only | 0.207 | 0.132 | 0.108 |
+| rotation, may collapse to 0 | 0.087 | 0.048 | 0.026 |
+| **phase + level** | **0.907** | **0.557** | **0.208** |
+
+Per prime, phase + level: 11 and 19 exact at every length; 7 rises from 0.436 (rotation only)
+to 0.925 trained, 0.726 at 4-6, 0.624 at 10-12; 13 and 17 degrade with length.
+Reading: opening a level instead of collapsing fixes the prime-7 failure in kind; the remaining
+loss with length looks like small errors in the learned turns accumulating (a learned angle that is
+slightly off drifts further each step), not a failure of the representation. Not yet tested:
+longer training or constraining turns to exact 1/(p-1) steps.
