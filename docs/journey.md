@@ -208,6 +208,16 @@ Place, Ring Relations, Relation Field.
   winding at ratio ρ is the proportional version. What the threshold drops is the remainder,
   which in station 4 becomes the child's coupling. Open: the horn point as the place where a
   rhythm's lag goes to zero.
+- Ring and axis (owner): one beacon emits a ring outward; the other lies on the ring's axis; at
+  some distance the ring fires back tangentially, the waves collide at the centre, and it fires
+  again: like coherence and decoherence, remembered and forgotten. Claude's reading (to be
+  confirmed): the flow of a horn torus, spreading out in the plane, turning back along the tube,
+  focusing through the centre. Illustration (Claude's rules; 200 ring points, random timing
+  jitter per pass): without refocusing, coherence decays over passes (jitter 0.3: 0.96, 0.64,
+  0.01 after 1, 10, 200 passes). If the centre fires a fresh whole ring only when arrivals are
+  coherent enough (threshold 0.5), the cycle survives every pass up to jitter 0.9 and dies at
+  1.2: a sharp edge. The focus at the centre is where the spread is forgotten and the rhythm
+  remembered whole.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
