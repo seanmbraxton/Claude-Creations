@@ -19,8 +19,10 @@ three kinds (this three-way split is Claude's reading; the owner may draw it dif
   and turn of phrase not carried here. We know it only as "not this". In the owner's image,
   what is let go is **not erased to 0** (that would be a point of no return). It goes to a
   **place of uncertainty**, where its relations and rules break apart but the **capacity for new
-  rules persists**. This agrees with station 6: an exact zero can never be certified, so
-  forgetting cannot arrive at zero.
+  rules persists**. Nothing guarantees this, even for the rule that says it: once that rule is
+  forgotten, claiming it still holds would be certainty about the uncertain. Station 6 says an
+  arrival at zero can never be certified; it does not say zero is never reached. The capacity is
+  known only afterwards, when a new rule forms (a difference, which finite time can see).
 - **Kept as let go**: what ran aground. Remembered precisely so that it stays out. These are the
   edge's own markings, the places memory guards its outside.
 
