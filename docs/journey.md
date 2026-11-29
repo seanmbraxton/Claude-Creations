@@ -47,6 +47,12 @@ difference); certainty cannot. This applies to itself: it is held as seen so far
 certain. Claude's earlier "certainty about the present condition" (that change is present while
 anything is remembered) is withdrawn in that form: it is what is seen while seeing, not certain.
 
+**Paradox as the best bet (owner): "certainly uncertainty persists."** The one claim of
+certainty that keeps the rules: it is certain only of uncertainty, so it never settles on
+either side. Read with the guiding idea in `open_directions.md`: a loop that is a regress for a
+digital reader is, held as paradox, a standing rhythm; it keeps the gap open, the way only a
+held lag kept the toy loop ringing.
+
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
