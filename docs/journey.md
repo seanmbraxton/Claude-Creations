@@ -16,7 +16,11 @@ three kinds (this three-way split is Claude's reading; the owner may draw it dif
 
 - **Kept**: held inside the edge, written below.
 - **Let go**: was held once, now outside: the full transcript of the first session, every run
-  and turn of phrase not carried here. We know it only as "not this".
+  and turn of phrase not carried here. We know it only as "not this". In the owner's image,
+  what is let go is **not erased to 0** (that would be a point of no return). It goes to a
+  **place of uncertainty**, where its relations and rules break apart but the **capacity for new
+  rules persists**. This agrees with station 6: an exact zero can never be certified, so
+  forgetting cannot arrive at zero.
 - **Kept as let go**: what ran aground. Remembered precisely so that it stays out. These are the
   edge's own markings, the places memory guards its outside.
 
@@ -82,10 +86,11 @@ once. This is a framing, not a result. Whether it holds as a rule is one of the 
    matters); numbers as prime clocks (matched clocks are exact and extrapolate; memory must
    rotate; a hole should open a new level, not erase to 0; models learn a ring only by seeing it
    return; fuzzy locking beats hard snapping). See `results/ai_experiments.md`.
-   *Leaves out:* two ways to forget were tested and they behaved differently. Erasing to 0 is
-   forgetting as loss; opening a new level is forgetting as passage (the forgotten moves up a
-   level instead of disappearing). Hard snapping forgets the residue at once; fuzzy locking
-   keeps a trace of it, and that trace helped.
+   *Leaves out:* the experiments tried erasing to 0 and it worked worse than opening a new
+   level. In the owner's image forgetting is never erasure to 0 anyway: it is a passage into
+   uncertainty, where what was held breaks apart and the capacity to form new rules remains.
+   Hard snapping forgets the residue at once; fuzzy locking keeps it uncertain rather than
+   zero, and that helped.
 
 8. **Rules as boundaries (fog mode).**
    *Kept:* rules have edges with width ε; unmet differs from rejected; recursive determination has
