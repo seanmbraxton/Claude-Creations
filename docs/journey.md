@@ -61,6 +61,14 @@ becoming-certain. In the ring illustration: where the centre never refocuses, th
 until the rhythm dissolves and there is nothing left to be uncertain about; where it refocuses,
 each pass becomes whole and fresh uncertainty arises, pass after pass. The paradox now carries
 something, like the beacons.
+
+Where and when (owner): the uncertain always has the potential to become whole anywhere, anytime,
+but when and where are uncertain, and that uncertainty is what allows the becoming. Readings
+(Claude's): a certain place and time would be a fixed point, a sameness, and nothing would
+become; becoming everywhere at once would also be a sameness. Uncertain locus keeps wholes
+scattered among the not-yet-whole, and that scatter is contrast. The ring's centre as the place
+of refocusing was Claude's rule, one possibility among many. Open: are the odds even everywhere,
+or do leanings (familiarity, imprint) tilt where wholes tend to form without fixing it?
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
