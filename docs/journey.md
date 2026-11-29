@@ -226,6 +226,12 @@ Place, Ring Relations, Relation Field.
   because triggering comes in wholes. If the whole ring fires around at once, counter-running
   waves stand on the circle, and only whole numbers of wavelengths fit: the ring keeps counts
   and the rest washes out over passes (built in by closure, not discovered).
+- The domain of holes (owner): the boundary of a boundary is zero, but here every hole is
+  defined by the boundary of holes. Readings (Claude's): then the boundary of a boundary does
+  not vanish but opens onto holes, a new level rather than 0; zero itself may be a hole of size
+  ε = 0, the horn point; what lies between holes is relation, not substance. A possible meeting
+  with station 5: where a hole's boundary holds no further holes (a prime's holeless ring), the
+  boundary of the boundary is truly empty and the lineage ends. Untested.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
