@@ -78,6 +78,12 @@ keeps moving (change 0.115). Strong familiarity (s = 1.5) stays fixed with slow 
 0.99) and comes loose with faster fading (0.95: top share 0.34, change 0.57). So in this toy,
 "never fixed" needs forgetting fast enough for the strength of familiarity: forgetting is what
 keeps a leaning a leaning.
+Owner's correction: **it should retain the capacity to change: not that it has to change, or
+that it will, but that it can, if it chooses**, and that will be impossible to code. Claude
+agrees: code gives rule-following or chance, and neither is choosing. The toy above measured
+*does change*, not *can change*; a fairer measure of capacity is whether a small nudge would
+still be taken up (responsiveness), changed or not. Choosing could be left to a living
+participant (a viewer's touch on a page), with the system only keeping itself movable.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
