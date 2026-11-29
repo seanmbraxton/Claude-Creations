@@ -78,8 +78,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
   <div class="grid">
     <section class="card" aria-label="The field">
       <div class="fieldbox"><canvas id="field" tabindex="0" aria-label="Field of places. Tap a place to touch it."></canvas></div>
-      <p class="hint">Each ring is one whole forming. Larger, brighter places are where the field leans. A tap adds the same
-        small touch to the nearest place; touches show in orange.</p>
+      <p class="hint">Each ring is one whole forming, fading as it travels. Larger, brighter places are where the field leans. A tap adds the same
+        small touch to the nearest place; touches show in orange. For now a ring that reaches another place does nothing to it.</p>
     </section>
 
     <section class="card" aria-label="Readings and controls">
@@ -100,6 +100,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
           <input id="d" type="range" min="0" max="100" step="1" value="39"></div>
         <div class="ctl"><label for="pace">Pace</label><output id="paceOut"></output>
           <input id="pace" type="range" min="2" max="80" step="1" value="18"></div>
+        <div class="ctl"><label for="reach">How far a ring travels before it fades</label><output id="reachOut"></output>
+          <input id="reach" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></div>
         <div class="row"><button id="pause" type="button">Pause</button><button id="reset" type="button">Start over</button></div>
       </div>
 
@@ -153,7 +155,8 @@ function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1
 const lay=mulberry(7), pts=[];
 while(pts.length<N){const x=.08+.84*lay(), y=.08+.84*lay(); if(pts.every(p=>Math.hypot(p.x-x,p.y-y)>.12)) pts.push({x,y});}
 
-let s=1.5, decay=.95, pace=18, paused=false;
+let s=1.5, decay=.95, pace=18, paused=false, reach=.5;
+const RING_SPEED=.25; // field widths per second
 let f=new Float64Array(N), rings=[], touches=[], hist=[], traceData=[], acc=0, last=performance.now();
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let C={};
@@ -196,10 +199,11 @@ function drawField(dt){
   const p=odds(f,new Float64Array(N)); let pmax=0; for(const v of p) pmax=Math.max(pmax,v);
   const m=Math.min(w,h);
   // rings: a whole forming, spreading and fading
-  rings=rings.filter(r=>(r.t+=dt)<1.6);
-  for(const r of rings){const q=pts[r.i];const k=r.t/1.6;
-    fctx.beginPath();fctx.arc(q.x*w,q.y*h,4+k*m*.16,0,Math.PI*2);
-    fctx.strokeStyle=C.ring;fctx.globalAlpha=(1-k)*.55;fctx.lineWidth=1.5;fctx.stroke();}
+  const life=reach/RING_SPEED;
+  rings=rings.filter(r=>(r.t+=dt)<life); if(rings.length>500) rings.splice(0,rings.length-500);
+  for(const r of rings){const q=pts[r.i];const k=r.t/life;
+    fctx.beginPath();fctx.arc(q.x*w,q.y*h,4+r.t*RING_SPEED*m,0,Math.PI*2);
+    fctx.strokeStyle=C.ring;fctx.globalAlpha=(1-k)*.5;fctx.lineWidth=1.5;fctx.stroke();}
   touches=touches.filter(r=>(r.t+=dt)<2.2);
   for(const r of touches){const q=pts[r.i];const k=r.t/2.2;
     fctx.beginPath();fctx.arc(q.x*w,q.y*h,6+k*m*.1,0,Math.PI*2);
@@ -251,10 +255,12 @@ function setLabels(){
   $('sOut').textContent=s.toFixed(2);
   const hl=halfLife(decay); $('dOut').textContent=decay>=1?'none':'half-life '+Math.round(hl)+' wholes';
   $('paceOut').textContent=pace+' wholes/s';
+  $('reachOut').textContent=reach.toFixed(2)+' of the field';
 }
 $('s').addEventListener('input',e=>{s=+e.target.value;setLabels();});
 $('d').addEventListener('input',e=>{decay=fadeOf(e.target.value);setLabels();});
 $('pace').addEventListener('input',e=>{pace=+e.target.value;setLabels();});
+$('reach').addEventListener('input',e=>{reach=+e.target.value;setLabels();});
 $('pause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';});
 function reset(){f=new Float64Array(N);hist=[];traceData=[];rings=[];touches=[];}
 $('reset').addEventListener('click',reset);
@@ -268,7 +274,7 @@ field.addEventListener('pointerdown',e=>touchAt(e.clientX,e.clientY));
 field.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();
   const p=odds(f,new Float64Array(N));let lo=0;for(let i=1;i<N;i++)if(p[i]<p[lo])lo=i;f[lo]+=TOUCH;touches.push({i:lo,t:0});}});
 
-decay=fadeOf($('d').value); s=+$('s').value; pace=+$('pace').value; setLabels();
+decay=fadeOf($('d').value); s=+$('s').value; pace=+$('pace').value; reach=+$('reach').value; setLabels();
 for(let k=0;k<400;k++) step(); rings=[];
 readings(); setInterval(readings,600);
 requestAnimationFrame(frame);
