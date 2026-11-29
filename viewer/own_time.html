@@ -1,0 +1,141 @@
+<title>Own Time, Own Place</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: one panel per quality. In each, every thing is a ribbon: across is that quality's own time
+   for that thing (it ticks only when the thing changes distinguishably in that quality); up is that
+   quality's own place (things that cannot be told apart in it sit together). Controls and counts below. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#5a6676; --line:#d9dee6; --chip:#eef1f6; --accent:#2459c4;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e; --accent:#6f9fff; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e; --accent:#6f9fff; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1}
+h2{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:72ch;margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+canvas{display:block;width:100%;border-radius:6px;background:var(--bg)}
+.q canvas{aspect-ratio:3/2}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{font:inherit;font-size:.84rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--panel);border-color:var(--accent);font-weight:500}
+button:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:.86rem}
+.ctl output{font-family:var(--f-mono);font-size:.84rem}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--accent);height:26px}
+.qstats{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.hint{font-size:.8rem;color:var(--muted)}
+.notes{font-size:.9rem;max-width:75ch;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">no shared clock · no shared space · each quality keeps its own</div>
+    <h1>Own Time, Own Place</h1>
+    <p class="lede">Forty things, each carrying three qualities. There are no positions and no shared clock. In each quality, a thing's time ticks only when it changes there by more than ε: a thing can be old in one quality and young in another. In each quality, things share a place when they can't be told apart there, and are separated where they can. Each panel is one quality's world: every ribbon is one thing, running across its own time in that quality, at the place it occupies in that quality.</p>
+  </header>
+
+  <div class="card">
+    <div class="row"><button class="primary" id="run">❚❚ Pause</button><button id="kick">Disturb everything</button><button id="reset">Start over</button></div>
+    <div class="ctls">
+      <div class="ctl"><label for="eps">ε, what can be told apart</label><output id="epsO"></output><input type="range" id="eps" min="0.01" max="0.2" step="0.005"></div>
+      <div class="ctl"><label for="noise">restlessness</label><output id="noiseO"></output><input type="range" id="noise" min="0" max="0.03" step="0.001"></div>
+      <div class="ctl"><label for="couple">coupling between qualities</label><output id="coupleO"></output><input type="range" id="couple" min="0" max="1" step="0.05"></div>
+      <div class="ctl"><label for="pull">pull toward the indistinguishable</label><output id="pullO"></output><input type="range" id="pull" min="0" max="0.3" step="0.01"></div>
+    </div>
+  </div>
+
+  <div class="panels" id="panels"></div>
+
+  <section class="card notes">
+    <h2>Reading it</h2>
+    <ul>
+      <li><b>Across is that quality's own time, per thing.</b> A ribbon only advances when its thing changes distinguishably in that quality. Long ribbons have lived through many resolvable changes; short ones have hardly aged there.</li>
+      <li><b>Up is that quality's own place.</b> Each thing sits at its value in this quality, and wherever two neighbours can be told apart the gap between them is stretched open into a seam: a border. Things in one band are a place. The same two things can share a band in one panel and be far apart in another.</li>
+      <li><b>Pull draws things toward what they can't distinguish from themselves,</b> so places gather. Restlessness pushes them apart, and splits places.</li>
+      <li><b>Coupling lets sharing a place in one quality pull things together in the others,</b> but only things already near there (within a few ε). At zero, the three worlds ignore each other. Turned up, places in one quality start to echo in the others.</li>
+      <li><b>ε decides everything at once:</b> how many places there are, how fast each thing ages, and where the borders fall.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),NT=40,NQ=3,QNAMES=["first quality","second quality","third quality"],HMAX=600;
+let S={eps:0.06,noise:0.008,couple:0.3,pull:0.08},C={},X,last,ticks,hist,running=true,step=0;
+let seed=3;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","accent"])C[c]=cs.getPropertyValue("--"+c).trim();}
+function reset(){seed=3;X=[];last=[];ticks=[];hist=[];step=0;
+  for(let i=0;i<NT;i++){X.push(Array.from({length:NQ},()=>rnd()));last.push(X[i].slice());ticks.push(Array(NQ).fill(0));hist.push(Array.from({length:NQ},()=>[]));}}
+/* places in one quality: group things that can't be told apart (within eps), chained along the line */
+function places(q){const order=[...Array(NT).keys()].sort((a,b)=>X[a][q]-X[b][q]),groups=[];let cur=[order[0]];
+  for(let k=1;k<NT;k++){if(X[order[k]][q]-X[order[k-1]][q]<=S.eps)cur.push(order[k]);else{groups.push(cur);cur=[order[k]];}}groups.push(cur);return groups;}
+function slots(q,groups){/* each thing at its own value; borders between places stretched open into seams */
+  const pos=Array(NT),gap=0.12,tot=1+gap*(groups.length-1);groups.forEach((g,gi)=>g.forEach(i=>{pos[i]=1-(X[i][q]+gap*gi)/tot;}));return pos;}
+function tick(){step++;
+  const P=[];for(let q=0;q<NQ;q++){const g=places(q),pi=Array(NT);g.forEach((gr,k)=>gr.forEach(i=>pi[i]=k));P.push({g,pi});}
+  const nx=X.map(r=>r.slice());
+  for(let i=0;i<NT;i++)for(let q=0;q<NQ;q++){
+    // pull toward those i can't distinguish from itself in q
+    let m=0,c=0;for(let j=0;j<NT;j++)if(Math.abs(X[j][q]-X[i][q])<=S.eps){m+=X[j][q];c++;}m/=c;let v=X[i][q]+S.pull*(m-X[i][q]);
+    // coupling: things sharing i's place in another quality pull on i's value in q
+    for(let r=0;r<NQ;r++){if(r===q)continue;let mm=0,cc=0;for(let j=0;j<NT;j++)if(j!==i&&Math.abs(X[j][r]-X[i][r])<=S.eps&&Math.abs(X[j][q]-X[i][q])<=3*S.eps){mm+=X[j][q];cc++;}if(cc){mm/=cc;v+=S.couple*0.04*(mm-X[i][q]);}}
+    v+=S.noise*(rnd()*2-1)*2;nx[i][q]=Math.min(1,Math.max(0,v));}
+  X=nx;
+  // each quality's own clock, per thing: ticks only on a distinguishable change
+  for(let q=0;q<NQ;q++){const pos=slots(q,places(q));
+    for(let i=0;i<NT;i++){if(Math.abs(X[i][q]-last[i][q])>S.eps){ticks[i][q]++;last[i][q]=X[i][q];hist[i][q].push([ticks[i][q],pos[i]]);if(hist[i][q].length>HMAX)hist[i][q].shift();}
+      else if(hist[i][q].length===0)hist[i][q].push([0,pos[i]]);
+      else{const h=hist[i][q];h[h.length-1]=[h[h.length-1][0],pos[i]];}}}}
+function kick(){for(let i=0;i<NT;i++)for(let q=0;q<NQ;q++)X[i][q]=Math.min(1,Math.max(0,X[i][q]+0.25*(rnd()*2-1)));}
+const panels=[];
+for(let q=0;q<NQ;q++){const d=document.createElement("div");d.className="card q";d.innerHTML=`<h2>${QNAMES[q][0].toUpperCase()+QNAMES[q].slice(1)}: its own time and place</h2><canvas aria-label="Ribbons of all things in the ${QNAMES[q]}: across is their own time in it, up is their place in it"></canvas><div class="qstats"></div>`;$("panels").appendChild(d);panels.push(d);}
+function fit(cv){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2.5),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w:r.width,h:r.height};}
+function draw(){for(let q=0;q<NQ;q++){const {ctx,w,h}=fit(panels[q].querySelector("canvas"));ctx.clearRect(0,0,w,h);
+    let tmax=1;for(let i=0;i<NT;i++)tmax=Math.max(tmax,ticks[i][q]);const t0=Math.max(0,tmax-HMAX),X0=6,W0=w-12,Y=p=>6+(h-12)*p,Xt=t=>X0+W0*(t-t0)/Math.max(1,tmax-t0);
+    for(let i=0;i<NT;i++){const hh=hist[i][q];if(!hh.length)continue;ctx.strokeStyle=`hsl(${i*360/NT} 65% 52%)`;ctx.globalAlpha=.85;ctx.lineWidth=1.6;ctx.beginPath();
+      hh.forEach(([t,p],k)=>{const xx=Xt(t),yy=Y(p);k?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);});
+      const [tl,pl]=hh[hh.length-1];ctx.lineTo(Xt(tl)+3,Y(pl));ctx.stroke();ctx.globalAlpha=1;ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(Xt(tl)+3,Y(pl),2.2,0,Math.PI*2);ctx.fill();}
+    const g=places(q),ages=ticks.map(t=>t[q]),mn=Math.min(...ages),mx=Math.max(...ages);
+    panels[q].querySelector(".qstats").textContent=`${g.length} places · youngest thing has aged ${mn}, oldest ${mx} (in this quality's own ticks)`;}
+  for(const k of ["eps","noise","couple","pull"])$(k+"O").textContent=(+S[k]).toFixed(3).replace(/0+$/,"").replace(/\.$/,"");}
+let fr=0;function loop(){if(running){tick();if(++fr%2===0)draw();}requestAnimationFrame(loop);}
+$("run").addEventListener("click",()=>{running=!running;$("run").textContent=running?"❚❚ Pause":"▶ Run";});
+$("kick").addEventListener("click",()=>{kick();});
+$("reset").addEventListener("click",()=>{reset();draw();});
+for(const k of ["eps","noise","couple","pull"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;draw();});
+window.__own={run:(n,o)=>{if(o)Object.assign(S,o);for(let i=0;i<n;i++)tick();draw();
+  const out={};for(let q=0;q<NQ;q++){const ages=ticks.map(t=>t[q]);out["q"+q]={places:places(q).length,minAge:Math.min(...ages),maxAge:Math.max(...ages)};}
+  // echo between qualities: how often two things sharing a place in quality 0 also share one in quality 1
+  const g0=places(0),g1=places(1),p1=Array(NT);g1.forEach((g,k)=>g.forEach(i=>p1[i]=k));let same=0,pairs=0;
+  for(const g of g0)for(let a=0;a<g.length;a++)for(let b=a+1;b<g.length;b++){pairs++;if(p1[g[a]]===p1[g[b]])same++;}
+  out.echo=pairs?+(same/pairs).toFixed(3):null;return out;},reset:()=>reset()};
+readColors();
+const onTheme=()=>{readColors();draw();},mq=matchMedia("(prefers-color-scheme: dark)");
+mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+new ResizeObserver(()=>draw()).observe($("panels"));
+for(const k of ["eps","noise","couple","pull"])$(k).value=S[k];
+reset();draw();requestAnimationFrame(loop);
+})();
+</script>
