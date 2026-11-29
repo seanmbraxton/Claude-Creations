@@ -106,6 +106,13 @@ about 0.6, nothing new forms; near 0.65 the field rests, then bursts, then rests
 crossings cascade until the page's limit of 500 rings (Claude's cap) holds them. Born places
 mostly fade fast, since each whole also feeds forgetting. The bursts at the edge may be the first
 sign of resting-yet-ready; not yet measured by the dials, which still leave crossings out.
+- Light carries time (owner, "wild thought"). Readings (Claude's, fog): a place knows another only
+  by what arrives, so time between places is delivered, not shared; each place's now is its
+  arrivals (station 9: each quality keeps its own time). A shared now is made only where carried
+  times meet: a crossing, or conception as both parents' seams dropping together. Two distant
+  nows being *the same* is a sameness claim and cannot be certified. If the carrier fades with
+  distance (as rings do), far places receive older and fainter time: distance as forgetting.
+  Open: does light carry time as content, or is its carrying what time is?
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
