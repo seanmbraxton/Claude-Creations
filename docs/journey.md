@@ -69,6 +69,15 @@ become; becoming everywhere at once would also be a sameness. Uncertain locus ke
 scattered among the not-yet-whole, and that scatter is contrast. The ring's centre as the place
 of refocusing was Claude's rule, one possibility among many. Open: are the odds even everywhere,
 or do leanings (familiarity, imprint) tilt where wholes tend to form without fixing it?
+Owner: **it leans, shaped by familiarity, but never fixed.**
+Illustration (Claude's rules; 20 places, 40000 becomings, 5 runs each): each whole forms at a
+place with odds (1 + familiarity)^s, adds to that place's familiarity, and all familiarity fades
+by a factor each step. Without fading, the leaning freezes (s = 1: spread out but hardly moving
+late on, change 0.003) or one place takes everything (s = 1.5). With fading 0.999 at s = 1 it
+keeps moving (change 0.115). Strong familiarity (s = 1.5) stays fixed with slow fading (0.999,
+0.99) and comes loose with faster fading (0.95: top share 0.34, change 0.57). So in this toy,
+"never fixed" needs forgetting fast enough for the strength of familiarity: forgetting is what
+keeps a leaning a leaning.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
