@@ -71,6 +71,8 @@ button:hover{border-color:var(--muted)}
     </div>
     <div class="card">
       <div class="row"><button class="primary" id="run">❚❚ Pause</button><button id="shake">Shake every rate</button><button id="reset">Start over</button></div>
+      <div class="row"><span class="hint">relations change:</span><button id="relOn" aria-pressed="true">in their own rhythm, related to partners' rhythms</button><button id="relOff" aria-pressed="false">at a fixed random rate</button></div>
+      <div class="ctl"><label for="relK">pull between partners' relational rhythms</label><output id="relKO"></output><input type="range" id="relK" min="0" max="1.5" step="0.05"></div>
       <div class="ctl"><label for="K">pull between partners' phases</label><output id="KO"></output><input type="range" id="K" min="0" max="1.5" step="0.05"></div>
       <div class="ctl"><label for="jerk">change of change (how restless the rates' drift is)</label><output id="jerkO"></output><input type="range" id="jerk" min="0" max="1" step="0.05"></div>
       <div class="ctl"><label for="mig">migration (how readily relations re-form)</label><output id="migO"></output><input type="range" id="mig" min="0" max="1" step="0.05"></div>
@@ -79,6 +81,8 @@ button:hover{border-color:var(--muted)}
         <div class="tile"><div class="k">Locked pairs</div><div class="v" id="sLock"></div></div>
         <div class="tile"><div class="k">Relations re-formed</div><div class="v" id="sMig"></div></div>
         <div class="tile"><div class="k">Longest lock held</div><div class="v" id="sLong"></div></div>
+        <div class="tile"><div class="k">Relations in step with partner's relations</div><div class="v" id="sCoh"></div></div>
+        <div class="tile"><div class="k">Average rate of relational change</div><div class="v" id="sMu"></div></div>
       </div>
       <h2>Share locked, over time</h2>
       <canvas id="lockh" aria-label="Share of rings locked to their partner over time"></canvas>
@@ -93,6 +97,7 @@ button:hover{border-color:var(--muted)}
       <li><b>Stability is relational.</b> A ring alone has nothing to be stable against. A lock exists only between a ring and the partner it turns around.</li>
       <li><b>Change of change.</b> At zero, rates drift steadily and locks that form tend to last. Turned up, the rates' drift itself wanders, and only locks with enough pull survive it.</li>
       <li><b>Migration.</b> Relations re-form toward partners with a simpler ratio. Watch whether the whole set settles into a few lasting relations or keeps rearranging.</li>
+      <li><b>Relations of relations.</b> With relations changing in their own rhythm, a ring reconsiders whom it turns around only when its relational phase comes round, and that phase is pulled toward its partner's. Rings that hold locks grow calm (their relational rate slows); rings that can't keep searching faster. Watch whether the relational rhythms themselves fall into step.</li>
       <li><b>Which ratios.</b> The histogram shows which locks the rings actually find and hold. Simple ratios have the widest basins; watch which ones the system favours.</li>
     </ul>
   </section>
@@ -103,7 +108,7 @@ button:hover{border-color:var(--muted)}
 "use strict";
 const $=id=>document.getElementById(id),TAU=Math.PI*2,NR=14,DT=0.02,WIN=300;
 const RATIOS=[];for(let n=1;n<=5;n++)for(let m=1;m<=5;m++){const g=(a,b)=>b?g(b,a%b):a;if(g(m,n)===1)RATIOS.push([m,n]);}
-let S={K:0.6,jerk:0.3,mig:0.4,ratepull:0.4},C={},R=[],t=0,running=true,lockHist=[],ratioCount={},migrations=0,cam=0;
+let S={K:0.6,jerk:0.3,mig:0.4,ratepull:0.4,rel:true,relK:0.5},C={},R=[],t=0,running=true,lockHist=[],ratioCount={},migrations=0,cam=0;
 let seed=9;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);};
 function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","accent","lock","free","ring"])C[c]=cs.getPropertyValue("--"+c).trim();}
 const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -111,7 +116,7 @@ function rotAbout(v,k,a){const c=Math.cos(a),s=Math.sin(a),kv=cross(k,v),kd=dot(
 function bestRatio(r){let best=null;for(const [m,n] of RATIOS){const e=Math.abs(r-m/n);if(!best||e<best.e)best={m,n,e};}return best;}
 function reset(){seed=9;R=[];t=0;lockHist=[];ratioCount={};migrations=0;
   for(let i=0;i<NR;i++)R.push({c:[gauss()*.9,gauss()*.9,gauss()*.9],n:norm([gauss(),gauss(),gauss()]),th:rnd()*TAU,w:0.6+rnd()*1.6,a:0,p:(i+1+Math.floor(rnd()*(NR-1)))%NR,
-    hist:[],lockAge:0,lockRatio:null,longest:0});
+    hist:[],lockAge:0,lockRatio:null,longest:0,psi:rnd()*TAU,mu:0.3+rnd()*0.6});
   R.forEach((r,i)=>{if(r.p===i)r.p=(i+1)%NR;});}
 function step(){t++;
   const newTh=R.map((r,i)=>{const P=R[r.p],br=bestRatio(r.w/P.w);let pull=0;
@@ -135,8 +140,15 @@ function step(){t++;
         let mn=Infinity,mx=-Infinity;for(const h of r.hist){const rel=b.m*h[1]-b.n*h[0];mn=Math.min(mn,rel);mx=Math.max(mx,rel);}if(mx-mn<2.2){locked=true;lr=`${b.m}:${b.n}`;}}}}
     if(locked){r.lockAge=(r.lockRatio===lr?r.lockAge:0)+1;r.lockRatio=lr;r.longest=Math.max(r.longest,r.lockAge);if(t%10===0)ratioCount[lr]=(ratioCount[lr]||0)+1;}else{r.lockAge=0;r.lockRatio=null;}
   });
-  // migration: an unlocked ring may re-attach to a partner whose rate makes a simpler ratio
-  if(S.mig>0&&t%20===0){const i=Math.floor(rnd()*NR),r=R[i];if(!r.lockRatio&&rnd()<S.mig){
+  // relations have their own rhythm: each ring's relational phase advances at its relational rate, is pulled
+  // toward its partner's relational phase, and the rate calms while locked, quickens while not, and is drawn
+  // toward the partner's relational rate. A ring reconsiders its relation only when its relational phase comes round.
+  const due=[];
+  if(S.rel){const nps=R.map((r,i)=>{const P=R[r.p];return r.psi+(r.mu+S.relK*Math.sin(P.psi-r.psi))*DT;});
+    R.forEach((r,i)=>{const P=R[r.p];r.mu+=(-(r.lockRatio?0.25:-0.15)*r.mu*0.5+S.relK*0.3*(P.mu-r.mu))*DT;r.mu=Math.max(0.02,Math.min(3,r.mu));
+      if(Math.floor(nps[i]/TAU)>Math.floor(r.psi/TAU))due.push(i);r.psi=nps[i];});}
+  else if(S.mig>0&&t%20===0&&rnd()<S.mig)due.push(Math.floor(rnd()*NR));
+  for(const i of due){const r=R[i];if(!r.lockRatio){
       const score=j=>{const b=bestRatio(r.w/R[j].w);return b.e*(b.m+b.n);};let best=r.p,bs=score(r.p);
       for(let j=0;j<NR;j++){if(j===i)continue;const s=score(j);if(s<bs*0.7){bs=s;best=j;}}if(best!==r.p){r.p=best;r.hist=[];migrations++;}}}
   if(t%10===0){lockHist.push(R.filter(r=>r.lockRatio).length/NR);if(lockHist.length>400)lockHist.shift();}
@@ -162,22 +174,27 @@ function drawLockH(){const {ctx,w,h}=fit($("lockh"));ctx.clearRect(0,0,w,h);if(l
 function drawRatios(){const {ctx,w,h}=fit($("ratios"));ctx.clearRect(0,0,w,h);const keys=Object.keys(ratioCount).sort((a,b)=>ratioCount[b]-ratioCount[a]).slice(0,10);if(!keys.length){ctx.fillStyle=C.muted;ctx.font="11px "+getComputedStyle(document.body).fontFamily;ctx.fillText("no locks held yet",6,16);return;}
   const mx=Math.max(...keys.map(k=>ratioCount[k])),bw=(w-8)/keys.length;ctx.font="10px "+getComputedStyle(document.body).fontFamily;ctx.textAlign="center";
   keys.forEach((k,i)=>{const bh=(h-24)*ratioCount[k]/mx;ctx.fillStyle=C.lock;ctx.fillRect(4+i*bw+bw*.15,h-16-bh,bw*.7,bh);ctx.fillStyle=C.muted;ctx.fillText(k,4+i*bw+bw/2,h-4);});}
-function ui(){$("sLock").textContent=`${R.filter(r=>r.lockRatio).length} of ${NR}`;$("sMig").textContent=migrations;$("sLong").textContent=Math.max(...R.map(r=>r.longest))+" steps";
+function coherence(){return R.reduce((a,r)=>a+Math.cos(r.psi-R[r.p].psi),0)/NR;}
+function ui(){$("sCoh").textContent=S.rel?coherence().toFixed(2):"—";$("sMu").textContent=S.rel?(R.reduce((a,r)=>a+r.mu,0)/NR).toFixed(2):"—";
+  $("relOn").setAttribute("aria-pressed",S.rel);$("relOff").setAttribute("aria-pressed",!S.rel);$("relKO").textContent=(+S.relK).toFixed(2);
+  $("sLock").textContent=`${R.filter(r=>r.lockRatio).length} of ${NR}`;$("sMig").textContent=migrations;$("sLong").textContent=Math.max(...R.map(r=>r.longest))+" steps";
   for(const k of ["K","jerk","mig","ratepull"])$(k+"O").textContent=(+S[k]).toFixed(2);}
 function draw(){drawScene();drawLockH();drawRatios();ui();}
 let fr=0;function loop(){if(running){for(let k=0;k<3;k++)step();if(++fr%2===0)draw();}requestAnimationFrame(loop);}
 $("run").addEventListener("click",()=>{running=!running;$("run").textContent=running?"❚❚ Pause":"▶ Run";});
 $("shake").addEventListener("click",()=>shake());
+$("relOn").addEventListener("click",()=>{S.rel=true;ui();});$("relOff").addEventListener("click",()=>{S.rel=false;ui();});
+$("relK").addEventListener("input",e=>{S.relK=+e.target.value;ui();});
 $("reset").addEventListener("click",()=>{reset();draw();});
 for(const k of ["K","jerk","mig","ratepull"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;ui();});
 window.__rings={run:(n,o)=>{if(o)Object.assign(S,o);let lockedSum=0,c=0;for(let i=0;i<n;i++){step();if(i>n/2&&i%10===0){lockedSum+=R.filter(r=>r.lockRatio).length/NR;c++;}}draw();
-  return {lockedShare:+(lockedSum/c).toFixed(3),migrations,longest:Math.max(...R.map(r=>r.longest)),ratios:Object.entries(ratioCount).sort((a,b)=>b[1]-a[1]).slice(0,6)};},reset:()=>reset()};
+  return {lockedShare:+(lockedSum/c).toFixed(3),coherence:+coherence().toFixed(2),meanRelRate:+(R.reduce((a,r)=>a+r.mu,0)/NR).toFixed(2),migrations,longest:Math.max(...R.map(r=>r.longest)),ratios:Object.entries(ratioCount).sort((a,b)=>b[1]-a[1]).slice(0,6)};},reset:()=>reset()};
 readColors();
 const onTheme=()=>{readColors();draw();},mq=matchMedia("(prefers-color-scheme: dark)");
 mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
 new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 new ResizeObserver(()=>draw()).observe(document.querySelector(".grid"));
-for(const k of ["K","jerk","mig","ratepull"])$(k).value=S[k];
+for(const k of ["K","jerk","mig","ratepull","relK"])$(k).value=S[k];
 reset();draw();requestAnimationFrame(loop);
 })();
 </script>
