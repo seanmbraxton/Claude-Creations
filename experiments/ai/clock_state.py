@@ -22,7 +22,9 @@ class ClockState(nn.Module):
         super().__init__()
         self.turn = nn.ModuleList([nn.Linear(d_in, 2) for _ in ct.PR])      # input -> a turn (as a 2-vector)
         self.start = nn.ModuleList([nn.Linear(d_in, 2) for _ in ct.PR])     # first number -> initial phase
-        self.read = nn.ModuleList([nn.Linear(2, p) for p in ct.PR])
+        self.read = nn.ModuleList([nn.Linear(3, p) for p in ct.PR])
+        self.gate = nn.ModuleList([nn.Linear(d_in, 1) for _ in ct.PR])      # lets a turn also collapse into 0
+        self.use_gate = False
 
     def forward(self, X, lens):
         outs = []
@@ -31,17 +33,20 @@ class ClockState(nn.Module):
             z = z / (z.abs() + 1e-6)
             for t in range(1, X.shape[1]):
                 u = torch.view_as_complex(self.turn[j](X[:, t]).contiguous()); u = u / (u.abs() + 1e-6)
+                if self.use_gate:
+                    u = u * torch.sigmoid(self.gate[j](X[:, t]))[:, 0]
                 live = (torch.tensor(lens) > t)
                 z = torch.where(live, z * u, z)
-            outs.append(self.read[j](torch.view_as_real(z)))
+            r = torch.view_as_real(z)
+            outs.append(self.read[j](torch.cat([r, z.abs()[:, None]], 1)))
         return outs
 
 
-def run(opset, steps=2500):
+def run(opset, steps=2500, gate=False):
     ct.OPSET[:] = opset
     ct.N = 10 ** 30          # targets are remainders, so results may exceed the digit range
     d = ct.chord(np.array([1])).shape[-1] + 2
-    net = ClockState(d); opt = torch.optim.Adam(net.parameters(), 1e-2); ce = nn.CrossEntropyLoss()
+    net = ClockState(d); net.use_gate = gate; opt = torch.optim.Adam(net.parameters(), 1e-2); ce = nn.CrossEntropyLoss()
     for s in range(steps):
         X, lens, Y = ct.encode_chains(ct.chain_batch([1, 2, 3], 256), "chord")
         out = net(X, lens); loss = sum(ce(o, Y[:, j]) for j, o in enumerate(out))
@@ -57,7 +62,11 @@ def run(opset, steps=2500):
 
 if __name__ == "__main__":
     res = {}
-    for name, opset in (("plus", [0]), ("times", [1])):
-        t = time.time(); r = run(opset); res[name] = r
+    runs = (("plus", [0], False), ("times", [1], False), ("times, can fall into 0", [1], True))
+    if len(sys.argv) > 1: runs = [r for r in runs if r[0] == sys.argv[1]]
+    for name, opset, gate in runs:
+        t = time.time(); r = run(opset, gate=gate); res[name] = r
         print(f"clock-state | {name:5s} {r}  ({time.time()-t:.0f}s)", flush=True)
-    json.dump(res, open("results/ai_clock_state.json", "w"), indent=1)
+    import os
+    old = json.load(open("results/ai_clock_state.json")) if os.path.exists("results/ai_clock_state.json") else {}
+    old.update(res); json.dump(old, open("results/ai_clock_state.json", "w"), indent=1)
