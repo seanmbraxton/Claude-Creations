@@ -113,6 +113,12 @@ sign of resting-yet-ready; not yet measured by the dials, which still leave cros
   nows being *the same* is a sameness claim and cannot be certified. If the carrier fades with
   distance (as rings do), far places receive older and fainter time: distance as forgetting.
   Open: does light carry time as content, or is its carrying what time is?
+  Owner: how might light measure its own time other than by phase relations with other qualities?
+  Readings (Claude's): alone, light meets only itself, and contrast with itself is constant, so a
+  carrier alone has no time; its time exists only as phase relative to others, where it meets
+  them. Phase turns around a circle, so it holds only the remainder; whole turns are forgotten in
+  it. Elapsed time would then need both: phase (the remainder) and a count of wholes kept by
+  something that remembers, as in station 4.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
