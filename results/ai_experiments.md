@@ -135,3 +135,32 @@ Reading: opening a level instead of collapsing fixes the prime-7 failure in kind
 loss with length looks like small errors in the learned turns accumulating (a learned angle that is
 slightly off drifts further each step), not a failure of the representation. Not yet tested:
 longer training or constraining turns to exact 1/(p-1) steps.
+
+## F. Snapping, returns and fuzzy locking (`snap_level.py`, `hole_level.py`)
+
+All on multiplication chains, phase + level memory. "All" = every prime right.
+
+| variant | trained on | 1-3 | 4-6 | 10-12 | 20-24 | 30-36 |
+|---|---|---|---|---|---|---|
+| exact steps, soft in training / hard at test | 1-3 | 0.002 | 0.000 | 0.000 | 0.000 | - |
+| exact steps, straight-through | 1-3 | 0.191 | 0.016 | 0.004 | 0.002 | - |
+| continuous, snapped only at test | 1-3 | 0.012 | 0.002 | 0.000 | 0.004 | - |
+| continuous, no lock | 1-3 + 8-12 (sees returns) | 0.578 | 0.155 | 0.112 | 0.063 | 0.006 |
+| fuzzy lock eps 0.15 | 1-3 + 8-12 | 0.463 | 0.117 | 0.100 | 0.045 | 0.007 |
+| **fuzzy lock eps 0.30** | 1-3 + 8-12 | 0.431 | **0.243** | **0.246** | **0.264** | **0.263** |
+| fuzzy lock eps 0.50 (whole step: like hard snapping) | 1-3 + 8-12 | 0.246 | 0.088 | 0.052 | 0.041 | 0.022 |
+
+Per prime (sees returns): 11, 13, 19 exact at every length up to 36 factors without locking;
+7 high (level catches multiples of 7); 17 never learns its ring (the all-primes ceiling).
+With eps 0.3, prime 17 holds at ~0.28-0.29 at every length instead of decaying to 0.006, and
+all-primes accuracy stops falling with length (flat ~0.26 from 4 to 36 factors).
+
+Findings:
+- Hard exactness fails (training cannot learn through it; snapping after training scrambles
+  the model's own local angles).
+- Seeing the ring return in training is what teaches its true period: 11, 13, 19 become exact
+  to 12x the short training length.
+- Moderate fuzzy locking (eps 0.3 of a step) stops error from growing with length; a tight basin
+  does little, and a whole-step basin (effectively discrete) hurts. Fuzzy beats discrete.
+- Unresolved: prime 17 gets stuck on a wrong ring in training (an optimisation problem; more
+  seeds or steps untested).
