@@ -1,0 +1,213 @@
+<title>Vortex Lineage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: the closed lineage of four horn tori leads; the bow slider, the generation stepper and the
+   charge bookkeeping sit beside it. Charge colors match Surface Vortices (+1 gold, −1 blue). */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#17202b; --muted:#5a6676; --line:#d9dee6; --chip:#eef1f6;
+  --torus:#7a8899; --plus:#c27c00; --minus:#2459c4; --flow:#cf3b30; --flowm:#0e8f9c;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e;
+  --torus:#8d9bb0; --plus:#f0b033; --minus:#6f9fff; --flow:#ff6a5c; --flowm:#4fd8e6; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1217; --panel:#161b22; --ink:#e4e8ee; --muted:#8e99a8; --line:#29313b; --chip:#1e252e;
+  --torus:#8d9bb0; --plus:#f0b033; --minus:#6f9fff; --flow:#ff6a5c; --flowm:#4fd8e6; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 28px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.1}
+h2{font-size:1.05rem}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:68ch;margin-top:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+canvas{display:block;width:100%;aspect-ratio:1/1;border-radius:6px;background:var(--bg);touch-action:none;cursor:grab}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.tile .k{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tile .v{font-family:var(--f-mono);font-size:1.1rem;font-weight:500;font-variant-numeric:tabular-nums}
+.tile .s{font-size:.74rem;color:var(--muted)}
+.gen{font-size:.95rem;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:.84rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+:focus-visible{outline:2px solid var(--minus);outline-offset:2px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.ctl label{font-size:.86rem}
+.ctl output{font-family:var(--f-mono);font-size:.82rem}
+.ctl input{grid-column:1/-1;width:100%;accent-color:var(--minus);height:26px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.hint{font-size:.78rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:500;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+td.num{font-family:var(--f-mono);text-align:right}
+.notes{font-size:.9rem;max-width:75ch;display:flex;flex-direction:column;gap:8px}
+.notes ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">a balanced pair on every torus · four generations</div>
+    <h1>Vortex Lineage</h1>
+    <p class="lede">Four horn tori sit at the corners of a tetrahedron. Each carries a balanced pair at two separate points on its surface: a +1 vortex on top of the tube and a −1 antivortex underneath. Each spike leaves straight out along the surface normal, curves outward, and arrives along the child's axis into its horn point. The +1 goes forward around the loop and the −1 backward, and both close after four generations.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <canvas id="cv" aria-label="Four horn tori at the corners of a tetrahedron, each with a +1 vortex and a −1 antivortex sending spikes around the loop in opposite directions"></canvas>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--plus)"></i>+1 vortex and its spike (counterclockwise)</span>
+        <span><i class="sw" style="background:var(--minus)"></i>−1 antivortex and its spike (clockwise)</span>
+        <span><i class="sw" style="background:var(--flow)"></i><i class="sw" style="background:var(--flowm)"></i>one unit of each charge travelling</span>
+      </div>
+      <p class="hint">Drag to turn it. Each spike is thick where it leaves its vortex and narrows to a point at the next horn point. The thin line through each torus is its axis: the +1 arrives along it from one end and the −1 from the other.</p>
+    </div>
+    <div class="card">
+      <div class="ctl"><label for="bow">how far the spikes bow outward</label><output id="bowO"></output><input type="range" id="bow" min="0" max="1" step="0.01"></div>
+      <div class="status">
+        <div class="tile"><div class="k">Leaves off the normal by</div><div class="v" id="dep"></div><div class="s">both charges</div></div>
+        <div class="tile"><div class="k">Arrives off the child's axis by</div><div class="v" id="arr"></div><div class="s">both charges</div></div>
+        <div class="tile"><div class="k">Center angle</div><div class="v">109.47°</div><div class="s">between two corners</div></div>
+      </div>
+      <div class="gen" id="gen"></div>
+      <div class="row"><button id="step">Follow one spike of each</button><button id="play">Play</button><button id="reset">Back to the parent</button></div>
+      <table><thead><tr><th>On every torus</th><th style="text-align:right">Charge</th></tr></thead><tbody>
+        <tr><td>+1 vortex, top of the tube (sends forward)</td><td class="num">+1</td></tr>
+        <tr><td>−1 antivortex, underneath (sends backward)</td><td class="num">−1</td></tr>
+        <tr><td>Surface total</td><td class="num">0</td></tr>
+        <tr><td>Arriving along the axis: +1 from one end, −1 from the other</td><td class="num">0</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <section class="card notes">
+    <h2>What this shows</h2>
+    <ul>
+      <li><b>Every torus is balanced on its own.</b> Its surface holds one vortex and one antivortex at two separate points, so the charges add to zero without the pair cancelling. Each spike leaves along the surface normal at its own vortex.</li>
+      <li><b>The −1 spikes trace the same family backward.</b> Following the +1 spikes you go parent → child → grandchild → great-grandchild → parent. Following the −1 spikes from the parent you go parent → great-grandchild → grandchild → child → parent. The opposite charge visits the same lineage in reverse order.</li>
+      <li><b>Arrival is along the child's axis.</b> Each child's axis lies along the direction of the loop. The +1 comes in traveling forward along it and the −1 traveling backward, so they enter the horn point through its two opposite cones.</li>
+      <li><b>The angles.</b> From the center, any two corners are 109.47° apart. The readouts measure how closely each spike leaves along its surface normal and arrives along its child's axis.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+const TAU=Math.PI*2,$=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const s3=1/Math.sqrt(3);
+const V=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v=>v.map(x=>x*s3));
+const NAMES=["parent","child","grandchild","great-grandchild"];
+const RH=0.13,LANE=0.07;
+let bow=0.5,k=0,anim=null,auto=false,clock=0;
+const view={yaw:0.55,pitch:0.35};
+let C={};
+function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","torus","plus","minus","flow","flowm"])C[c]=cs.getPropertyValue("--"+c).trim();}
+const rgb=h=>{const v=parseInt(h.replace("#",""),16);return [(v>>16)&255,(v>>8)&255,v&255];};
+const rgba=(h,a)=>{const [r,g,b]=rgb(h);return `rgba(${r},${g},${b},${a})`;};
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s);
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a),norm=a=>mul(a,1/len(a));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const nxt=j=>(j+1)%4,prv=j=>(j+3)%4;
+
+/* each torus: axis along the loop, the +1 vortex on top of the tube (normal = +axis), the −1 underneath */
+function axisOf(j){const d=sub(V[nxt(j)],V[prv(j)]),t=sub(d,mul(V[j],dot(d,V[j])));return norm(t);}
+function frame(a){const h=Math.abs(a[2])<0.9?[0,0,1]:[1,0,0],e1=norm(cross(a,h));return [e1,cross(a,e1)];}
+function torusInfo(j){const a=axisOf(j),out=V[j];   // V[j] is already perpendicular to the axis
+  return {a,srcPlus:add(V[j],mul(add(out,a),RH)),srcMinus:add(V[j],mul(sub(out,a),RH))};}
+/* a spike: leaves along the surface normal, bulges outward, arrives along the child's axis */
+const L1=0.34,L2=0.34;
+function bez(P0,P1,P2,P3,s){const u=1-s;return [0,1,2].map(i=>u*u*u*P0[i]+3*u*u*s*P1[i]+3*u*s*s*P2[i]+s*s*s*P3[i]);}
+function spikeGen(j,dir,s){
+  const t=torusInfo(j),m=dir>0?nxt(j):prv(j),am=axisOf(m);
+  const P0=dir>0?t.srcPlus:t.srcMinus,n0=mul(t.a,dir),P3=V[m],arrive=mul(am,dir);
+  const P1=add(P0,mul(n0,L1)),P2=sub(P3,mul(arrive,L2));
+  const base=bez(P0,P1,P2,P3,s),mid=norm(add(V[j],V[m]));
+  return add(base,mul(mid,bow*0.32*16*s*s*(1-s)*(1-s)));}   // bulge vanishes with its slope at both ends
+const spikePlus=(j,s)=>spikeGen(j,1,s),spikeMinus=(j,s)=>spikeGen(j,-1,s);
+const arc=(i,j,s)=>{const a=V[i],b=V[j],OM=Math.acos(-1/3);return add(mul(a,Math.sin((1-s)*OM)/Math.sin(OM)),mul(b,Math.sin(s*OM)/Math.sin(OM)));};
+
+function update(){
+  $("bowO").textContent=bow.toFixed(2);
+  const ang=(u,v)=>Math.acos(Math.max(-1,Math.min(1,dot(norm(u),norm(v)))))*180/Math.PI;
+  let dep=0,arr=0;
+  for(let j=0;j<4;j++)for(const dir of [1,-1]){const t=torusInfo(j),m=dir>0?nxt(j):prv(j);
+    dep=Math.max(dep,ang(sub(spikeGen(j,dir,1e-4),spikeGen(j,dir,0)),mul(t.a,dir)));
+    arr=Math.max(arr,ang(sub(spikeGen(j,dir,1),spikeGen(j,dir,1-1e-4)),mul(axisOf(m),dir)));}
+  $("dep").textContent=dep.toFixed(2)+"°";$("arr").textContent=arr.toFixed(2)+"°";
+  const g=((k%4)+4)%4,gm=((-k%4)+4)%4;
+  $("gen").innerHTML=k===0?"Both charges start at the parent."
+    :(g===0?`After ${k} spikes both charges are back at the parent.`:`After ${k} spike${k>1?"s":""}: the +1 charge is at the <b>${NAMES[g]}</b>, the −1 charge at the <b>${NAMES[gm]}</b>.`);
+}
+
+function draw(){
+  const cv=$("cv"),r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2.5),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  const w=r.width,h=r.height;ctx.clearRect(0,0,w,h);
+  const sc=Math.min(w,h)*0.32,cx=w/2,cy=h/2;
+  const cyw=Math.cos(view.yaw),syw=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
+  const P=p=>{const X=p[0]*cyw-p[1]*syw,Y=p[0]*syw+p[1]*cyw;return [cx+X*sc,cy-(Y*sp+p[2]*cp)*sc,Y*cp-p[2]*sp];};
+  const items=[],font=getComputedStyle(document.body).fontFamily;
+  if(bow>0.02)items.push({d:9,f:()=>{ctx.strokeStyle=rgba(C.muted,0.25*bow);ctx.setLineDash([3,5]);ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,sc,0,TAU);ctx.stroke();ctx.setLineDash([]);}});
+  for(const [i,j] of [[0,2],[1,3]])for(let m=0;m<20;m++){const a=P(arc(i,j,m/20)),b=P(arc(i,j,(m+1)/20));
+    items.push({d:(a[2]+b[2])/2,f:()=>{ctx.setLineDash([4,4]);ctx.strokeStyle=rgba(C.muted,0.5);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);}});}
+  // spikes
+  for(let j=0;j<4;j++)for(const [fn,col] of [[spikePlus,C.plus],[spikeMinus,C.minus]]){const N=40;
+    for(let m=0;m<N;m++){const a=P(fn(j,m/N)),b=P(fn(j,(m+1)/N)),wd=1+5.5*Math.pow(1-m/N,1.2);
+      items.push({d:(a[2]+b[2])/2-0.001,f:()=>{ctx.lineCap="round";ctx.strokeStyle=rgba(col,0.88);ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}});}}
+  // tori, vortex pair, horn point, labels
+  const gp=((k%4)+4)%4;
+  for(let j=0;j<4;j++){const t=torusInfo(j),[e1,e2]=frame(t.a),col=rgb(C.torus),c0=V[j];
+    const pt=(u,v)=>{const rho=RH+RH*Math.cos(TAU*v),z=RH*Math.sin(TAU*v),cu=Math.cos(TAU*u),su=Math.sin(TAU*u);return [0,1,2].map(i=>c0[i]+rho*(cu*e1[i]+su*e2[i])+z*t.a[i]);};
+    const NU=28,NV=14,G=[];for(let i=0;i<=NU;i++){G[i]=[];for(let m=0;m<=NV;m++)G[i][m]=P(pt(i/NU,m/NV));}
+    for(let i=0;i<NU;i++)for(let m=0;m<NV;m++){const A=G[i][m],B=G[i+1][m],D=G[i+1][m+1],E=G[i][m+1],sh=0.55+0.45*Math.abs(Math.cos(TAU*(m+0.5)/NV-0.6));
+      const fill=`rgba(${Math.round(col[0]*sh)},${Math.round(col[1]*sh)},${Math.round(col[2]*sh)},0.5)`;
+      items.push({d:(A[2]+B[2]+D[2]+E[2])/4,f:()=>{ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.lineTo(D[0],D[1]);ctx.lineTo(E[0],E[1]);ctx.closePath();ctx.fill();}});}
+    for(const [src,sg,c] of [[t.srcPlus,1,C.plus],[t.srcMinus,-1,C.minus]]){const vs=P(src);
+      items.push({d:vs[2]-0.02,f:()=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();for(let q=0;q<=40;q++){const an=sg*(q/40*TAU*1.6+clock*2),rr=1.5+q/40*5,x=vs[0]+rr*Math.cos(an),y=vs[1]+rr*Math.sin(an);q?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}});}
+    {const A1=P(add(c0,mul(t.a,RH*2.2))),A2=P(sub(c0,mul(t.a,RH*2.2)));items.push({d:(A1[2]+A2[2])/2-0.01,f:()=>{ctx.strokeStyle=rgba(C.ink,0.55);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(A1[0],A1[1]);ctx.lineTo(A2[0],A2[1]);ctx.stroke();}});}
+    const hp=P(c0),lab=P(mul(c0,1.32));
+    items.push({d:hp[2]-0.03,f:()=>{ctx.fillStyle=C.panel;ctx.strokeStyle=C.ink;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(hp[0],hp[1],3.5,0,TAU);ctx.fill();ctx.stroke();}});
+    items.push({d:-9,f:()=>{ctx.font="600 12px "+font;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=C.ink;ctx.fillText(NAMES[j],lab[0],lab[1]);}});}
+  // travelling charges: +1 forward, −1 backward
+  {let pp,pm;if(anim){const e=Math.min(1,anim.t),j=((anim.from%4)+4)%4,jm=((-anim.from%4)+4)%4;pp=spikePlus(j,e);pm=spikeMinus(jm,e);}
+   else{pp=V[((k%4)+4)%4];pm=V[((-k%4)+4)%4];}
+   for(const [p,c,o] of [[pp,C.flow,0],[pm,C.flowm,1]]){const q=P(p);items.push({d:q[2]-0.05,f:()=>{ctx.fillStyle=c;ctx.strokeStyle=C.panel;ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0]+(anim?0:o*5-2.5),q[1],6,0,TAU);ctx.fill();ctx.stroke();}});}}
+  items.sort((a,b)=>b.d-a.d);for(const it of items)it.f();
+}
+
+function step(){if(anim)return;anim={from:k,t:0};}
+let last=0,drag=null;
+function tick(ts){const dt=last?Math.min(0.05,(ts-last)/1000):0;last=ts;if(!reduce)clock+=dt;
+  if(anim){anim.t+=dt/(reduce?0.2:1.3);if(anim.t>=1){k=anim.from+1;anim=null;update();if(auto&&k%4!==0)setTimeout(step,250);else if(auto){auto=false;$("play").textContent="Play";}}}
+  if(!drag&&!reduce)view.yaw+=dt*0.06;
+  draw();requestAnimationFrame(tick);}
+$("bow").addEventListener("input",e=>{bow=+e.target.value;update();});
+$("step").addEventListener("click",step);
+$("play").addEventListener("click",()=>{if(auto){auto=false;$("play").textContent="Play";return;}if(k%4===0)k=0;auto=true;$("play").textContent="Stop";step();});
+$("reset").addEventListener("click",()=>{k=0;anim=null;auto=false;$("play").textContent="Play";update();});
+const cv=$("cv");
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw:view.yaw,pitch:view.pitch};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener("pointermove",e=>{if(!drag)return;view.yaw=drag.yaw+(e.clientX-drag.x)*0.01;view.pitch=Math.max(-1.5,Math.min(1.5,drag.pitch-(e.clientY-drag.y)*0.01));});
+const end=()=>{drag=null;};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+readColors();
+const mq=matchMedia("(prefers-color-scheme: dark)"),onTheme=()=>readColors();
+mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+$("bow").value=bow;update();requestAnimationFrame(tick);
+})();
+</script>

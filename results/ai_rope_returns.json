@@ -1,0 +1,41 @@
+{
+ "collisions": {
+  "fp32": {
+   "positions": 65536,
+   "distinct rotations": 65536,
+   "first collision at position": null
+  },
+  "fp16": {
+   "positions": 65536,
+   "distinct rotations": 7184,
+   "first collision at position": 2048
+  },
+  "bf16": {
+   "positions": 65536,
+   "distinct rotations": 1281,
+   "first collision at position": 256
+  }
+ },
+ "false_returns": {
+  "standard (geometric, base 10000)": {
+   "0.3": null,
+   "0.1": null,
+   "0.03": null
+  },
+  "commensurate (all multiples of 2pi/4096)": {
+   "0.3": 4096,
+   "0.1": 4096,
+   "0.03": 4096
+  },
+  "random log-uniform, same band": {
+   "0.3": null,
+   "0.1": null,
+   "0.03": null
+  }
+ },
+ "slowest period": {
+  "standard (geometric, base 10000)": 47117.2427801674,
+  "commensurate (all multiples of 2pi/4096)": 4096.0,
+  "random log-uniform, same band": 45979.91670624511
+ }
+}

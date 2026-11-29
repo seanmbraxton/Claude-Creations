@@ -1,0 +1,7 @@
+{
+ "compare | digits": 0.9964,
+ "compare | chord": 0.498,
+ "compare | hybrid": 0.9837,
+ "decode | chord": 0.0,
+ "decode | hybrid": 0.001
+}

@@ -1,0 +1,26 @@
+{
+ "add | digits": {
+  "seen range, new pairs": 0.0006,
+  "larger numbers": 0.0
+ },
+ "add | additive": {
+  "seen range, new pairs": 1.0,
+  "larger numbers": 1.0
+ },
+ "add | multiplicative": {
+  "seen range, new pairs": 0.5164,
+  "larger numbers": 0.5186
+ },
+ "mul | digits": {
+  "seen range, new pairs": 0.0016,
+  "larger numbers": 0.0006
+ },
+ "mul | additive": {
+  "seen range, new pairs": 0.8888,
+  "larger numbers": 0.893
+ },
+ "mul | multiplicative": {
+  "seen range, new pairs": 1.0,
+  "larger numbers": 1.0
+ }
+}

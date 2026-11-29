@@ -1,0 +1,10 @@
+{
+ "chains | digits": {
+  "1-3 ops (trained lengths)": 0.9997,
+  "4-6 ops (longer than trained)": 0.4493
+ },
+ "chains | chord": {
+  "1-3 ops (trained lengths)": 1.0,
+  "4-6 ops (longer than trained)": 0.4177
+ }
+}
