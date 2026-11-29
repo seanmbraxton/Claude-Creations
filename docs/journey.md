@@ -173,6 +173,15 @@ Place, Ring Relations, Relation Field.
   needed (an absolute beginning is outside memory anyway). Limit: no recall spans the return, so
   the cycle cannot be counted, only felt as familiarity; whether a return is *the same* one can
   never be certified. Open: closed loop (returns) or spiral (never the same, leaning back)?
+- Imprint (owner): the clock that forms within the rhythms of another clock, and that clock
+  before it, and before it, back to the beginning of life and rhythm itself. Entrainment locks
+  while coupled; an imprint keeps the lock after the coupling ends (memory as rhythm). Claude's
+  mapping, not the owner's: read the chain like the climb of station 4, where each child's
+  coupling is the remainder of its parent's; then the chain reaches a first rhythm only for a
+  rational ratio, runs back forever for an irrational one, and repeats for a square-root one.
+  In such a chain the earliest levels set the coarse shape and later ones only refine, so the
+  oldest rhythm would be the largest structure in the present. The beginning need not be
+  recalled to be carried: imprinted, not remembered.
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
