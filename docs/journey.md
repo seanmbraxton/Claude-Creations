@@ -91,6 +91,13 @@ touch cannot move, and the most movable fields also move by themselves (best see
 half-life 30 wholes, moving 0.25, movable 0.16). Resting yet ready did not appear. It may need an
 edge, a threshold like the beacons firing in wholes, which the rule lacks. Open: ask the owner
 before adding one.
+Wholes and holes (owner, reading Claude's "wholes" as "holes"): coherence and decoherence would
+then be certain and uncertain too. Claude meant wholes (becoming whole), but the two readings
+meet: a whole that forms is a closed ring, and a closed ring encloses a hole; as it spreads, the
+whole thins (decoherence) and the hole it bounds grows. Each whole opens a hole, and each hole is
+bounded by a whole, two sides of one edge like remembered and forgotten. "Certain" here only as
+far as resolution allows. Possible link to station 4: where spreading rings overlap, seams cross,
+and overlapping seams made children.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**
