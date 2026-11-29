@@ -72,6 +72,7 @@ button:hover{border-color:var(--muted)}
     <div class="card">
       <div class="row"><button class="primary" id="run">❚❚ Pause</button><button id="anch" aria-pressed="true">Anchors on</button><button id="seasons" aria-pressed="true">Seasons on</button><button id="reset">Start over</button></div>
       <div class="row"><span class="hint">memory:</span><button id="memOn" aria-pressed="false">relations remember and forget</button><button id="memOff" aria-pressed="true">no memory</button></div>
+      <div class="row"><span class="hint">memory grows with:</span><button id="byChange" aria-pressed="true">resistance to surrounding change</button><button id="byTime" aria-pressed="false">clock time</button></div>
       <div class="ctl"><label for="forget">forgetting rate</label><output id="forgetO"></output><input type="range" id="forget" min="0" max="1" step="0.02"></div>
       <div class="ctl"><label for="na">anchored pairs</label><output id="naO"></output><input type="range" id="na" min="0" max="6" step="1"></div>
       <div class="ctl"><label for="relK">how strongly relations' rhythms are coupled</label><output id="relKO"></output><input type="range" id="relK" min="0" max="1.5" step="0.05"></div>
@@ -98,6 +99,7 @@ button:hover{border-color:var(--muted)}
       <li><b>Turn anchors off</b> and compare: without fixed relations, does anything settle?</li>
       <li><b>Relational coupling</b> decides whether calm spreads or restlessness feeds itself (as in Ring Relations).</li>
       <li><b>Memory makes identities.</b> With memory on, a relation that keeps holding is remembered: its coupling strengthens and it is rarely reconsidered. One that fails is forgotten. Rules that many remembered relations point at grow larger: they are the identities others orbit. Forgotten partners leave fading traces, and a rule leans back toward partners it remembers.</li>
+      <li><b>Memory without a clock.</b> By default a relation is remembered in proportion to how much changed around it while it held: its resistance to change relative to change. Forgetting, too, happens only as things around it change. In a world where nothing changes, nothing is remembered or forgotten. Switch to clock time to compare.</li>
       <li><b>Forgetting rate.</b> Forget too fast and little persists long enough to become an identity. Forget too slowly and one early identity tends to dominate, with rules circling back to old partners again and again. In between, several identities form and the most relations hold.</li>
       <li><b>Own clocks:</b> in a restless field, rules in steady relations change less and so age less (anchored rules aged about 28 ticks, locked ones about 52, unlocked ones about 90 in one run). In a calm field the difference mostly disappears.</li>
     </ul>
@@ -109,7 +111,7 @@ button:hover{border-color:var(--muted)}
 "use strict";
 const $=id=>document.getElementById(id),TAU=Math.PI*2,NF=40,DT=0.02,WIN=240;
 const g=(a,b)=>b?g(b,a%b):a,RATIOS=[];for(let n=1;n<=4;n++)for(let m=1;m<=4;m++)if(g(m,n)===1)RATIOS.push([m,n]);
-let S={na:3,anch:true,relK:1.0,jerk:0.3,eps:0.12,seasons:true,memory:false,forget:0.15},returns=0,C={},F=[],t=0,running=true,distStats=null;
+let S={na:3,anch:true,relK:1.0,jerk:0.3,eps:0.12,seasons:true,memory:false,forget:0.15,memBy:"change"},returns=0,C={},F=[],t=0,running=true,distStats=null;
 let seed=13;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v);};
 function readColors(){const cs=getComputedStyle(document.documentElement);for(const c of ["bg","panel","ink","muted","line","accent","lock","free","anchor","flow"])C[c]=cs.getPropertyValue("--"+c).trim();}
 const bestRatio=r=>{let b=null;for(const [m,n] of RATIOS){const e=Math.abs(r-m/n);if(!b||e<b.e)b={m,n,e};}return b;};
@@ -131,8 +133,8 @@ function step(){t++;
       f.mu+=(-(f.lock?0.25:-0.15)*f.mu*0.5+S.relK*0.3*(P.mu-f.mu))*DT;f.mu=Math.max(0.02,Math.min(3,f.mu));
       if(Math.floor(nps[i]/TAU)>Math.floor(f.psi/TAU))due.push(i);}
     f.th=nth[i];f.psi=nps[i];
-    // memory: a relation that holds is remembered (grows); one that fails is forgotten (decays); old partners fade too
-    if(S.memory&&!f.anchor){f.m+=(f.lock?0.25*(1-f.m):-S.forget*f.m)*DT;for(const k in f.past){f.past[k]*=1-S.forget*0.3*DT;if(f.past[k]<0.01)delete f.past[k];}}
+    // memory (time version): grows with clock time while the relation holds, fades with clock time while it fails
+    if(S.memory&&S.memBy==="time"&&!f.anchor){f.m+=(f.lock?0.25*(1-f.m):-S.forget*f.m)*DT;for(const k in f.past){f.past[k]*=1-S.forget*0.3*DT;if(f.past[k]<0.01)delete f.past[k];}}
     // the rule's shape: turned toward the weather where it stands, and toward its partner's shape
     const wd=weather(f.x,f.y);f.shape+=DT*(0.8*Math.sin(2*(wd-f.shape))+0.6*Math.sin(2*(P.shape-f.shape))+0.3*gauss());
     // place is made of relations: drift toward the partner, away from crowding
@@ -144,6 +146,14 @@ function step(){t++;
     f.hist.push([f.th,P.th,f.p]);if(f.hist.length>WIN)f.hist.shift();f.lock=null;
     if(f.hist.length===WIN&&f.hist.every(h=>h[2]===f.p)){const d1=f.hist[WIN-1][0]-f.hist[0][0],d2=f.hist[WIN-1][1]-f.hist[0][1];
       if(Math.abs(d2)>0.5){const b=bestRatio(d1/d2);if(b.e<0.008){let mn=Infinity,mx=-Infinity;for(const h of f.hist){const r=b.m*h[1]-b.n*h[0];mn=Math.min(mn,r);mx=Math.max(mx,r);}if(mx-mn<2.2)f.lock=`${b.m}:${b.n}`;}}}});
+  // memory (change version): no clock. A relation is remembered in proportion to how much changed around it while it
+  // held (resistance to change relative to change), and forgotten in proportion to surrounding change while it failed.
+  if(S.memory&&S.memBy==="change"){const moved=F.map(f=>f.ticks-(f._prevTicks??f.ticks));F.forEach(f=>f._prevTicks=f.ticks);
+    const around=F.map(()=>0);F.forEach((f,i)=>{around[i]+=moved[f.p];around[f.p]+=moved[i];});
+    F.forEach((f,i)=>{if(f.anchor)return;const c=around[i];if(!c)return;
+      f.m+=f.lock?0.12*c*(1-f.m):-S.forget*0.5*c*f.m;f.m=Math.max(0,Math.min(1,f.m));
+      for(const k in f.past){f.past[k]*=1-S.forget*0.15*c;if(f.past[k]<0.01)delete f.past[k];}});
+    window.__changeCount=(window.__changeCount||0)+moved.reduce((a,b)=>a+b,0);}
   // free rules reconsider their relation when their relational rhythm comes round
   for(const i of due){const f=F[i];if(f.lock)continue;const score=j=>{const b=bestRatio(f.w/F[j].w);return b.e*(b.m+b.n)*(F[j].anchor||F[j].lock?0.6:1)*(S.memory?1-0.6*(f.past[j]||0):1);};
     let best=f.p,bs=score(f.p);for(let j=0;j<NF;j++){if(j===i)continue;const s=score(j);if(s<bs*0.7){bs=s;best=j;}}
@@ -171,6 +181,7 @@ function ui(){const m=measure();distStats=m;$("sLock").textContent=(m.lockFree*1
   const ages=F.map(f=>f.ticks).sort((a,b)=>a-b);$("sAge").textContent=`${ages[0]} → ${ages[ages.length-1]}`;
   for(const k of ["na","relK","jerk","eps","forget"])$(k+"O").textContent=k==="na"?S.na:(+S[k]).toFixed(2);
   const idw=identity();$("sId").textContent=S.memory?String(idw.filter(v=>v>=1).length):"—";$("sMem").textContent=S.memory?(F.filter(f=>!f.anchor).reduce((a,f)=>a+f.m,0)/F.filter(f=>!f.anchor).length).toFixed(2):"—";$("sRet").textContent=S.memory?returns:"—";
+  $("byChange").setAttribute("aria-pressed",S.memBy==="change");$("byTime").setAttribute("aria-pressed",S.memBy==="time");
   $("memOn").setAttribute("aria-pressed",S.memory);$("memOff").setAttribute("aria-pressed",!S.memory);
   $("anch").textContent=S.anch?"Anchors on":"Anchors off";$("anch").setAttribute("aria-pressed",S.anch);$("seasons").textContent=S.seasons?"Seasons on":"Seasons off";$("seasons").setAttribute("aria-pressed",S.seasons);}
 function draw(){drawField();ui();drawDist();}
@@ -180,13 +191,14 @@ $("anch").addEventListener("click",()=>{S.anch=!S.anch;applyAnchors();ui();});
 $("seasons").addEventListener("click",()=>{S.seasons=!S.seasons;ui();});
 $("reset").addEventListener("click",()=>{reset();draw();});
 $("na").addEventListener("input",e=>{S.na=+e.target.value;applyAnchors();ui();});
-$("memOn").addEventListener("click",()=>{S.memory=true;ui();});$("memOff").addEventListener("click",()=>{S.memory=false;ui();});
+$("memOn").addEventListener("click",()=>{S.memory=true;ui();});
+$("byChange").addEventListener("click",()=>{S.memBy="change";ui();});$("byTime").addEventListener("click",()=>{S.memBy="time";ui();});$("memOff").addEventListener("click",()=>{S.memory=false;ui();});
 $("forget").addEventListener("input",e=>{S.forget=+e.target.value;ui();});
 for(const k of ["relK","jerk","eps"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;ui();});
 window.__ages=()=>{const avg=a=>a.length?+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):null;return {anchored:avg(F.filter(f=>f.anchor).map(f=>f.ticks)),lockedFree:avg(F.filter(f=>!f.anchor&&f.lock).map(f=>f.ticks)),unlockedFree:avg(F.filter(f=>!f.anchor&&!f.lock).map(f=>f.ticks))};};
-window.__field={run:(n,o)=>{if(o)Object.assign(S,o);reset();let sums={lock:0,c:0},binSum={1:[0,0],2:[0,0],3:[0,0],"4+":[0,0]},pointSum=0;
+window.__field={run:(n,o)=>{if(o)Object.assign(S,o);reset();window.__changeCount=0;let sums={lock:0,c:0},binSum={1:[0,0],2:[0,0],3:[0,0],"4+":[0,0]},pointSum=0;
   for(let i=0;i<n;i++){step();if(i>n/2&&i%25===0){const m=measure();sums.lock+=m.lockFree;sums.c++;pointSum+=m.point;for(const k in binSum){binSum[k][0]+=m.bins[k][0];binSum[k][1]+=m.bins[k][1];}}}
-  draw();const idw=identity(),sorted=idw.slice().sort((a,b)=>b-a);const out={identities:idw.filter(v=>v>=1).length,topIdentity:+sorted[0].toFixed(2),meanMemory:+(F.filter(f=>!f.anchor).reduce((a,f)=>a+f.m,0)/F.filter(f=>!f.anchor).length).toFixed(2),returns,freeLocked:+(sums.lock/sums.c).toFixed(3),pointingAtAnchors:+(pointSum/sums.c).toFixed(1)};for(const k in binSum)out["dist "+k]=binSum[k][1]?+(binSum[k][0]/binSum[k][1]).toFixed(3)+` (n≈${(binSum[k][1]/sums.c).toFixed(1)})`:"none";return out;}};
+  draw();const idw=identity(),sorted=idw.slice().sort((a,b)=>b-a);const out={changes:window.__changeCount||0,identities:idw.filter(v=>v>=1).length,topIdentity:+sorted[0].toFixed(2),meanMemory:+(F.filter(f=>!f.anchor).reduce((a,f)=>a+f.m,0)/F.filter(f=>!f.anchor).length).toFixed(2),returns,freeLocked:+(sums.lock/sums.c).toFixed(3),pointingAtAnchors:+(pointSum/sums.c).toFixed(1)};for(const k in binSum)out["dist "+k]=binSum[k][1]?+(binSum[k][0]/binSum[k][1]).toFixed(3)+` (n≈${(binSum[k][1]/sums.c).toFixed(1)})`:"none";return out;}};
 readColors();
 const onTheme=()=>{readColors();draw();},mq=matchMedia("(prefers-color-scheme: dark)");
 mq.addEventListener?mq.addEventListener("change",onTheme):mq.addListener(onTheme);
