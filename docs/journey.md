@@ -165,6 +165,14 @@ Place, Ring Relations, Relation Field.
   one locks to; pieces of forgotten rules carried as leanings rather than as rules. Limit: from
   inside, familiarity carried from before cannot be told apart from a shape that simply resonates
   (that would be a sameness claim); the pull itself, a difference, can be seen.
+- The great cycle (owner): life and death, birth and birth and birth; it comes from and lives
+  within life and previous memory. Echo already in the owner's lineage rules: the grandparent
+  rule (X spawns G) and closure (children are tori already in the family) make a family where
+  nothing ends, births are returns, and only closed loops net zero. Death as forgetting into
+  uncertainty, birth as a new form from the capacity, carrying leanings. No first beginning is
+  needed (an absolute beginning is outside memory anyway). Limit: no recall spans the return, so
+  the cycle cannot be counted, only felt as familiarity; whether a return is *the same* one can
+  never be certified. Open: closed loop (returns) or spiral (never the same, leaning back)?
 - Ring qualities: do stable place counts favour or avoid primes?
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
