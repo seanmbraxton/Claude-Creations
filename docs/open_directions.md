@@ -46,3 +46,11 @@ Caution: analog has its own limits (noise, chaos); whether it can do more than d
 Coupled-winding colour view (phase-coloured tori, open seams, the climb level by level) with loop
 detection: which lineages rest, which turn inward (and whether the loop is prime, not a smaller
 loop repeated), which run on.
+
+## Landmarks for "contrast of contrast" (map mode, asked in the second session)
+
+Second difference / Laplacian (edges as its zero-crossings); boundary of a boundary is zero, with
+holes as the cycles that bound nothing; distinction and re-entry (crossing twice returns to the
+unmarked; a form re-entering itself oscillates); first- and second-order coherence (fringe
+contrast, and correlations of its fluctuations); moiré as contrast arising between two
+contrasts. Literature check suggested on re-entry and on self-reference calculi.
