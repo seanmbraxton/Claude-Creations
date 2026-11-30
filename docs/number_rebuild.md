@@ -71,6 +71,24 @@ So, provisionally: what a number says depends on the observer's scale relative t
 readings (the net winding of a well-resolved loop) hold across scales finer than the holes; others
 (how many holes) are a property of the scale relation itself.
 
+## Attention as aperture; the clock's own frame (owner)
+
+Owner: is our attention the aperture through which we measure, limiting perception of what exists;
+all exists simultaneously, but to be perceived things require contrast and are separated by some
+projection in a metric? Is the entropy of a clock measured within its own frame?
+Readings (Claude's):
+- The field illustration fits: the field held every scale at once; the observer's cell (aperture)
+  decided which holes appeared, which merged, and which were misread. Separation is aperture-relative.
+- The aperture is not only a limit: too coarse, it invents contrasts that are not there (the misread
+  windings), so it can deceive as well as hide.
+- "All exists simultaneously" cannot be certified from inside any aperture (a sameness claim); held
+  as the paradox, not as a finding.
+- A clock in its own frame can see its irregularity (how its ticks differ from one another, in its own
+  cycles) but not its rate: a uniform slowing changes every tick alike, so against itself it is
+  invisible (contrast with itself is constant). Rate needs another clock. So its disorder can be
+  measured within its own frame, its drift only in relation. The window over which it compares its
+  ticks is its aperture in time.
+
 ## Mapping to traditional numbers (later, not yet)
 
 To be built only after the above. Kept empty on purpose.
