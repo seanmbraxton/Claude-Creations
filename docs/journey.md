@@ -315,6 +315,15 @@ holes); a finer level of holes is one more eversion. Depth of resolution would t
 eversions, and a repeating climb (square-root ratios) an alternation of views that returns. At the
 horn point the hole is below resolution, so the passage between views cannot be seen from outside.
 Open: does the eversion happen to the torus, or to the observer changing perspective?
+Owner: the observer changing perspective; this is a topology of memory in which the observer is an
+active piece. Everting through a tube and through a surface puncture feel different: within the
+tubes you stay within the structure; through a puncture that has no connection you end up outside
+it. Readings (Claude's): tubes are the lineage's own passages (vortex to child's horn point), so
+passing through one moves the observer along relations, remembering by association, with charge
+carried along; a puncture opens onto no relation, so passing through it leaves the web, which is
+both where it can be seen whole (the outside view) and where nothing holds you (the place of
+uncertainty, forgetting). Seeing the structure whole needs being, for a while, unconnected: the
+loosened identity. Question: is a puncture a tube whose connection lies below resolution?
 
 ## Kept as let go (what ran aground)
 
