@@ -286,6 +286,22 @@ that maps each new field's material and is forgotten every task, and a form leve
 primitive relations, kept as grooves; test whether a field in a new form is learned faster when its
 primitive relation is familiar.
 
+## Loops in substance; the gut (owner, second session)
+
+Lessons to be learned reappear at different moments and in different ways, not as loops in time
+but in substance; the lessons we do not want to integrate come back stronger, not wearing the same
+face, but with a sense of familiarity. And what the models leave off the table: emotion and
+intuition, being guided by the gut.
+Readings (Claude's): in every test so far the world returned tasks at random, blind to the learner.
+In the owner's world, what returns depends on what was not integrated, and its force grows with the
+unresolved remainder (the seam's remainder again, carried forward until it is climbed into).
+Resisting (a hardened lock) keeps the remainder large, so the return grows until it is integrated or
+the lock breaks: the calcified identity and the burst at a rule's boundary. The gut would be a fast
+felt signal before analysis: a sense of fit (which form resonates, recognised by locking rather than
+by reasoning) and of unease (surprise that opens plasticity). The v5 learner had neither, and
+recognition was where it failed. Limit: from inside, a lesson returning and the learner seeing the
+unresolved everywhere cannot be told apart.
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:
