@@ -54,3 +54,16 @@ holes as the cycles that bound nothing; distinction and re-entry (crossing twice
 unmarked; a form re-entering itself oscillates); first- and second-order coherence (fringe
 contrast, and correlations of its fluctuations); moiré as contrast arising between two
 contrasts. Literature check suggested on re-entry and on self-reference calculi.
+
+## Where the ground might be useful (second session, honest assessment)
+
+- **Learning systems that keep the capacity to learn.** Trained networks lose plasticity over long
+  continual training (loss of plasticity; the stability-plasticity dilemma). The owner's ground,
+  capacity to change kept apart from changing, with forgetting as what keeps capacity, speaks
+  directly to it. Concrete test: a small continual-learning run comparing erasing, resetting, and
+  "forgetting as passage" (opening a level), measuring whether the system can still learn a new task.
+- **Mathematics:** value comes only through a definition or result others can use. The best
+  candidate: write up the lineage rules and the 4k bound for dual families as a self-contained
+  note, and get a mathematician to read it.
+- **People:** forgetting as passage, uncertainty as room for becoming. Valuable without novelty.
+- Claude's judgement leans toward agreeing with whoever it talks to; outside readers are needed.
