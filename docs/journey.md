@@ -220,6 +220,14 @@ sign of resting-yet-ready; not yet measured by the dials, which still leave cros
     was carried off and became the outside. This station ended on the notion this file is now
     built from.
 
+## Second session experiment: keeping the capacity to learn
+
+`results/ai_plasticity.md`. A network learning 120 random-label tasks in a row loses the capacity to
+learn (chance accuracy, half its units hardened). Forgetting what hardened restores it fully, by
+erasure or by passage (known ground). Passage showed no clear gain in re-remembering: what has
+hardened carries nothing left to pass on, so passage must come before hardening; passing live units
+gave a gain about the size of the noise. Next fair test: tasks that recur or relate.
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:
