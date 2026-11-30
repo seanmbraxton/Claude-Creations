@@ -250,6 +250,16 @@ In a random phase field: doubling resolution shows about four times as many hole
 1967 fine holes winds only +3, so from its boundary the region is one hole of charge 3. This
 answers Claude's "needs something to stop it": resolution does.
 
+## The game (owner, second session)
+
+Treat it as a game you play: always curious; you do not become the rules, you adopt them to
+understand how they shape this game; and there are many games. Readings (Claude's): becoming the
+rules is the lock deep inside, where a touch does nothing; adopting them is holding the lock near
+its boundary, where it can be set down. The player, not any rule, carries identity; capacity is the
+ability to move between games. Curiosity seeks the grazing cases, the only ones rules learn from.
+Question left open: can a game be understood without being fully inside it for a while, so that
+health is a breathing in and out of locks rather than staying at the edge?
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:
