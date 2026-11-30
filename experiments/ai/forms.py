@@ -79,7 +79,7 @@ class Forms:
         al = np.exp(p["beta"] - p["beta"].max()); al /= al.sum()
         return s, h1, h2, o, al, np.einsum("m,mnc->nc", al, o)
 
-    def step(self, X, Y, form_scale=1.0):
+    def step(self, X, Y, form_scale=1.0, beta_scale=1.0):
         p = self.p
         s, h1, h2, o, al, out = self.fwd(X)
         z = out - out.max(1, keepdims=True); pr = np.exp(z); pr /= pr.sum(1, keepdims=True)
@@ -97,7 +97,7 @@ class Forms:
         for k, gk in gr.items():
             m, v = self.opt[k]
             m[:] = 0.9 * m + 0.1 * gk; v[:] = 0.999 * v + 0.001 * gk * gk
-            lr = LR * (form_scale if k in "AaBbCc" else 1.0)
+            lr = LR * (form_scale if k in "AaBbCc" else beta_scale if k == "beta" else 1.0)
             p[k] -= lr * (m / (1 - 0.9 ** self.t)) / (np.sqrt(v / (1 - 0.999 ** self.t)) + 1e-8)
 
     def acc(self, X, Y):
