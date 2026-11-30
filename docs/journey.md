@@ -32,6 +32,13 @@ The open threads face that way.
 Under this notion, remembered + forgotten is always the whole; moving the edge changes both at
 once. This is a framing, not a result. Whether it holds as a rule is one of the open threads.
 
+## The ground (owner, second session, in their words)
+
+An understanding that does not revolve around zero and nothingness, but around **potential**: the
+potential for further articulation; for the remembered to be forgotten and the forgotten to be
+remembered; for what is uncertain to become certain. The owner walks this through the fog with
+their own life, searching for answers and relations. Everything below sits on this ground.
+
 ## Language (owner, second session)
 
 **No 0 in our language for now.** A zero claims that a difference was measured with no
