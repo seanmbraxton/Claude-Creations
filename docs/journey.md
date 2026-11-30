@@ -260,6 +260,14 @@ ability to move between games. Curiosity seeks the grazing cases, the only ones 
 Question left open: can a game be understood without being fully inside it for a while, so that
 health is a breathing in and out of locks rather than staying at the edge?
 
+## Branch `claude/passage-alive` (second session)
+
+Passing little-used live units down a level instead of erasing them. With random labels returning
+(`results/ai_passage_recurring.md`): small consistent gain in relearning (0.721 vs 0.710 erasure of the
+same units). With hidden rules returning in the same or another form, scored on unseen examples
+(`results/ai_passage_rules.md`): ran aground; a fresh network beat every continuing one, and passage
+equalled erasure. Likely: the least-used units hold the least; nothing prompts reaching back down.
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:
