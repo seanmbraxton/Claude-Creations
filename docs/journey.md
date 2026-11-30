@@ -119,6 +119,12 @@ sign of resting-yet-ready; not yet measured by the dials, which still leave cros
   them. Phase turns around a circle, so it holds only the remainder; whole turns are forgotten in
   it. Elapsed time would then need both: phase (the remainder) and a count of wholes kept by
   something that remembers, as in station 4.
+  Owner: light has helicity, chirality, vortices, topological charge, coherence, decoherence,
+  superposition, and certainty as variance within a window measured by the clock itself. (Map in
+  `docs/map.md`, addendum.) Reading: coherence is light's relation with its own delayed self, so
+  light's time is its memory of itself and decoherence its forgetting; a vortex core is a hole in
+  light where phase cannot be told. Correction to the line above: light alone does relate to its
+  own past.
 ## The arc, station by station
 
 1. **ε-horn torus and counting as return.**

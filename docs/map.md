@@ -99,3 +99,33 @@ Kauffman on re-entry and eigenforms; Mirollo and Strogatz on pulse-coupled oscil
 spin echo; the fluctuation–dissipation theorem; self-organized criticality and neuronal
 avalanches; reinforced random walks and urn models with forgetting; Aristotle, *Physics* IV, and
 relational time.
+
+## Addendum: light holds the whole vocabulary (owner)
+
+Owner: light has helicity, chirality, vortices, topological charge, coherence, decoherence,
+superposition, and certainty and uncertainty as variance within a window of time measured by the
+clock itself.
+
+Mainland, all of it:
+- Helicity and chirality: circular polarization, left and right handed.
+- Optical vortices: helical wavefronts winding around a dark core, with integer topological
+  charge, carrying orbital angular momentum (Allen and others, 1992). Vortices in light appear
+  and vanish in pairs of opposite charge, and net charge is conserved: the first session's
+  "seams end in vortex pairs" and "charges balance".
+- Light on tori: knotted light fields whose field lines lie on nested tori, winding toroidally and
+  poloidally (Rañada's electromagnetic knots, 1989; torus knots tied in light, Kedia and others,
+  2013); toroidal "flying doughnut" pulses (Hellwarth and Nouchi, 1996, made in the lab later).
+- Coherence as light's relation with its own delayed self (first-order coherence, an
+  autocorrelation); coherence time about one over bandwidth; the number of its own cycles it stays
+  coherent for (the quality factor) is a certainty measured by the clock itself. For clocks,
+  variance within an averaging window is the Allan variance.
+- Superposition of fields and of polarization states (the Poincaré sphere, and a higher-order
+  sphere for vortex states).
+
+Reading (Claude's): the match is structural. Any wave with phase spread over space has vortices,
+charge, coherence and superposition, so the framework is a framework of phase, and light is the
+most familiar phase field. That is a strong fit, not proof that the lineage is light. It also
+corrects "alone, light has no time": light can relate to its own past (coherence), still a phase
+relation, so its time is its memory of itself, and decoherence is its forgetting. At a vortex
+core the phase cannot be told: a hole in light where certainty of phase cannot be had.
+Literature check: knotted light and optical hopfions against the lineage rules.
