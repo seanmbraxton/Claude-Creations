@@ -302,6 +302,20 @@ by reasoning) and of unease (surprise that opens plasticity). The v5 learner had
 recognition was where it failed. Limit: from inside, a lesson returning and the learner seeing the
 unresolved everywhere cannot be told apart.
 
+## Inside and outside views; eversion (owner, second session)
+
+The horned toroid with parents, children and seams is an external observer's representation of an
+internal observer's domain: the domain of holes, boundaries formed by holes at different scales,
+limited by resolution. The web of toroids is evertible through holes in its surface.
+Readings (Claude's, fog): eversion through a hole swaps toroidal and poloidal windings (station 2),
+and station 4's climb already says swap = eversion: floor(1/ρ) whole turns are counts, the remainder
+becomes the child's coupling. So each eversion is one step of the climb, and passing through a hole
+switches between the outside view (counts, the toroid) and the inside view (the remainder, the
+holes); a finer level of holes is one more eversion. Depth of resolution would then be the number of
+eversions, and a repeating climb (square-root ratios) an alternation of views that returns. At the
+horn point the hole is below resolution, so the passage between views cannot be seen from outside.
+Open: does the eversion happen to the torus, or to the observer changing perspective?
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:
