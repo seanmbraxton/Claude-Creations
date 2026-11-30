@@ -3,7 +3,7 @@
 This repository is an ongoing exploration led by the owner's intuition: understanding number,
 measure and meaning as structures that emerge from a continuum, through boundaries, holes,
 winding, relation and persistence. Read `docs/journey.md` before starting; it is the remembered
-shape of earlier sessions, written as edges: each thing kept beside what its keeping leaves out. `docs/lineage_rules.md` and `docs/open_directions.md` hold the formal
+shape of earlier sessions, written as edges: each thing kept beside what its keeping leaves out. `docs/map.md` is the latest map-mode chart. `docs/lineage_rules.md` and `docs/open_directions.md` hold the formal
 rule drafts and the open threads.
 
 ## How to work with the owner
