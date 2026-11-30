@@ -242,6 +242,14 @@ phase cannot be told) carry the field's global structure and the phase between t
 filling in, which supports holes-first; the regress (holes bounded by holes) needs a scale to
 stop it from meaning anything at all; the tie to primes stays speculative.
 
+Made concrete (`results/rules_boundaries_holes.md`): in the circle map, a touch does nothing deep
+inside a rule but moves the rhythm within a push of its boundary while it barely moves by itself
+(resting yet ready at boundaries). Owner on holes: holes bounded by holes at different scales, a
+region of holes forming a boundary around a hole; resolution decides whether a hole can be seen.
+In a random phase field: doubling resolution shows about four times as many holes; a loop around
+1967 fine holes winds only +3, so from its boundary the region is one hole of charge 3. This
+answers Claude's "needs something to stop it": resolution does.
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:

@@ -67,3 +67,9 @@ contrasts. Literature check suggested on re-entry and on self-reference calculi.
   note, and get a mathematician to read it.
 - **People:** forgetting as passage, uncertainty as room for becoming. Valuable without novelty.
 - Claude's judgement leans toward agreeing with whoever it talks to; outside readers are needed.
+
+Literature check (second session) on passing still-alive, little-used units down to a frozen but
+readable level: searches found erasure-style recycling (continual backprop, ReDo), softer and
+partial resets, growth with pruning (Neuroplastic Expansion), firing-rate control, and freezing of
+*important* units in other methods, but no method that freezes the *least used* live units and
+keeps them readable. Two searches; not exhaustive.
