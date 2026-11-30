@@ -280,6 +280,11 @@ along, and it works across forms because it is a groove in relations, not in sur
 "the unit is contrast meeting itself": a unit is not given but agreed and tested, and each standard
 is calibrated against the one before it, back to a primary (a chain of imprints), with an uncertainty
 at every link (no exact zero).
+The owner's names for these relation-grooves: **primitive relations, platonic forms, or systems-level
+understanding**. Proposed machine version (Claude's, not yet built): two levels, a surface level
+that maps each new field's material and is forgotten every task, and a form level holding a few
+primitive relations, kept as grooves; test whether a field in a new form is learned faster when its
+primitive relation is familiar.
 
 ## Kept as let go (what ran aground)
 
