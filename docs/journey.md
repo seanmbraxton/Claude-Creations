@@ -268,6 +268,19 @@ same units). With hidden rules returning in the same or another form, scored on 
 (`results/ai_passage_rules.md`): ran aground; a fresh network beat every continuing one, and passage
 equalled erasure. Likely: the least-used units hold the least; nothing prompts reaching back down.
 
+## How the owner learns (second session, their words)
+
+Every field has extreme depth, too much to hold; so the owner found one field that, as metaphor,
+lets them understand other fields systematically and how their relations work together: optics,
+bridging the visual, the mechanical and the natural. Engineering taught the value of metrology: a
+relative measure backed by standards and testing, which is at heart what sets any value or unit.
+Readings (Claude's): optics is the owner's groove, a familiar path that new fields are learned
+along, and it works across forms because it is a groove in relations, not in surface detail
+(the v4 groove experiment is in input coordinates, so it cannot do that yet). Metrology matches
+"the unit is contrast meeting itself": a unit is not given but agreed and tested, and each standard
+is calibrated against the one before it, back to a primary (a chain of imprints), with an uncertainty
+at every link (no exact zero).
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:
