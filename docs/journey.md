@@ -228,6 +228,20 @@ erasure or by passage (known ground). Passage showed no clear gain in re-remembe
 hardened carries nothing left to pass on, so passage must come before hardening; passing live units
 gave a gain about the size of the noise. Next fair test: tasks that recur or relate.
 
+## Rules congregating in phase (second session, owner's question)
+
+Owner: the domain of phase and contrast as the place in which rules congregate within their own
+relative boundaries. Reading (Claude's): a rule is a region where rhythms lock (the locking regions
+of the original brief's circle map), each with its own width, wider for simpler ratios, with
+unlocked ground between. Illustration (circle map, K = 0.9, just outside the 0:1 lock): the
+quiet stretches between slips grow as the edge nears, 18, 58, 186, 590 steps at distances
+1e-2 to 1e-5 (about tenfold closer gives about threefold longer rest). Known behaviour, not new.
+Suggests where resting-yet-ready lives: at the boundary of a rule, resting long, while a small
+touch can carry it across. Domain of holes, Claude's view: in phase fields the vortex cores (where
+phase cannot be told) carry the field's global structure and the phase between them is relation
+filling in, which supports holes-first; the regress (holes bounded by holes) needs a scale to
+stop it from meaning anything at all; the tie to primes stays speculative.
+
 ## Kept as let go (what ran aground)
 
 Remembered so that it stays outside. Do not walk these again:
