@@ -39,6 +39,37 @@ Nothing here is settled. The list below is gathered from `journey.md`; the order
 3. What is a number *for*: telling how many, how much, how related, or where?
 4. Is a number ever a point, or always a region held to some resolution?
 
+## The observer's scale relative to holes (owner)
+
+Owner: it is the observer's relation of scale relative to holes that reveals or occludes.
+(An answer to question 2: a number belongs to the relation between observer and domain.)
+
+Illustration (Claude's, one random phase field, 256 × 256, holes about 2548 at the finest scale):
+the observer reads the field in cells of a given size; a cell shows a hole when the phase winds
+around its edge (the net of the holes inside).
+
+| Observer cell size | Holes seen |
+|---|---|
+| 1 | 2548 |
+| 2 | 2360 |
+| 4 | 1700 |
+| 8 | 624 |
+| 16 | 184 |
+| 32 | 49 |
+| 64 | 13 |
+
+- Finer than the holes' own spacing, nearly everything is revealed and the count saturates.
+- Coarser, holes are occluded in two ways: opposite charges inside one cell balance and vanish from
+  view (balanced as far as can be told, which is what a traditional zero would hide), and the count
+  falls by about four per doubling of cell size (the field's two dimensions showing through).
+- A third way: reading a large loop by sampling it coarsely gives a *wrong* winding (3 at step 1;
+  then -2, 0, -1, 4, -1 at steps 2 to 32). When the observer's step is coarser than the phase's own
+  scale, the number is not just hidden but misread.
+
+So, provisionally: what a number says depends on the observer's scale relative to the holes; some
+readings (the net winding of a well-resolved loop) hold across scales finer than the holes; others
+(how many holes) are a property of the scale relation itself.
+
 ## Mapping to traditional numbers (later, not yet)
 
 To be built only after the above. Kept empty on purpose.
