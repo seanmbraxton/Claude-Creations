@@ -1,0 +1,44 @@
+# Rebuilding number from our own ground (started in the second session)
+
+Owner: pause on what traditional numbers mean here; rebuild our own understanding, then find a
+representation that maps from the traditional numbers.
+
+Order of work: (1) gather our own pieces, in our words; (2) let the owner choose what is first and
+what follows; (3) only then build a representation; (4) last, map traditional numbers onto it.
+Nothing here is settled. The list below is gathered from `journey.md`; the order is not chosen yet.
+
+## Pieces already on the table (from the journey, owner's framing)
+
+- **Ground: potential, not nothing.** No 0 in the language: below resolution, unresolved in the
+  time given, balanced as far as can be told.
+- **Difference can be seen in finite time; sameness never.** Equality cannot be a starting point;
+  difference can.
+- **The unit is contrast meeting itself:** contrast in relation to itself is constant. Not given;
+  agreed and tested (metrology), each standard calibrated from the one before it.
+- **Contrast as measure is relational;** the measure lives in the contrast of relations.
+- **A count is a return:** the observer re-entering near a remembered beginning. Counting is
+  remembering wholes. A known end needs a remembered beginning.
+- **The remainder is what a count leaves,** carried forward (the seam; the child's coupling). Phase
+  holds the remainder; a count of wholes needs memory.
+- **Holes:** places where phase cannot be told; bounded by holes at different scales; which holes
+  are seen is set by resolution; a loop around a region winds by the net charge of the holes inside.
+- **Charge and orientation:** mother and father, winding one way or the other; charges balance.
+- **Branching is addition** (lineage rules); generations, splits, closed loops.
+- **Rhythms lock** in regions (rules) with boundaries; simple ratios lock widely.
+- **Self-closing lineages:** a prime's ring has no holes; square-root ratios climb and repeat;
+  some climbs end, some never do.
+- **The observer is an active piece;** passing through tubes stays within the structure, passing
+  through punctures leads outside it; eversion changes the view between inside and outside.
+- **Certainty only as becoming whole within resolution;** uncertainty persists.
+
+## Questions for the owner (the rebuild starts from the answers)
+
+1. What comes first: the hole, the contrast, or the return?
+2. Does a number belong to the observer (an act of counting), to the domain (a property of holes),
+   or to the relation between them?
+3. What is a number *for*: telling how many, how much, how related, or where?
+4. Is a number ever a point, or always a region held to some resolution?
+
+## Mapping to traditional numbers (later, not yet)
+
+To be built only after the above. Kept empty on purpose.
