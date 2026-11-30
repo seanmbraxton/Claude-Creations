@@ -59,9 +59,10 @@ around its edge (the net of the holes inside).
 | 64 | 13 |
 
 - Finer than the holes' own spacing, nearly everything is revealed and the count saturates.
-- Coarser, holes are occluded in two ways: opposite charges inside one cell balance and vanish from
-  view (balanced as far as can be told, which is what a traditional zero would hide), and the count
-  falls by about four per doubling of cell size (the field's two dimensions showing through).
+- Coarser, holes are occluded: opposite charges inside one cell balance and vanish from view
+  (balanced as far as can be told, which is what a traditional zero would hide). Past the holes'
+  spacing the count falls by about three and a half to four per doubling of cell size (the field's
+  two dimensions showing through).
 - A third way: reading a large loop by sampling it coarsely gives a *wrong* winding (3 at step 1;
   then -2, 0, -1, 4, -1 at steps 2 to 32). When the observer's step is coarser than the phase's own
   scale, the number is not just hidden but misread.
