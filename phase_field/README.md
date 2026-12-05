@@ -249,3 +249,26 @@ out. Per radius:
   - the current equations do not conserve it, so a field that does would need a different equation.
 
 `lift.py` now also saves `final_field.npz` (A and h).
+
+## Do stalling cores branch? (`branching_test.py`)
+
+**The owner's claim:** where the phase rate around a core leaves the window (stalls or reverses),
+secondary branches follow.
+
+**Setup:** turbulence, N = 128, t = 50–350, four seeds.
+- Every 1 time unit, each core gets a score: the smallest local rate on loops of radius 1 and 2
+  cells, relative to the net turn (1 = even, 0 = stalls, below 0 = runs backward).
+- Pair births within 6 cells over the next 5 time units are counted.
+- Comparison: the most-stalled quarter of cores against the steadiest quarter, inside each
+  nearest-neighbour range (to control for crowding).
+
+**Results:**
+- A strict pass/fail rule fails for more than 99% of turbulent cores; 66% have locally reversing
+  phase within 2 cells.
+- In 17 of the 20 comparisons (4 seeds × 5 crowding ranges), more births follow near the most-stalled
+  cores, typically 1.2–1.3×, with a range of 0.89–1.59.
+- The second generation (do children of stalled parents stall more?) is inconclusive: 21–66
+  children per group, mixed direction.
+
+Per-seed numbers are in `results/phase_field/branching/`. A consistent but modest tendency, not a
+rule; the score and the radii are my choices.
