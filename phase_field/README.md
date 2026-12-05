@@ -272,3 +272,33 @@ secondary branches follow.
 
 Per-seed numbers are in `results/phase_field/branching/`. A consistent but modest tendency, not a
 rule; the score and the radii are my choices.
+
+## Where do the branches appear? (`branching_direction.py`)
+
+**Setup:** for each core (turbulence, four seeds) I find, on a loop of radius 2 cells, the angle
+where the phase rate is lowest (the stall or reversal point) and where it is highest. Births at
+1.5–6 cells over the next 3 time units are located by their angle around the core. Uniform would
+put 25% within ±45° of any chosen direction.
+
+**Fraction of births within ±45°:**
+
+| direction | seed 3 | seed 4 | seed 5 | seed 6 |
+|---|---|---|---|---|
+| the stall point | 14.7% | 13.5% | 13.9% | 13.6% |
+| the fastest point | 48.2% | 48.4% | 48.6% | 50.4% |
+| the nearest other core | 23.6% | 20.5% | 19.2% | 22.7% |
+| stall point, cores whose stall faces away from their neighbour | 13.1% | 14.1% | 14.3% | 11.7% |
+
+**Results:**
+- Births avoid the stall: the histogram dips to its lowest at the stall angle and peaks around
+  ±90° from it.
+- Births concentrate where the phase runs fastest (p below 10⁻⁶⁰ in every seed).
+- Births are nearly unrelated to the direction of the nearest core, so the result is not
+  "births between cores".
+
+**Reading:** branching comes from the crowded end of the rate window (the phase changing very
+fast, toward the ∞ side), not from the stalling end (toward the 0 side). This matches the escape
+threshold: a gradient too steep for the plane tears or escapes.
+
+**Caveat:** a new pair may already be forming below detection when it speeds up the phase on the
+loop, so this may be a precursor rather than a cause. The horizon dependence has not been checked.

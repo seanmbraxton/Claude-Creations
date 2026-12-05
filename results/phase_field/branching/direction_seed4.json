@@ -1,0 +1,51 @@
+{
+ "seed": 4,
+ "horizon": 3.0,
+ "birth_radius": [
+  1.5,
+  6.0
+ ],
+ "loop_radius": 2.0,
+ "toward_stall": {
+  "n": 3419,
+  "within_45deg": 0.1345,
+  "mean_angle_deg": 179.4,
+  "concentration": 0.1146,
+  "p_uniform": 3.270585444409758e-20
+ },
+ "toward_fastest": {
+  "n": 3419,
+  "within_45deg": 0.4841,
+  "mean_angle_deg": -5.3,
+  "concentration": 0.2074,
+  "p_uniform": 1.2834991335356182e-64
+ },
+ "toward_nearest_core": {
+  "n": 3419,
+  "within_45deg": 0.205,
+  "mean_angle_deg": 162.5,
+  "concentration": 0.0623,
+  "p_uniform": 1.7607313491211994e-06
+ },
+ "toward_stall_when_stall_points_away_from_neighbour": {
+  "n": 1653,
+  "within_45deg": 0.141,
+  "mean_angle_deg": -160.0,
+  "concentration": 0.1019,
+  "p_uniform": 3.4604494969518585e-08
+ },
+ "hist_stall": [
+  257,
+  325,
+  358,
+  392,
+  233,
+  153,
+  140,
+  210,
+  369,
+  413,
+  328,
+  241
+ ]
+}
