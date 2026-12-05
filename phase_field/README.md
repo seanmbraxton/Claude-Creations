@@ -329,3 +329,34 @@ the carried unit.
   carry predicts the outer loop evens out);
 - for a threshold, the phase gradient and amplitude at the birth site itself just before the
   birth.
+
+## A restoring force against opening a branch (`restoring_test.py`)
+
+**The owner's idea:** something like surface tension resists growing another dimension.
+
+**Setup:** turbulence, four seeds, about 1,430–1,540 newborn pairs each. Every pair is tracked
+until either member disappears.
+
+**Results:**
+- **Most births fail:** 40–44% close within 0.5 time units, and 50–54% within 1; only 15–19%
+  survive 5 time units or more.
+- **Lifetimes fall into two groups:** a peak of flickers lasting a step or two, a dip, then a
+  second hump of survivors lasting about 2–6 time units (log-lifetime histograms in the JSON).
+- **Survival grows with how far apart the pair gets in its first 0.5 time units:**
+  - below 1.5 cells, 0–14% survive;
+  - at 1.5–2.5 cells, 15–25%;
+  - at 2.5–3.5 cells, 17–34%;
+  - at 3.5–5 cells, a peak of 30–40%;
+  - beyond that, it declines slightly (24–33%), probably from meeting other defects in dense
+    turbulence.
+
+  The rise sits around 2–3 core sizes (the core's half-scale is about 1.8 cells). It is gradual,
+  not a sharp step. The smallest-separation bin is small (16–26 pairs), and the separation is
+  known only for pairs alive at 0.5.
+
+**Reading:** carries are attempted constantly and mostly undone. A new branch holds when it gets
+far enough apart to resist being pulled back. The threshold looks like a size, not a level of
+crowding.
+
+**Caveat:** the shortest lifetimes (0.05–0.1) may partly be detection flicker rather than physical
+births.
