@@ -201,6 +201,7 @@ def run(a):
         core_bit_flip_rate=flips_tot / max(cont_tot, 1),
     )
     json.dump(res, open(os.path.join(a.out, "summary.json"), "w"), indent=2, default=float)
+    np.savez_compressed(os.path.join(a.out, "final_field.npz"), A=sim.A, h=sim.h, t=sim.t)
 
     fig, axs = plt.subplots(1, 3, figsize=(18, 6.2))
     viz.draw_field(axs[0], sim.A, W, f"A: hue=phase, brightness=|A|   t={sim.t:.0f}")

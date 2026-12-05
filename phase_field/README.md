@@ -232,3 +232,20 @@ hyperbolic motion until that node is at the centre.
 - A pair 1 cell apart reads +0.0002 in a window that stops at 0.33 cells: below resolution there.
 
 Single snapshots; illustrations, not statistics.
+
+## Two angles on a lifted core (`torus_probe.py`, on `out/lift_calm/final_field.npz`)
+
+Around six calm lifted cores, each loop is averaged over the full turn, so the starting axis drops
+out. Per radius:
+- **Toroidal angle (in-plane phase):** turns exactly ±1 per revolution at every radius.
+- **Poloidal angle Θ = atan2(|A|, |h|) (out-of-plane tilt):** locked to the radius by the core
+  profile. It reads 5.7° at r = 0.15 (near the pole), 27° at 0.67, 55° at 1.2, 86° at 2.2 and 90°
+  (in the plane) beyond r ≈ 3. One core spans a quarter of a poloidal circle, from the pole to the
+  plane.
+- **The cubic N = |h|(g² − n²) is not constant:**
+  - about −0.003 inside, peaking at −0.12 to −0.13 near r ≈ 1.2–1.7, and below 10⁻³ beyond r ≈ 4;
+  - the profile repeats almost identically from core to core, a reproducible signature of the hole's
+    shell;
+  - the current equations do not conserve it, so a field that does would need a different equation.
+
+`lift.py` now also saves `final_field.npz` (A and h).
