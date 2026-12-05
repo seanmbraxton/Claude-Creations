@@ -207,3 +207,28 @@ hyperbolic motion until that node is at the centre.
   and sub-unit sit on branches that opened further.
 - **Print rules:** rods ≥ 1.2 mm radius, tubes ≥ 1.1 mm, every torus held to its leg by spokes.
 - **Printing:** tilted tori overhang, so print FDM with tree supports, or use resin.
+
+## Spiral probe (`spiral_probe.py`): the owner's measurement around a core
+
+**The probe:**
+- Go out along a spiral (one revolution about the vortex axis per resolution step ε in log-scale)
+  counter-clockwise, and come back clockwise, offset by ε.
+- Each closed thin band reads the vorticity of the amplitude-weighted flow |A|²∇phase passing
+  through it.
+- The bands tile the window from the inner radius to the outer one.
+- Because the radius is tied to the angle, every point is crossed from one direction only, so
+  the starting axis is swept over 48 directions.
+
+**Results on the calm run, most isolated +1 core, window r = 0.15–12 cells:**
+- The charge is spread over scale, peaking at 1–2.5 cells.
+- The window total converges toward 0.975 as ε shrinks (1.089, 0.964, 0.972 at ε = 1, 0.4, 0.1).
+- The remainder outside the window: 0.0075 inside r = 0.15, and 0.018 beyond r = 12.
+- Sweeping the starting axis changes the total by only 0.0037.
+
+**Results on the turbulent run, most isolated −1 core:**
+- The direction-dependence (the spread across starting axes) grows outward, from about 0 at the
+  core to 0.42 in the 5.5–12 cell band.
+- The window total ranges over −0.11 to −0.53 (mean −0.32) depending on the starting axis.
+- A pair 1 cell apart reads +0.0002 in a window that stops at 0.33 cells: below resolution there.
+
+Single snapshots; illustrations, not statistics.
