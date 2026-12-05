@@ -360,3 +360,24 @@ crowding.
 
 **Caveat:** the shortest lifetimes (0.05–0.1) may partly be detection flicker rather than physical
 births.
+
+## A place that counts (`counting_disk.py`)
+
+**Setup:** a calm field on a closed (periodic) box, so its total winding stays fixed. A rotation
+drive Ω acts only inside a disk of radius 24 and ramps slowly from 0 to 0.2 over t = 1500.
+
+**Without fluctuations:** nothing enters at all up to Ω = 0.06. Turning inside needs a void inside
+and an opposite void outside at once, and the field resists that.
+
+**With small noise (0.02·√dt per step):**
+- **Resistance:** the count stays at 0 until Ω ≈ 0.104.
+- **Burst:** then 13 voids enter within ΔΩ ≈ 0.003, in steps 2, 4, 6, 11, 13. Each step is matched
+  exactly by opposite voids outside.
+- **Placement:** the 13 opposite voids settle as an evenly spaced ring just outside the disk's edge;
+  the 13 inside form a cluster.
+- **Count holds:** it then stays at 13 while Ω doubles to 0.2.
+- **Phase speeds up elsewhere:** in the ring just outside the disk, the phase rate jumps from
+  0.007 to about 0.05 at the burst, then climbs steadily to 0.082 while the count stays fixed.
+
+Single run; the capacity of 13 and the burst size are not yet explained (disk size, edge width
+and noise are my choices).

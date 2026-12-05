@@ -1,0 +1,51 @@
+{
+ "N": 128,
+ "R_D": 24.0,
+ "Omega_max": 0.2,
+ "T": 1500.0,
+ "final_net_inside": 13,
+ "final_outside_minus": 13,
+ "final_outside_plus": 0,
+ "steps": [
+  {
+   "t": 780.0499999998383,
+   "Omega": 0.104,
+   "net_inside": 2,
+   "change": 2,
+   "outside_minus": 2,
+   "ring_rate": 0.0075
+  },
+  {
+   "t": 785.0499999998337,
+   "Omega": 0.10467,
+   "net_inside": 4,
+   "change": 2,
+   "outside_minus": 4,
+   "ring_rate": 0.0102
+  },
+  {
+   "t": 790.0499999998292,
+   "Omega": 0.10533,
+   "net_inside": 6,
+   "change": 2,
+   "outside_minus": 6,
+   "ring_rate": 0.0155
+  },
+  {
+   "t": 795.0499999998246,
+   "Omega": 0.106,
+   "net_inside": 11,
+   "change": 5,
+   "outside_minus": 11,
+   "ring_rate": 0.0232
+  },
+  {
+   "t": 800.0499999998201,
+   "Omega": 0.10667,
+   "net_inside": 13,
+   "change": 2,
+   "outside_minus": 13,
+   "ring_rate": 0.0324
+  }
+ ]
+}
