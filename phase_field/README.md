@@ -189,6 +189,14 @@ Poincaré disk.
   - width is flux; opacity is how far a branch has opened;
   - the whole disk turns with the root's rotation.
 
+**Observer re-centring:** tap any node in the disk to stand there. The disk moves by an exact
+hyperbolic motion until that node is at the centre.
+- **No stretching:** the move distorts nothing, and the rim stays infinitely far in every direction.
+- **Two readings of one rim:** from the root, small branches sit near the rim ("too small"); from
+  a small branch, the root sits near it ("too large").
+- **Zero and infinity:** both are the same rim, the edge of one observer's window, not properties
+  of the things measured.
+
 ## Printable snapshot (`print_model.py`)
 
 - **State:** Δω = 0.6, K = 0.8, depth limited to 2, frozen at t = 150 with 13 live nodes.

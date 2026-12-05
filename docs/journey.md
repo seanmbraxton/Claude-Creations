@@ -101,6 +101,23 @@ Code and notes in `phase_field/` (README has every number); figures in `results/
    band unwinds through h without tearing when h is present, but tears when h must start from
    noise, so it is a race. Forced topology still makes vortices, which then escape.
 
+9. **Zero and infinity as open ends of scale.** The owner: zero is not measurable; it means "no
+   difference resolved yet", and 0 is the dimension of scale, where continuity resumes at another
+   scale or in another dimension. Infinity is the same at the other end ("to an ant a tree can be
+   infinitely large, to an ocean a tree is small"). In logarithmic scale the apparent zero at a
+   void becomes an infinite axis on which the phase stays continuous, and the winding is what
+   stays constant along it. Both ends are the edges of one observer's window, and every
+   measurement we made had both ends set by our choices (the cell size, the periodic box).
+   The live disk now lets any node be the observer.
+
+### Vocabulary (for later sessions)
+
+- Don't write "= 0" or "vanishes" for a measured quantity. Write "below resolution (tool,
+  aperture, time)" and give the smallest measured value.
+- Don't write "infinite" for something beyond the large end. Write "beyond the window".
+- The periodic box closes the large end by our choice. "Total charge = 0 on a torus" is that
+  closure, not a finding.
+
 ### What ran aground this session
 
 - Tier 2 (a self-rewriting coefficient c): no crisp eigenform; positive feedback collapsed to
@@ -111,9 +128,16 @@ Code and notes in `phase_field/` (README has every number); figures in `results/
 - My suggestion that quantised flux caps the branching was wrong: quantisation belongs to the
   closed-loop measurement, not the field.
 - Tier 3 antieigen numbers are not reliable yet (non-smooth descent chatters).
+- I kept treating zero as observed ("the field reaches zero"). It never was: every such value was
+  below the tool's resolution.
 
 ### Open threads
 
+- Next (the owner): counting and succession, built on this model.
+- Scale tree of the real field, open at both ends: which voids at one scale come from which at a
+  finer one; does min|Ψ| settle to a floor or keep shrinking as resolution improves?
+- Open boundaries instead of a periodic box: what happens to total charge when the large end is
+  left open?
 - What selects three branches? Helicity bookkeeping allows any number.
 - Seed the escape race and find what decides between tearing and escaping in a real system.
 - A two-scale aperture test of winding versus interference on the existing runs.
