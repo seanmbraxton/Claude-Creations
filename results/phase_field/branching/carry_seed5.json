@@ -1,0 +1,46 @@
+{
+ "seed": 5,
+ "loop_radius": 2.0,
+ "parents": 79,
+ "controls": 4694,
+ "parent_crowding_before_quantiles": [
+  1.878,
+  2.267,
+  2.964,
+  4.793,
+  8.436
+ ],
+ "parent_crowding_after_quantiles": [
+  2.629,
+  3.299,
+  4.711,
+  7.158,
+  11.941
+ ],
+ "parent_median_change": 1.204,
+ "parent_frac_dropped": 0.241,
+ "control_crowding_before_quantiles": [
+  1.863,
+  2.195,
+  2.77,
+  3.732,
+  5.421
+ ],
+ "control_crowding_after_quantiles": [
+  1.867,
+  2.203,
+  2.79,
+  3.779,
+  5.307
+ ],
+ "control_median_change": 0.043,
+ "control_frac_dropped": 0.486,
+ "all_cores_crowding_quantiles": [
+  1.983,
+  2.401,
+  3.225,
+  4.803,
+  8.129
+ ],
+ "parent_before_iqr_over_all_iqr": 1.052
+}

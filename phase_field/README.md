@@ -302,3 +302,30 @@ threshold: a gradient too steep for the plane tears or escapes.
 
 **Caveat:** a new pair may already be forming below detection when it speeds up the phase on the
 loop, so this may be a precursor rather than a cause. The horizon dependence has not been checked.
+
+## Is branching a carry? First test (`carry_test.py`): not supported as designed
+
+**Predictions:**
+1. The parent core's crowding (its peak relative rate on a loop of radius 2) should drop after a
+   nearby birth.
+2. The crowding just before a birth should cluster at a threshold, a "base".
+
+**Setup:** four seeds, 67–86 parents each, about 4,500 control cores.
+
+**Results:**
+- **Relief:** after a birth, the parent's crowding rose instead of falling (median change +0.33 to
+  +1.20). Only 24–45% of parents dropped, against about 48% of controls, which barely changed
+  (median change about +0.05).
+- **Threshold:** the parents' crowding before birth had a median of 2.9–3.4, against 2.7 for
+  controls and 3.2 for all cores. It was no more tightly clustered than for all cores (spread
+  ratio 0.71–1.05). No base appeared.
+
+**Design flaw (mine):** the newborn pair appears 1.5–6 cells away, so it often sits next to the
+parent's 2-cell loop and itself speeds up the phase there. The "after" reading is contaminated by
+the carried unit.
+
+**Better tests:**
+- a loop large enough to enclose the parent and the newborn pair (the pair is net zero, so the
+  carry predicts the outer loop evens out);
+- for a threshold, the phase gradient and amplitude at the birth site itself just before the
+  birth.
