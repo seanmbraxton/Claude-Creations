@@ -1,0 +1,97 @@
+{
+  "params": {
+    "N": 256,
+    "b": 0.0,
+    "c": 0.0,
+    "dt": 0.05,
+    "steps": 8000,
+    "init": "noise",
+    "noise": 0.01,
+    "shear_m": 8,
+    "seed": 0,
+    "every": 1,
+    "track_from": 20.0,
+    "r_track": 1.5,
+    "r_pair": 4.0,
+    "frames": 0,
+    "gif": false,
+    "eps_snaps": 20,
+    "out": "out/calm"
+  },
+  "final_t": 400.0000000000567,
+  "final_N": 20,
+  "criteria": {
+    "1_integer_windings": {
+      "max_deviation_from_integer": 3.3306690738754696e-16,
+      "max_abs_winding": 1,
+      "passed": true
+    },
+    "2_total_charge_zero": {
+      "max_abs_total_charge": 0,
+      "passed": true
+    },
+    "3_pair_events": {
+      "births": 0,
+      "deaths": 192,
+      "birth_pairs": 0,
+      "death_pairs": 96,
+      "birth_unpaired": 0,
+      "death_unpaired": 0,
+      "hops": 0,
+      "frac_paired": 1.0,
+      "passed": true
+    },
+    "4_core_r_zero_field_smooth": {
+      "core_r_ratio": 0.23671051804985052,
+      "core_jump_ratio": 1.0,
+      "max_edge_jump": 0.575508050047914,
+      "median_r": 0.9990501173399782,
+      "frac_cores_with_interior_zero": 1.0,
+      "passed": true
+    },
+    "5_N_eps_monotone": {
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "N_eps_mean": [
+        28.76,
+        28.76,
+        28.38,
+        27.24,
+        20.1,
+        10.95,
+        5.14
+      ],
+      "n_snapshots": 21,
+      "N_eps_final_snapshot": [
+        20,
+        20,
+        20,
+        20,
+        14,
+        10,
+        6
+      ],
+      "passed": true
+    },
+    "5b_N_eps_monotone_within_noise": {
+      "max_increase": 0.0,
+      "tolerance_2sem": [
+        3.89,
+        3.85,
+        3.77,
+        3.2,
+        1.85,
+        0.61
+      ],
+      "passed": true
+    }
+  },
+  "runtime_s": 63.83850979804993
+}

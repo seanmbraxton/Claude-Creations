@@ -1,0 +1,97 @@
+{
+  "params": {
+    "N": 256,
+    "b": 2.0,
+    "c": -1.0,
+    "dt": 0.05,
+    "steps": 6000,
+    "init": "shear",
+    "noise": 0.01,
+    "shear_m": 8,
+    "seed": 0,
+    "every": 1,
+    "track_from": 20.0,
+    "r_track": 1.5,
+    "r_pair": 4.0,
+    "frames": 100,
+    "gif": true,
+    "eps_snaps": 20,
+    "out": "out/shear"
+  },
+  "final_t": 300.00000000003394,
+  "final_N": 262,
+  "criteria": {
+    "1_integer_windings": {
+      "max_deviation_from_integer": 3.5339496460705744e-16,
+      "max_abs_winding": 1,
+      "passed": true
+    },
+    "2_total_charge_zero": {
+      "max_abs_total_charge": 0,
+      "passed": true
+    },
+    "3_pair_events": {
+      "births": 10874,
+      "deaths": 10644,
+      "birth_pairs": 5426,
+      "death_pairs": 5313,
+      "birth_unpaired": 22,
+      "death_unpaired": 18,
+      "hops": 640,
+      "frac_paired": 0.9981410911794777,
+      "passed": true
+    },
+    "4_core_r_zero_field_smooth": {
+      "core_r_ratio": 0.09253754826650656,
+      "core_jump_ratio": 0.7075208550003879,
+      "max_edge_jump": 0.6484566114671456,
+      "median_r": 0.8317626751581084,
+      "frac_cores_with_interior_zero": 0.9961832061068703,
+      "passed": true
+    },
+    "5_N_eps_monotone": {
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "N_eps_mean": [
+        241.71,
+        242.76,
+        244.76,
+        187.05,
+        68.0,
+        19.24,
+        5.71
+      ],
+      "n_snapshots": 21,
+      "N_eps_final_snapshot": [
+        262,
+        256,
+        256,
+        198,
+        66,
+        24,
+        10
+      ],
+      "passed": false
+    },
+    "5b_N_eps_monotone_within_noise": {
+      "max_increase": 2.0,
+      "tolerance_2sem": [
+        9.37,
+        9.32,
+        8.1,
+        5.54,
+        3.69,
+        1.7
+      ],
+      "passed": true
+    }
+  },
+  "runtime_s": 58.8890483379364
+}

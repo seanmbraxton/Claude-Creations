@@ -1,0 +1,35 @@
+{
+  "params": {
+    "N": 256,
+    "b": 2.0,
+    "c0": -1.0,
+    "c_noise": 0.0,
+    "c_lo": -1.5,
+    "c_hi": 0.0,
+    "I0": 0.75,
+    "w": 0.05,
+    "feedback": "pos",
+    "tau": 50.0,
+    "tau_I": 10.0,
+    "sigma": 6.0,
+    "couple_from": 20.0,
+    "dt": 0.05,
+    "steps": 12000,
+    "every": 5,
+    "seed": 0,
+    "out": "out/t2_pos"
+  },
+  "final_N": 430,
+  "total_charge": 0,
+  "c_range": [
+    -1.4851602660927772,
+    -1.3398251071945175
+  ],
+  "corr_defect_density_vs_c": 0.02017381845246978,
+  "corr_defect_density_vs_resid": -0.021291280291549277,
+  "corr_turn_vs_rate_late": -0.3540634009720495,
+  "corr_turn_gf_vs_rate_late": 0.20747229372509995,
+  "corr_turn_gf_vs_N_late": 0.3976575465440771,
+  "mean_turn_late": 0.0008244003012006223,
+  "mean_turn_gf_late": 0.00018901541196456061
+}

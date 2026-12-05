@@ -1,0 +1,140 @@
+# Phase field → voids → winding (and a lift through them)
+
+Second session. Run every script from inside this folder (`cd phase_field`); outputs go to
+`out/`. Committed figures and summaries are in `results/phase_field/`; the interactive page is
+`viewer/vortex_branching.html`.
+
+Stack: Python 3, numpy, matplotlib (`pip install numpy matplotlib`). All runs are on
+a periodic grid with dx = 1 and dt = 0.05. Every number below comes from the outputs in `out/`.
+
+| file | what |
+|---|---|
+| `cgl.py` | Tier 1 core: CGL, ETD2 pseudo-spectral integrator, plaquette winding, N(ε), core diagnostics, birth/death tracker |
+| `viz.py` | hue = phase, brightness = r/max r, ○ = +1, ● = −1; time series; spectrally upsampled core zoom |
+| `run.py` | Tier 1 CLI; prints a pass/fail for each success criterion and writes `summary.json`/`summary.png` |
+| `lift.py` | Tier 1b: void resolved by a third field component (see below) |
+| `selfrewrite.py` | Tier 2: slow c(x,y,t) rewritten by local intensity |
+| `hyper.py` | Tier 3: nonlinear hypergraph Laplacian, λ₂, power-iteration eigenpairs, antieigen descent |
+| `shear_escape.py` | does the extra dimension open wherever shear makes the flow discontinuous? |
+| `picture.py` | schematic of the owner's branching picture (still + animation) |
+
+```bash
+python run.py --b 2 --c -1 --init noise --steps 8000 --out out/turb
+```
+```bash
+python run.py --b 0 --c 0  --init noise --steps 8000 --out out/calm
+```
+```bash
+python run.py --b 2 --c -1 --init shear --steps 6000 --frames 100 --gif --out out/shear
+```
+```bash
+python lift.py --b 0 --c 0 --out out/lift_calm
+```
+```bash
+python selfrewrite.py --feedback pos --out out/t2_pos
+```
+```bash
+python hyper.py --metric euclid --out out/hyper
+```
+
+Each N = 256 run takes about 1–1.5 minutes on one core.
+
+## Tier 1 — results (N = 256)
+
+| criterion | turbulent b=2,c=−1 (t=400) | calm b=c=0 (t=400) | shear seam b=2,c=−1 (t=300) |
+|---|---|---|---|
+| 1 every winding is an integer, \|W\| ≤ 1 | PASS (max deviation 4e-16) | PASS | PASS |
+| 2 total charge = 0 at every step | PASS | PASS | PASS |
+| 3 births/deaths occur as ± pairs | PASS: 99.76% of 29,656 events | PASS: 192 deaths, 0 births | PASS: 99.81% |
+| 4 r → 0 at the core, A smooth | PASS: core r/median r = 0.09, max edge jump at a core = 0.72 of the global max, 100% of cores have an interior zero of the bilinear field | PASS | PASS |
+| 5 N(ε) strictly decreasing | **FAIL**: flat to within 1% for ε ≤ 4 | PASS | **FAIL**: 241.7 → 242.8 → 244.8 for ε ≤ 4 |
+| 5b same, within 2 SEM of snapshot noise | PASS | PASS | PASS |
+
+N(ε) is the mean over 21 late-time snapshots. In the turbulent run it is 253, 253, 251, 188, 68, 19, 5 for ε = 1…64. It has a **plateau below the core size** (ξ ≈ 2–4 cells), then a steep fall. Coarse-graining cannot remove a void smaller than the grain until the grain exceeds the core. The strict criterion as written in the brief fails because of that plateau. 5b is my addition, not a criterion from the brief.
+
+The calm case is pure coarsening: zero births, only pair annihilations. The turbulent case sits at a steady N ≈ 250, about 19 pair births and 19 pair deaths per unit time.
+
+**Honesty notes.**
+- Criteria 1 and 2 are lattice identities. Each wrapped edge difference is counted twice with opposite signs, so ΣW = 0 *exactly* on a torus, whatever the field does. Criteria 1 and 2 test the bookkeeping. The physics is in criterion 4: the nonzero plaquettes are exactly where the smooth field has a zero. `core_zoom.png` shows this: |A| → 0 at the crossing of Re A = 0 and Im A = 0, with no tear.
+- Criterion 3 needs tracking. A same-sign "birth + death" 2–6 cells apart in one step is a fast defect jumping cells, so it is logged as a *hop*. The turbulent run had 959 of these.
+
+## Tier 1b — the extra dimension at the void (`lift.py`)
+
+At a zero of A ∈ ℂ the phase has no referent, and the singular 1-form dθ has
+d(dθ) = 2π W δ. The lift adds a real component h:
+
+```
+dA/dt = A + (1+ib)∇²A − (1+ic)(|A|² + β h²) A
+dh/dt = μ h + D ∇²h − (β|A|² + h²) h        (symmetric coupling: gradient flow when b=c=0)
+```
+
+h = 0 is stable in bulk (β|A|² > μ). It is unstable where |A| → 0, and the h-only state is unstable when μβ < 1. So h lives only on the voids. Then n = (Re A, Im A, h)/|Ψ| ∈ S² is defined everywhere.
+
+dθ is replaced by the smooth connection a = (1 − n_z) dθ. Its exterior derivative **da = Ω = n·(∂ₓn × ∂ᵧn)** is a smooth 2-form. By Stokes, the winding is now read as the area that 2-form sweeps, not as a loop around a hole. Each void also carries a new bit, sgn h: which hemisphere it escaped to.
+
+The calm regime (μ = 0.6, β = 1.2, D = 0.05, N = 256, t = 400; `out/lift_calm/`) works cleanly:
+- **No void stays degenerate:** min |Ψ| stays at least 0.04 in late time, versus min |A| = 0.002. h ≈ 0.59 at cores and 0.01 in bulk.
+- **The delta becomes smooth:** the central plaquette carries a median of 8% of a core's flux. The unlifted delta puts 100% there.
+- **Stokes holds:** flux per core / 2π = 0.99996 ± 2e-5, and the sign rule (flux sign = W·sgn h) holds for 100% of cores.
+- **The new bit is stable:** sgn h flipped on 5 of 34,470 tracked core-steps.
+- **New conserved charge:** the total skyrmion number Q₂ = ΣΩ/4π is an integer to 1e-13. It changed 25 times while about 49 pairs annihilated. A pair whose two cores escaped to the same side annihilates smoothly. A pair whose cores escaped to opposite sides holds a unit of Q₂, and can annihilate only by passing |Ψ| through 0.
+
+Defect turbulence does not lift cleanly (`out/lift_turb/`, μ = 0.75, β = 1.25). Cores lift (h ≈ 0.57), but h leaks into the bulk (rms 0.18), and Q₂ jumped 606 times. The scan in μ, β, D found no clean window.
+
+The structural reason: in (x, y, t), the zeros of a 2-component field are lines, the voids' worldlines. The zeros of a 3-component field are isolated points. The lift turns a persistent void into a momentary event where history is rewritten (Q₂ changes). Turbulence creates pairs constantly, and each creation passes through such a point.
+
+## Tier 2 — self-rewriting c (exploratory; `out/t2_pos`, `out/t2_neg`; τ = 50, t = 600)
+
+- **Positive feedback** (bright → calm c, dark → turbulent c) collapses to *uniform* turbulent c ≈ −1.46 (spatial std 0.012, |c − g| = 0.015). There are no domains, and defect density is uncorrelated with c (r = 0.02).
+- **Negative feedback** keeps c heterogeneous (−1.08 to −0.28) and never equilibrates (|c − g| ≈ 0.27 throughout). Defect density vs c: r = −0.13.
+- **Turning angle:** the brief's 1 − Re⟨A′, A⟩/‖·‖‖·‖ is dominated by the global phase rotation of CGL, so `selfrewrite.py` also logs a gauge-free 1 − |⟨A′, A⟩|/‖·‖‖·‖. The gauge-free turning tracks defect count (r = 0.40 / 0.52). Against the rewrite rate |∂ₜc| it correlates weakly, with opposite sign in the two feedback modes (r = +0.21 / −0.37).
+
+So far there is no crisp eigenform: no defect arrangement locks to an equilibrated c. That is consistent with the brief's "open bet".
+
+## Tier 3 — hypergraph antieigen (research sketch; n = 12 vertices, 10 hyperedges)
+
+L_H is the max/min diffusion operator, with ties split evenly rather than by CLTZ's flow LP. Inside a region with a fixed active set it equals a graph Laplacian M_σ, so it is piecewise linear.
+
+| | Euclidean metric | degree metric (D⁻¹L) |
+|---|---|---|
+| λ₂ = min Rayleigh quotient on 1⊥ (best of 20 descents) | 0.453 | 0.312 |
+| nonlinear eigenpairs from power iteration (residual < 1e-7) | 11, in [5.49, 7.53] | 24, in [1.74, 2.00] |
+| antieigen μ_min = min cos∠(x, L_H x) | **0.445** | **0.581** |
+| linear benchmark: Gustafson μ of the clique expansion | 0.500 | 0.731 |
+| descents ending on a switching surface | 57% | 60% |
+
+Findings:
+- In both metrics the most-turned nonlinear state turns *harder* than the linear clique-expansion benchmark.
+- The best Euclidean minimiser sits on a switching surface (tie margin 3e-7). Its own piece has μ_lin = 0 because the active graph there is disconnected, so the minimum is cut off by the piece boundary, not set by an interior linear antieigenvector.
+- The antieigen states differ between the two metrics, confirming that the object is not canonical.
+- Each descent crosses switching surfaces 500–2,800 times.
+- **Limits:** plain gradient descent chatters on this nonsmooth problem. The spread across restarts (μ 0.445–0.62; λ₂ 0.45–1.06) shows the minima are not reliably global. The λ₂ minimiser also has residual 0.28 under even tie-splitting, because it sits on a tie where L_H is set-valued. A bundle or proximal method and CLTZ's exact tie resolution are the next steps.
+
+## Shear opens the extra dimension (`shear_escape.py`; μ = 0.85, β = 1, D = 0.05)
+
+A phase gradient q can only be carried while |A|² ≈ 1 − q², so in the lifted model the
+out-of-plane component grows wherever q > q* = √(1 − μ/β) ≈ 0.387, with no vortex needed.
+
+- **Threshold, uniform gradient, no defects:** the measured growth rate of h matches
+  μ − β(1 − q²) to four decimals at q = 0.196, 0.295, 0.393, 0.491 and 0.589.
+- **Steep band, no forced vortex** (peak gradient 0.79): both runs unwind the band (1.6 → about
+  0.2 turns). The control's amplitude collapses to 0.07 along the band (a phase slip). With h
+  seeded at 0.05, h opens along the whole band (peak 0.78), |Ψ| never drops below 0.58, and h
+  closes again once the gradient has relaxed.
+- **It's a race:** with h seeded only by 10⁻³ noise, the slip outruns the escape and |Ψ| dips
+  near zero. A moderately steep band (peak 0.63) simply spreads in the plane and nothing escapes.
+- **Topology can't be escaped:** a periodic ±q seam forces 2m vortices per seam; the lift only
+  makes their cores escape (|Ψ| ≥ 0.26 while |A| → 0.017).
+
+Single runs: illustrations, not statistics.
+
+## Pictures
+
+- `picture.py` → `structure.png` / `structure.gif`: shear seam → vortex → axis (new normal) →
+  tetrahedral frame → base torus + three unequal coupled tori → a vortex on a branch-torus surface
+  punches a void inward → the structure repeats down a throat; plus the same branching in the
+  hyperbolic disk with flux as width and accumulated phase as hue.
+- `viewer/vortex_branching.html`: the interactive version (rotation and phase-locking, flux
+  imbalance, rational vs incommensurate winding, recursion depth, shear escape vs tearing, the
+  measuring loop's path-dependent phase, and one cycle through the three branches returning −1
+  after 360° and +1 after 720°). Schematic: sizes, rates and λ are illustrative.

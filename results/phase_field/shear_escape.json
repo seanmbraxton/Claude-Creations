@@ -1,0 +1,86 @@
+{
+  "mu": 0.85,
+  "beta": 1.0,
+  "D": 0.05,
+  "q_star": 0.3872983346207417,
+  "threshold_sweep": [
+    {
+      "m": 2,
+      "q": 0.19634954084936207,
+      "sigma_measured": -0.11143448595835934,
+      "sigma_predicted": -0.1114468578082447,
+      "h_final": 1.1990649096340283e-06,
+      "escapes": false
+    },
+    {
+      "m": 3,
+      "q": 0.2945243112740431,
+      "sigma_measured": -0.06325164924432125,
+      "sigma_predicted": -0.06325543006855061,
+      "h_final": 8.062591069764436e-06,
+      "escapes": false
+    },
+    {
+      "m": 4,
+      "q": 0.39269908169872414,
+      "sigma_measured": 0.004212584181117891,
+      "sigma_predicted": 0.004212568767021252,
+      "h_final": 0.00011622427563593613,
+      "escapes": false
+    },
+    {
+      "m": 5,
+      "q": 0.4908738521234052,
+      "sigma_measured": 0.09096345118265857,
+      "sigma_predicted": 0.09095713869847066,
+      "h_final": 0.003592477667702206,
+      "escapes": false
+    },
+    {
+      "m": 6,
+      "q": 0.5890486225480862,
+      "sigma_measured": 0.19696249122292156,
+      "sigma_predicted": 0.19697827972579773,
+      "h_final": 0.23006958430076008,
+      "escapes": true
+    }
+  ],
+  "seam_q": 0.2945243112740431,
+  "lifted": {
+    "N_final": 24,
+    "N_max": 24,
+    "h_seam_final": 0.2656651203826729,
+    "h_bulk_final": 0.023953019474103405,
+    "minA_seam_final": 0.017473996835984457,
+    "minPsi_min": 0.26358097653305096
+  },
+  "control": {
+    "N_final": 24,
+    "N_max": 24,
+    "minA_seam_final": 0.2209996125570913,
+    "minPsi_min": 0.2209996125570913
+  },
+  "ramp": {
+    "initial_peak_gradient": 0.7920865634983433,
+    "lifted": {
+      "vortex_births": 0,
+      "vortex_count_max": 0,
+      "min_A": 0.019141491565941145,
+      "min_Psi": 0.5791454473257696,
+      "ramp_winding_start": 1.6003920260074347,
+      "ramp_winding_end": 0.22648789448744344,
+      "max_h": 0.8940685439293964,
+      "peak_gradient_end": 0.13927572056976967
+    },
+    "control": {
+      "vortex_births": 0,
+      "vortex_count_max": 0,
+      "min_A": 0.07095718132664013,
+      "min_Psi": 0.07095718132665366,
+      "ramp_winding_start": 1.6003920742860367,
+      "ramp_winding_end": 0.22441520598218978,
+      "max_h": 0.0006181685788510201,
+      "peak_gradient_end": 0.13921611918209642
+    }
+  }
+}

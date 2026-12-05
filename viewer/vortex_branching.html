@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vortex Branching Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab instrument for a geometric idea, precise and quiet
+   IDEA a control-room viewport onto a live specimen, with instrument strips beside it
+   PICTURE the 3-D structure itself: phase surface, vortex axis, tetrahedral frame, coupled tori, throats into the void
+   COLOUR steel panel / night viewport #16191c, phase hues as the only colour, alarm red only for tearing
+   TYPE Inter Tight 600 for titles and readouts, Inter for text
+   LAYOUT laptop: viewport ~70% left, instrument column right; phone: title, viewport, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#101214);--ink:light-dark(#0b0d0f,#eef1f3);--panel:light-dark(#f4f6f8,#1b1f23);--line:light-dark(#b9c1c8,#2d3339);--muted:light-dark(#4a535c,#9aa4ad);--alarm:#e8251a;--ok:light-dark(#0b7a43,#3fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(22px,2.6vw,30px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--muted);font-size:14px}
+.view{position:relative;background:#16191c;min-height:320px}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:#9aa4ad;font-size:14px}
+.views{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.views button{background:rgba(22,25,28,.78);color:#eef1f3;border:1px solid #3a4148}
+.views button[aria-pressed=true]{background:#eef1f3;color:#16191c}
+.legend{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 12px;color:#cfd5da;font-size:13px;background:rgba(22,25,28,.7);padding:6px 10px;border-radius:6px;max-width:calc(100% - 20px)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+aside{overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);padding:4px 16px 24px}
+section{padding:14px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+label{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:8px 0 2px}
+label output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.chk{justify-content:flex-start;align-items:center;gap:8px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+button{font:500 14px Inter,sans-serif;min-height:36px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid #4c9ffe;outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.read{font:600 22px/1.1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0 2px}
+.note{font-size:13px;color:var(--muted);margin:4px 0 0}
+.state{display:inline-block;font-weight:600;padding:1px 8px;border-radius:4px;font-size:13px}
+.s-in{background:color-mix(in srgb,var(--muted) 20%,transparent)}
+.s-esc{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.s-tear{background:color-mix(in srgb,var(--alarm) 18%,transparent);color:var(--alarm)}
+#spark{width:100%;height:64px;display:block;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 58svh auto;height:auto}aside{border-left:0;overflow:visible}html,body{height:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>Vortex branching explorer</h1>
+<p>Shear seam → vortex → new normal → tetrahedral frame → coupled tori → a void punches into a sub-surface and the structure repeats.</p>
+</header>
+<div class="view" id="view">
+<canvas id="c" aria-label="Interactive 3-D view of the vortex branching structure"></canvas>
+<div class="msg" id="msg">Loading 3-D viewer…</div>
+<div class="views" role="group" aria-label="Camera views">
+<button id="v-whole" aria-pressed="true">Whole structure</button>
+<button id="v-void" aria-pressed="false">Into the void</button>
+<button id="v-top" aria-pressed="false">Top view</button>
+<button id="v-pause" aria-pressed="false">Pause</button>
+</div>
+<div class="legend"><span><i style="background:#9b7bff"></i>base torus</span><span><i style="background:#ff6a3d"></i>branch 1</span><span><i style="background:#39c46a"></i>branch 2</span><span><i style="background:#3d9bff"></i>branch 3</span><span>drag to orbit · scroll to zoom</span></div>
+</div>
+<aside>
+<section>
+<h2>Rotation</h2>
+<label for="spin">Vorticity (frame spin) <output id="spinO"></output></label>
+<input type="range" id="spin" min="0" max="1.5" step="0.01" value="0.45">
+<label class="chk"><input type="checkbox" id="lock"> Phase-locked to the vortex</label>
+<p class="note" id="lockNote"></p>
+</section>
+<section>
+<h2>Flux and winding</h2>
+<label for="imb">Flux imbalance between branches <output id="imbO"></output></label>
+<input type="range" id="imb" min="0" max="1" step="0.01" value="0.55">
+<div class="seg" role="group" aria-label="Winding ratios">
+<button id="w-inc" aria-pressed="true">Incommensurate</button>
+<button id="w-rat" aria-pressed="false">Locked (rational)</button>
+</div>
+<p class="note" id="iotaNote"></p>
+<canvas id="spark" aria-label="Signal seen by the measuring loop over time"></canvas>
+<p class="note" id="sparkNote"></p>
+</section>
+<section>
+<h2>Recursion into the void</h2>
+<div class="seg" role="group" aria-label="Recursion depth">
+<button data-d="0" aria-pressed="false">0</button><button data-d="1" aria-pressed="false">1</button><button data-d="2" aria-pressed="true">2</button><button data-d="3" aria-pressed="false">3</button>
+</div>
+<p class="note">Each level opens on the largest branch torus's surface, punches inward along its normal and repeats at scale λ = 0.38. Use “Into the void” to follow it.</p>
+</section>
+<section>
+<h2>Shear and escape</h2>
+<label for="q">Seam phase gradient q <output id="qO"></output></label>
+<input type="range" id="q" min="0" max="0.8" step="0.005" value="0.52">
+<label class="chk"><input type="checkbox" id="esc" checked> Allow the extra dimension</label>
+<div class="read" id="sig"></div>
+<p class="note" id="escNote"></p>
+</section>
+<section>
+<h2>Measuring loop</h2>
+<label for="loop">Loop radius around the vortex <output id="loopO"></output></label>
+<input type="range" id="loop" min="0.3" max="3.4" step="0.01" value="0.8">
+<div class="read" id="phi"></div>
+<p class="note" id="phiNote"></p>
+</section>
+<section>
+<h2>One cycle through the branches</h2>
+<div class="seg"><button id="step">Step to next branch</button><button id="cyc">Run two cycles</button><button id="cycR">Reset</button></div>
+<div class="read" id="quat"></div>
+<p class="note" id="quatNote"></p>
+</section>
+<p class="note">Schematic built from the rules worked out in this conversation; rates, sizes and λ are illustrative. The escape threshold q* = √(1 − μ/β) uses μ = 0.85, β = 1, as in the simulation.</p>
+</aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const msg = $('msg');
+if (!window.THREE) { msg.textContent = 'The 3-D library could not load.'; throw new Error('no THREE'); }
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const TAU = Math.PI * 2, MU = 0.85, BETA = 1.0, QSTAR = Math.sqrt(1 - MU / BETA), LAM = 0.38;
+const COLS = [0xff6a3d, 0x39c46a, 0x3d9bff], BASEC = 0x9b7bff;
+const IOTA = { inc: [(1 + Math.sqrt(5)) / 2, Math.SQRT2, Math.E / 2, Math.sqrt(3) / 2],
+               rat: [2, 1.5, 1, 0.5] };
+const S = { spin: .45, lock: false, imb: .55, wind: 'inc', depth: 2, q: .52, esc: true, loop: .8,
+            paused: matchMedia('(prefers-reduced-motion: reduce)').matches, cyc: 0, t: 0, follow: null };
+
+// ---------- renderer ----------
+const canvas = $('c'), view = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x16191c);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 200);
+camera.position.set(6.2, 4.6, 7.4);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.target.set(0, 1.7, 0); controls.enableDamping = true;
+controls.addEventListener('start', () => { if (S.follow) { S.follow = null; } });
+scene.add(new THREE.HemisphereLight(0xffffff, 0x303844, 0.95));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(5, 9, 4); scene.add(sun);
+msg.remove();
+
+function hsv(h, s, v) {
+  const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+  return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][((i % 6) + 6) % 6];
+}
+function stick(a, b, rad, color, op = 1) {
+  const d = b.clone().sub(a), L = d.length();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, L, 8),
+    new THREE.MeshStandardMaterial({ color, roughness: .6, transparent: op < 1, opacity: op }));
+  m.position.copy(a).addScaledVector(d, .5);
+  m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+  return m;
+}
+function ball(r, color) { return new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .35 })); }
+function disposeTree(o) { o.traverse(c => { c.geometry && c.geometry.dispose(); c.material && c.material.dispose(); }); }
+
+// ---------- phase surface ----------
+const SN = 150, SL = 7.2;
+const sgeo = new THREE.PlaneGeometry(SL, SL, SN, SN); sgeo.rotateX(-Math.PI / 2);
+const scol = new Float32Array(sgeo.attributes.position.count * 3);
+sgeo.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+const surf = new THREE.Mesh(sgeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+scene.add(surf);
+function updateSurface(phaseV) {
+  const P = sgeo.attributes.position, q = S.q, over = Math.max(0, q - QSTAR);
+  const sig = MU - BETA * (1 - q * q);
+  const H = S.esc && sig > 0 ? 0.9 * Math.sqrt(Math.min(1, sig / 0.3)) : 0;
+  const tear = !S.esc && over > 0 ? Math.min(1, over / 0.15) : 0;
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), z = P.getZ(i), r = Math.hypot(x, z);
+    const seam = Math.exp(-((x / 0.22) ** 2)) * Math.exp(-((z / 2.6) ** 2));
+    const th = Math.atan2(z, x) + 1.1 * Math.log(r + 1e-6) + 4 * q * z * Math.tanh(x / 0.15) * Math.exp(-((z / 2.2) ** 2)) + phaseV;
+    let v = Math.tanh(r / 0.45) * (1 - 0.92 * tear * seam);
+    const [R, G, B] = hsv(((th % TAU) + TAU) % TAU / TAU, .82, .2 + .76 * v);
+    scol[3 * i] = R; scol[3 * i + 1] = G; scol[3 * i + 2] = B;
+    P.setY(i, H * seam * Math.tanh(r / 0.5));
+  }
+  P.needsUpdate = true; sgeo.attributes.color.needsUpdate = true;
+  return { sig, H, tear };
+}
+
+// ---------- vortex axis, base torus, loop ----------
+const C0 = V(0, 2.3, 0);
+scene.add(stick(V(0, 0, 0), C0, .03, 0xe9ecef));
+const baseG = new THREE.Group(); scene.add(baseG);
+const baseT = new THREE.Mesh(new THREE.TorusGeometry(1.35, .28, 20, 80),
+  new THREE.MeshStandardMaterial({ color: BASEC, transparent: true, opacity: .22, roughness: .4, depthWrite: false }));
+baseT.rotation.x = Math.PI / 2; baseT.position.y = 1.0; baseG.add(baseT);
+const arrows = [];
+for (let k = 0; k < 6; k++) {
+  const a = k * TAU / 6, cone = new THREE.Mesh(new THREE.ConeGeometry(.06, .2, 10), new THREE.MeshStandardMaterial({ color: BASEC }));
+  cone.position.set(.85 * Math.cos(a), 1, .85 * Math.sin(a)); arrows.push(cone); baseG.add(cone);
+}
+let loopMesh = null;
+function setLoop() {
+  if (loopMesh) { scene.remove(loopMesh); disposeTree(loopMesh); }
+  loopMesh = new THREE.Mesh(new THREE.TorusGeometry(S.loop, .022, 8, 120), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  loopMesh.rotation.x = Math.PI / 2; loopMesh.position.y = .05; scene.add(loopMesh);
+}
+
+// winding line + travelling dots on a torus (torus local frame: axis = z)
+function windOn(group, R, r, iota, color, turns = 7) {
+  const pts = [];
+  for (let k = 0; k <= 900; k++) { const u = k / 900 * TAU * turns, v = iota * u; pts.push(V((R + r * Math.cos(v)) * Math.cos(u), (R + r * Math.cos(v)) * Math.sin(u), r * Math.sin(v))); }
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })));
+  const dots = [0, 1, 2].map(() => { const b = ball(Math.max(.025, r * .32), color); group.add(b); return b; });
+  return { R, r, iota, dots };
+}
+function placeDots(w, ang) {
+  w.dots.forEach((d, j) => { const u = ang + j * TAU / 3, v = w.iota * u;
+    d.position.set((w.R + w.r * Math.cos(v)) * Math.cos(u), (w.R + w.r * Math.cos(v)) * Math.sin(u), w.r * Math.sin(v)); });
+}
+const baseWind = new THREE.Group(); baseWind.position.y = 1.0; baseWind.rotation.x = Math.PI / 2; baseG.add(baseWind);
+let baseW = null;
+
+// ---------- the tetrahedral unit (recursive) ----------
+const up = 1 / 3, rho = Math.sqrt(8) / 3;
+const LEGS = [V(0, -1, 0), ...[0, 1, 2].map(k => V(rho * Math.cos(k * TAU / 3), up, rho * Math.sin(k * TAU / 3)))];
+function fluxes() { const s = S.imb; return [1 / 3 + .26 * s, 1 / 3 - .02 * s, 1 / 3 - .24 * s]; }
+function makeUnit(depth) {
+  const unit = new THREE.Group(), spinG = new THREE.Group(); unit.add(spinG);
+  const f = fluxes(), io = IOTA[S.wind], dist = [2.0, 1.75, 1.5];
+  LEGS.forEach((L, i) => spinG.add(stick(V(0, 0, 0), L.clone().multiplyScalar(i ? 2.55 : 1.05), i ? .022 : .03, 0xdee2e6)));
+  const tips = LEGS.map(L => L.clone().multiplyScalar(.7)), ep = [];
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) ep.push(tips[i], tips[j]);
+  spinG.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ep), new THREE.LineBasicMaterial({ color: 0x8d969e })));
+  spinG.add(ball(.05, 0xffffff));
+  const tori = [];
+  for (let k = 0; k < 3; k++) {
+    const R = .32 + 1.25 * f[k], r = .07 + .2 * f[k], tg = new THREE.Group();
+    tg.position.copy(LEGS[k + 1]).multiplyScalar(dist[k]);
+    tg.quaternion.setFromUnitVectors(V(0, 0, 1), LEGS[k + 1]);
+    const mesh = new THREE.Mesh(new THREE.TorusGeometry(R, r, 18, 64),
+      new THREE.MeshStandardMaterial({ color: COLS[k], transparent: true, opacity: .26, roughness: .4, depthWrite: false, emissive: COLS[k], emissiveIntensity: 0 }));
+    tg.add(mesh); spinG.add(tg);
+    tori.push({ g: tg, mesh, w: windOn(tg, R, r, io[k], COLS[k]), f: f[k], k });
+  }
+  const node = { unit, spinG, tori, child: null, throat: null };
+  if (depth > 0) {
+    const t0 = tori[0], top = V(t0.w.R, 0, t0.w.r).applyQuaternion(t0.g.quaternion).add(t0.g.position);
+    const inward = V(0, 0, -1).applyQuaternion(t0.g.quaternion);   // punches into the tube surface
+    const prof = []; for (let k = 0; k <= 24; k++) { const y = k / 24 * .75; prof.push(new THREE.Vector2(.26 * Math.exp(-y / .32) + .012, y)); }
+    const throat = new THREE.Mesh(new THREE.LatheGeometry(prof, 40),
+      new THREE.MeshStandardMaterial({ color: 0x0b0d10, emissive: COLS[0], emissiveIntensity: .25, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false }));
+    throat.position.copy(top); throat.quaternion.setFromUnitVectors(V(0, 1, 0), inward); spinG.add(throat);
+    const spot = ball(.05, 0x000000); spot.position.copy(top); spinG.add(spot);
+    const child = makeUnit(depth - 1);
+    child.unit.position.copy(top).addScaledVector(inward, .5);
+    child.unit.quaternion.setFromUnitVectors(V(0, 1, 0), inward);
+    child.unit.scale.setScalar(LAM);
+    spinG.add(child.unit); node.child = child; node.throat = throat;
+  }
+  return node;
+}
+let root = null, coupling = [];
+function build() {
+  if (root) { scene.remove(root.unit); disposeTree(root.unit); }
+  coupling.forEach(l => { scene.remove(l); disposeTree(l); }); coupling = [];
+  root = makeUnit(S.depth); root.unit.position.copy(C0); scene.add(root.unit);
+  baseWind.clear(); baseW = windOn(baseWind, 1.35, .28, IOTA[S.wind][3], BASEC, 6);
+  for (let k = 0; k < 3; k++) {
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 32 }, () => V(0, 0, 0))),
+      new THREE.LineDashedMaterial({ color: COLS[k], dashSize: .08, gapSize: .06 }));
+    coupling.push(l); scene.add(l);
+  }
+}
+const tmp = V(0, 0, 0);
+function updateCoupling() {
+  root.tori.forEach((t, k) => {
+    t.g.getWorldPosition(tmp);
+    const a = Math.atan2(tmp.z, tmp.x), b0 = V(1.35 * Math.cos(a), 1.0, 1.35 * Math.sin(a));
+    const mid = b0.clone().add(tmp).multiplyScalar(.5).add(V(0, .6, 0));
+    const P = coupling[k].geometry.attributes.position;
+    for (let i = 0; i < 32; i++) { const s = i / 31, u = 1 - s;
+      P.setXYZ(i, u * u * b0.x + 2 * u * s * mid.x + s * s * tmp.x, u * u * b0.y + 2 * u * s * mid.y + s * s * tmp.y, u * u * b0.z + 2 * u * s * mid.z + s * s * tmp.z); }
+    P.needsUpdate = true; coupling[k].computeLineDistances();
+  });
+}
+
+// ---------- measuring loop: enclosed flux and the signal it sees ----------
+const spark = $('spark'), sctx = spark.getContext('2d'), hist = [];
+function measure() {
+  const f = fluxes(), enc = [];
+  let phi = 1;
+  root.tori.forEach((t, k) => { t.g.getWorldPosition(tmp); const inside = Math.hypot(tmp.x, tmp.z) < S.loop;
+    t.mesh.material.emissiveIntensity = inside ? .55 : 0; if (inside) { phi += f[k]; enc.push(k + 1); } });
+  $('phi').textContent = `Δφ / 2π = ${phi.toFixed(3)}`;
+  $('phiNote').textContent = enc.length ? `Encloses the vortex (Φ₀ = 1) and branch ${enc.join(', ')}: unequal fluxes give a non-integer phase that depends on the loop's path.`
+    : 'Encloses only the vortex itself: the integer winding Φ₀ = 1. Widen the loop to take in branch tori.';
+  const io = IOTA[S.wind], t = S.t, w = 1.0;
+  let sgl = Math.cos(io[3] * w * t);
+  enc.forEach(k => { sgl += 3 * f[k - 1] * Math.cos(io[k - 1] * w * t * (1 + .15 * (k - 1))); });
+  hist.push(sgl); if (hist.length > 420) hist.shift();
+}
+function drawSpark() {
+  const W = spark.clientWidth, H = spark.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+  if (spark.width !== W * dpr) { spark.width = W * dpr; spark.height = H * dpr; }
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0); sctx.clearRect(0, 0, W, H);
+  const ink = getComputedStyle(document.body).color, m = Math.max(1.5, ...hist.map(Math.abs));
+  sctx.strokeStyle = ink; sctx.lineWidth = 1.4; sctx.beginPath();
+  hist.forEach((v, i) => { const x = i / 419 * W, y = H / 2 - v / m * (H / 2 - 6); i ? sctx.lineTo(x, y) : sctx.moveTo(x, y); });
+  sctx.stroke();
+}
+
+// ---------- one cycle through the branches (120° transition about the primary axis) ----------
+const token = ball(.11, 0xffffff); scene.add(token);
+let cycTimer = null;
+function showCycle() {
+  const k = S.cyc, ang = 60 * k, w = Math.cos(ang * Math.PI / 180), z = Math.sin(ang * Math.PI / 180);
+  $('quat').textContent = `q = ${w.toFixed(2)} + ${z.toFixed(2)}·n̂`;
+  const lab = k === 0 ? 'At branch 1, the starting state.'
+    : k % 3 ? `${k} step${k > 1 ? 's' : ''}: rotated ${120 * k}° about the primary axis, now at branch ${k % 3 + 1}.`
+    : k === 3 ? 'Back at branch 1 after one cycle (360°), but the state is −1 times where it started: one cycle is not enough to return.'
+    : 'Second cycle complete (720°): the state is back to +1.';
+  $('quatNote').textContent = lab;
+}
+function stepCycle() { S.cyc = (S.cyc + 1) % 7; if (S.cyc === 0) S.cyc = 1; showCycle(); }
+
+// ---------- controls ----------
+function bindRange(id, key, fmt, rebuild) {
+  const el = $(id), out = $(id + 'O');
+  const set = () => { S[key] = +el.value; out.textContent = fmt(S[key]); if (rebuild) build(); if (key === 'loop') setLoop(); notes(); };
+  el.addEventListener('input', set); out.textContent = fmt(S[key]);
+}
+bindRange('spin', 'spin', v => v.toFixed(2) + ' rad/s');
+bindRange('imb', 'imb', v => fluxes().map(x => x.toFixed(2)).join(' : '), true);
+bindRange('q', 'q', v => v.toFixed(3));
+bindRange('loop', 'loop', v => v.toFixed(2));
+$('lock').addEventListener('change', e => { S.lock = e.target.checked; notes(); });
+$('esc').addEventListener('change', e => { S.esc = e.target.checked; notes(); });
+function seg(ids, cb) { ids.forEach(b => b.addEventListener('click', () => { ids.forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b); })); }
+seg([$('w-inc'), $('w-rat')], b => { S.wind = b.id === 'w-inc' ? 'inc' : 'rat'; hist.length = 0; build(); notes(); });
+seg([...document.querySelectorAll('[data-d]')], b => { S.depth = +b.dataset.d; if (S.follow) S.follow = null; build(); });
+$('step').addEventListener('click', () => { clearInterval(cycTimer); stepCycle(); });
+$('cyc').addEventListener('click', () => { clearInterval(cycTimer); S.cyc = 0; showCycle(); cycTimer = setInterval(() => { stepCycle(); if (S.cyc === 6) clearInterval(cycTimer); }, 1100); });
+$('cycR').addEventListener('click', () => { clearInterval(cycTimer); S.cyc = 0; showCycle(); });
+$('v-pause').addEventListener('click', e => { S.paused = !S.paused; e.target.setAttribute('aria-pressed', S.paused); e.target.textContent = S.paused ? 'Play' : 'Pause'; });
+
+let fly = null;
+function flyTo(pos, target) { fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, s: 0 }; }
+const vbtn = [$('v-whole'), $('v-void'), $('v-top')];
+vbtn.forEach(b => b.addEventListener('click', () => {
+  vbtn.forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (b.id === 'v-whole') flyTo(V(6.2, 4.6, 7.4), V(0, 1.7, 0));
+  if (b.id === 'v-top') flyTo(V(0.01, 9.5, 0.01), V(0, 0, 0));
+  S.follow = null;
+  if (b.id === 'v-void') {
+    if (!root.throat) { flyTo(V(6.2, 4.6, 7.4), V(0, 1.7, 0)); return; }
+    S.follow = root; fly = null;
+  }
+}));
+
+function notes() {
+  const fr = S.lock ? 1 : S.spin / 0.9;
+  $('lockNote').textContent = S.lock ? 'Frame turns with the vortex phase: everything stays in step.'
+    : `Frame spins at ${fr.toFixed(2)}× the vortex phase rate: not phase-locked, so the frame and the vortex drift against each other.`;
+  const io = IOTA[S.wind];
+  $('iotaNote').textContent = S.wind === 'inc'
+    ? `Winding ratios: base √3/2, branches φ ≈ 1.618, √2, e/2. No ratio is a simple fraction of another, so nothing locks.`
+    : 'Winding ratios: base 1/2, branches 2, 3/2, 1. Simple fractions: every orbit closes and the motion repeats.';
+  $('sparkNote').textContent = S.wind === 'inc' ? 'Signal through the measuring loop: quasi-periodic, never exactly repeating.'
+    : 'Signal through the measuring loop: periodic, it repeats.';
+  const sig = MU - BETA * (1 - S.q * S.q);
+  $('sig').textContent = `σ = ${sig >= 0 ? '+' : '−'}${Math.abs(sig).toFixed(3)}  (q* = ${QSTAR.toFixed(3)})`;
+  const st = S.q <= QSTAR ? ['s-in', 'In plane', 'The gradient is below q*: the flow stays continuous in the plane and the extra component decays.']
+    : S.esc ? ['s-esc', 'Escaping', 'Above q*: the extra dimension opens along the seam (the ridge) and carries the excess, so continuity is kept.']
+    : ['s-tear', 'Tearing', 'Above q* with no extra dimension: the amplitude collapses along the seam (dark band) and the phase slips.'];
+  $('escNote').innerHTML = '';
+  const span = document.createElement('span'); span.className = 'state ' + st[0]; span.textContent = st[1];
+  $('escNote').append(span, ' ' + st[2]);
+}
+
+// ---------- loop ----------
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(view);
+build(); setLoop(); notes(); showCycle(); resize();
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!S.paused) S.t += dt;
+  const t = S.t, vort = 0.9 * t;
+  updateSurface(-vort);
+  const fspin = S.lock ? vort : S.spin * t;
+  (function spinAll(n, depth) { if (!n) return; n.spinG.rotation.y = fspin * (1 + .35 * depth);
+    n.tori.forEach(tt => placeDots(tt.w, t * (0.6 + 0.25 * tt.k))); spinAll(n.child, depth + 1); })(root, 0);
+  placeDots(baseW, t * .5);
+  arrows.forEach((a, k) => { a.position.y = 0.7 + ((t * .6 + k / 6) % 1) * .6; });
+  const leg = root.tori[S.cyc % 3 === 0 ? 0 : S.cyc % 3].g; leg.getWorldPosition(token.position);
+  token.visible = S.cyc > 0;
+  updateCoupling();
+  if (!S.paused) measure();
+  drawSpark();
+  if (S.follow && S.follow.throat) {
+    const n = S.follow, tp = n.throat.getWorldPosition(V(0, 0, 0)), cp = n.child.unit.getWorldPosition(V(0, 0, 0));
+    const dir = tp.clone().sub(cp).normalize(), side = dir.clone().cross(V(0, 1, 0)).normalize();
+    const want = cp.clone().addScaledVector(dir, .55).addScaledVector(side, 1.7).add(V(0, .5, 0));
+    const k = 1 - Math.exp(-dt * 3);
+    camera.position.lerp(want, k); controls.target.lerp(cp, k);
+  }
+  if (fly) { fly.s = Math.min(1, fly.s + dt / 1.1); const e = fly.s < .5 ? 2 * fly.s * fly.s : 1 - (-2 * fly.s + 2) ** 2 / 2;
+    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.s >= 1) fly = null; }
+  controls.update(); renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
