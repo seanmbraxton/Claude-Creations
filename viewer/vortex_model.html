@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vortex Network Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a running lab model, every shape computed, nothing drawn by hand
+   IDEA a control-room viewport onto a live specimen, with instrument strips and an event log beside it
+   PICTURE the tree of 3-spheres as tetrahedral units and tori, sized by flux, opened by shear, turning at their computed phases
+   COLOUR steel panel / night viewport #16191c, phase hues only in the specimen, alarm red only for shear above threshold
+   TYPE Inter Tight 600 for titles and readouts, Inter for text
+   LAYOUT laptop: viewport left, instrument column right; phone: title, viewport, instruments stacked */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#101214);--ink:light-dark(#0b0d0f,#eef1f3);--panel:light-dark(#f4f6f8,#1b1f23);--line:light-dark(#b9c1c8,#2d3339);--muted:light-dark(#4a535c,#9aa4ad);--alarm:#e8251a;--ok:light-dark(#0b7a43,#3fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(22px,2.6vw,30px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--muted);font-size:14px}
+.view{position:relative;background:#16191c;min-height:320px}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:#9aa4ad;font-size:14px}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.hud button{background:rgba(22,25,28,.78);color:#eef1f3;border:1px solid #3a4148}
+.hud button[aria-pressed=true]{background:#eef1f3;color:#16191c}
+.big{position:absolute;right:12px;top:10px;text-align:right;color:#eef1f3;font:600 13px Inter,sans-serif;background:rgba(22,25,28,.7);padding:8px 12px;border-radius:6px}
+.big b{display:block;font:600 28px/1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.legend{position:absolute;left:10px;bottom:10px;color:#cfd5da;font-size:13px;background:rgba(22,25,28,.7);padding:6px 10px;border-radius:6px;max-width:calc(100% - 20px)}
+aside{overflow-y:auto;background:var(--panel);border-left:1px solid var(--line);padding:4px 16px 24px}
+section{padding:14px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+h2{font:600 15px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+label{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:8px 0 2px}
+label output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+button{font:500 14px Inter,sans-serif;min-height:36px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid #4c9ffe;outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.ro{font-size:13px;color:var(--muted)}
+.ro b{display:block;font:600 20px/1.15 "Inter Tight",Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.ro b.hot{color:var(--alarm)}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+#spark{width:100%;height:64px;display:block;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+#log{list-style:none;margin:6px 0 0;padding:0;font-size:13px;font-variant-numeric:tabular-nums}
+#log li{padding:3px 0;border-bottom:1px dashed var(--line)}
+#log li span{display:inline-block;width:5.5em;color:var(--muted)}
+.tag{display:inline-block;font-weight:600;padding:0 6px;border-radius:4px}
+.t-open{color:var(--ok)}.t-close{color:var(--alarm)}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 58svh auto;height:auto}aside{border-left:0;overflow:visible}html,body{height:auto}.big b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>Vortex network model</h1>
+<p>Every node is its own 3-sphere; shear above threshold opens three branches, which close again when the shear relaxes. Nothing here is drawn by hand.</p>
+</header>
+<div class="view" id="view">
+<canvas id="c" aria-label="Live 3-D view of the branching network"></canvas>
+<div class="msg" id="msg">Loading 3-D viewer…</div>
+<div class="hud" role="group" aria-label="View and run controls">
+<button id="v-whole" aria-pressed="true">Whole</button>
+<button id="v-top" aria-pressed="false">Top</button>
+<button id="pause" aria-pressed="false">Pause</button>
+<button id="reset">Reset</button>
+</div>
+<div class="big"><span>open nodes</span><b id="bigN">1</b><span id="bigT">t = 0</span></div>
+<div class="legend">Torus size = flux · opacity = how far the branch has opened · dot = the node's two phases · red glow = shear above q* · drag to orbit</div>
+</div>
+<aside>
+<section>
+<h2>Drive and coupling</h2>
+<label for="dw">Surface slip Δω (shear drive) <output id="dwO"></output></label>
+<input type="range" id="dw" min="0" max="1.5" step="0.01" value="0.6">
+<label for="K">Coupling K <output id="KO"></output></label>
+<input type="range" id="K" min="0.2" max="2" step="0.01" value="0.8">
+<label for="imb">Flux imbalance at a split <output id="imbO"></output></label>
+<input type="range" id="imb" min="0" max="0.9" step="0.01" value="0.5">
+<label for="a0">Seed of a new branch a₀ (the race) <output id="a0O"></output></label>
+<input type="range" id="a0" min="0.005" max="0.2" step="0.005" value="0.05">
+<label for="spd">Simulation speed <output id="spdO"></output></label>
+<input type="range" id="spd" min="1" max="20" step="1" value="6">
+<div class="seg" role="group" aria-label="Maximum depth"><span class="ro" style="align-self:center">Max depth</span>
+<button data-d="1" aria-pressed="false">1</button><button data-d="2" aria-pressed="false">2</button><button data-d="3" aria-pressed="false">3</button><button data-d="4" aria-pressed="true">4</button></div>
+<div class="seg"><button data-p="calm">Calm (Δω 0.1)</button><button data-p="edge">Edge (K 1.6, Δω 0.3)</button><button data-p="cascade">Cascade (Δω 0.6)</button></div>
+<p class="note">Changing a slider takes effect immediately; Reset restarts from one vortex.</p>
+</section>
+<section>
+<h2>Instruments</h2>
+<div class="grid2">
+<div class="ro">root shear s<b id="rs">0</b></div>
+<div class="ro">growth rate σ<b id="rsig">0</b></div>
+<div class="ro">deepest level<b id="rd">0</b></div>
+<div class="ro">loop phase arg B<b id="rB">–</b></div>
+</div>
+<p class="note">Threshold q* = √(1 − μ/β) = 0.387 (μ = 0.85, β = 1, the escape rate measured in the field simulation). arg B is the phase the measuring loop reads around the root's three branches: each step compared with the step before, back to the start.</p>
+<canvas id="spark" aria-label="Root signal over time"></canvas>
+<p class="note" id="spec">Spectrum of the root's motion: collecting…</p>
+</section>
+<section>
+<h2>Events</h2>
+<ul id="log"><li><span>t = 0.0</span>one vortex, no branches</li></ul>
+</section>
+<section>
+<h2>What is built in, what emerges</h2>
+<p class="note">Built in (the owner's rules): own 3-sphere per node, 120° transitions U<sub>k</sub> with U<sub>k</sub>³ = −1, three unequal branches above threshold, opening only while shear lasts, the step-by-step loop phase. Built in (my choices): shear comes from the surface slipping at Δω; coupling weighted by flux; strain shared by flux; growth σ = μ − β(1 − s²); smaller flux spins faster; split shares set by the parent's phase.</p>
+<p class="note">Emerges: whether, when and where branches open or close, how deep the tree goes, the loop phase, and how regular the motion is. The same model in Python (phase_field/network.py) gives the regimes: Δω ≤ 0.2 flickers and settles to one vortex; Δω ≥ 0.3 cascades to depth 4; strong coupling at the edge keeps a partial tree that opens and closes.</p>
+</section>
+</aside>
+</div>
+<script>
+/*MODEL-START*/
+function makeNet(P) {
+  const TAU = Math.PI * 2, up = 1 / 3, rho = Math.sqrt(8) / 3;
+  const legs = [0, 1, 2].map(k => [rho * Math.cos(k * TAU / 3), rho * Math.sin(k * TAU / 3), up]);
+  // U_k = cos60 I - i sin60 (n.sigma), stored as [[a,b],[c,d]] of [re,im]
+  const c6 = Math.cos(Math.PI / 3), s6 = Math.sin(Math.PI / 3);
+  const U = legs.map(([x, y, z]) => [[[c6, -s6 * z], [-s6 * y, -s6 * x]], [[s6 * y, -s6 * x], [c6, s6 * z]]]);
+  const UH = U.map(m => [[[m[0][0][0], -m[0][0][1]], [m[1][0][0], -m[1][0][1]]], [[m[0][1][0], -m[0][1][1]], [m[1][1][0], -m[1][1][1]]]]);
+  const mv = (m, z) => [m[0][0][0] * z[0] - m[0][0][1] * z[1] + m[0][1][0] * z[2] - m[0][1][1] * z[3],
+    m[0][0][0] * z[1] + m[0][0][1] * z[0] + m[0][1][0] * z[3] + m[0][1][1] * z[2],
+    m[1][0][0] * z[0] - m[1][0][1] * z[1] + m[1][1][0] * z[2] - m[1][1][1] * z[3],
+    m[1][0][0] * z[1] + m[1][0][1] * z[0] + m[1][1][0] * z[3] + m[1][1][1] * z[2]];
+  const vdot = (x, y) => [x[0] * y[0] + x[1] * y[1] + x[2] * y[2] + x[3] * y[3], x[0] * y[1] - x[1] * y[0] + x[2] * y[3] - x[3] * y[2]];
+  const norm = z => { const n = Math.hypot(z[0], z[1], z[2], z[3]); return z.map(v => v / n); };
+  const z0 = norm([0.6, 0.2, -0.5, 0.4]);
+  const net = { P, t: 0, events: [], nodes: [{ z: z0, wt: 1, wp: Math.sqrt(3) / 2, phi: 1, a: 1, parent: null, k: null, depth: 0, kids: [], alive: true, s: 0, opened: false }] };
+  net.U = U; net.mv = mv; net.vdot = vdot;
+  const surf = () => { const ws = 1 + P.dw, t = net.t, n = Math.sqrt(1.09);
+    return [Math.cos(-ws * t) / n, Math.sin(-ws * t) / n, .3 * Math.cos(-.5 * ws * t) / n, .3 * Math.sin(-.5 * ws * t) / n]; };
+  function nbs(i) {
+    const n = net.nodes[i], out = [];
+    if (n.parent !== null) { const p = net.nodes[n.parent]; out.push([mv(UH[n.k], p.z), p.phi * p.a]); }
+    for (const c of n.kids) { const ch = net.nodes[c]; if (ch.alive) out.push([mv(U[ch.k], ch.z), ch.phi * ch.a]); }
+    return out;
+  }
+  function spawn(i) {
+    const n = net.nodes[i]; n.opened = true;
+    const ph = Math.atan2(n.z[1], n.z[0]);
+    let sh = [0, 1, 2].map(k => 1 + P.imbalance * Math.cos(ph + TAU * k / 3)); const S = sh[0] + sh[1] + sh[2]; sh = sh.map(v => v / S);
+    for (let k = 0; k < 3; k++) {
+      const phi = .5 * n.phi * sh[k]; if (phi < P.phi_min) continue;
+      const r = Math.sqrt(n.phi / phi);
+      net.nodes.push({ z: mv(UH[k], n.z), wt: n.wt * Math.sqrt(r), wp: n.wp * Math.sqrt(r) * (1 + .15 * (k - 1)), phi, a: P.a0,
+        parent: i, k, depth: n.depth + 1, kids: [], alive: true, s: 0, opened: false });
+      n.kids.push(net.nodes.length - 1);
+    }
+    if (n.kids.length) net.events.push([net.t, 'open', i]);
+  }
+  function close(i) {
+    const st = [i]; while (st.length) { const j = st.pop(); net.nodes[j].alive = false; for (const c of net.nodes[j].kids) if (net.nodes[c].alive) st.push(c); }
+    const p = net.nodes[net.nodes[i].parent]; p.kids = p.kids.filter(c => net.nodes[c].alive); if (!p.kids.length) p.opened = false;
+    net.events.push([net.t, 'close', i]);
+  }
+  net.alive = () => net.nodes.map((n, i) => n.alive ? i : -1).filter(i => i >= 0);
+  net.step = (dt) => {
+    const live = net.alive(), dz = {};
+    for (const i of live) {
+      const n = net.nodes[i], z = n.z;
+      const d = [n.wt * z[1], -n.wt * z[0], n.wp * z[3], -n.wp * z[2]];
+      const nb = nbs(i); if (i === 0) nb.push([surf(), P.Ks / P.K]);
+      let sh = 0, ws = 0;
+      for (const [w, wt] of nb) {
+        const [pr, pi] = vdot(z, w), g = P.K * wt;
+        d[0] += g * (w[0] - (pr * z[0] - pi * z[1])); d[1] += g * (w[1] - (pr * z[1] + pi * z[0]));
+        d[2] += g * (w[2] - (pr * z[2] - pi * z[3])); d[3] += g * (w[3] - (pr * z[3] + pi * z[2]));
+        sh += wt * Math.sqrt(Math.max(0, 1 - pr * pr - pi * pi)); ws += wt;
+      }
+      n.s = ws > 0 ? sh / ws : 0; dz[i] = d;
+    }
+    for (const i of live) { const n = net.nodes[i]; n.z = norm(n.z.map((v, j) => v + dt * dz[i][j])); }
+    for (const i of live) {
+      const n = net.nodes[i]; if (!n.alive) continue;
+      const sig = P.mu - P.beta * (1 - n.s * n.s);
+      const kidsBefore = n.kids.filter(c => net.nodes[c].alive);
+      if (!n.opened && sig > 0 && n.depth < P.max_depth && n.a > .5) spawn(i);
+      for (const c of kidsBefore) { const ch = net.nodes[c]; if (!ch.alive) continue;
+        ch.a += dt * sig * ch.a * (1 - ch.a); if (ch.a < .01) close(c); }
+    }
+    net.t += dt;
+  };
+  net.bargmann = () => {
+    const r = net.nodes[0], kids = r.kids.filter(c => net.nodes[c].alive); if (kids.length < 3) return null;
+    const w = kids.map(c => mv(U[net.nodes[c].k], net.nodes[c].z));
+    const m = (x, y) => vdot(x, y), mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+    const B = mul(mul(m(r.z, w[0]), m(w[0], w[1])), mul(m(w[1], w[2]), m(w[2], r.z)));
+    return Math.atan2(B[1], B[0]);
+  };
+  return net;
+}
+/*MODEL-END*/
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), msg = $('msg');
+if (!window.THREE) { msg.textContent = 'The 3-D library could not load.'; throw new Error('no THREE'); }
+const V = (x, y, z) => new THREE.Vector3(x, y, z), TAU = Math.PI * 2, QSTAR = Math.sqrt(1 - 0.85), LAM = 0.4, DT = 0.02;
+const P = { dw: .6, K: .8, Ks: 1, imbalance: .5, a0: .05, mu: .85, beta: 1, max_depth: 4, phi_min: .002 };
+const UI = { spd: 6, paused: matchMedia('(prefers-reduced-motion: reduce)').matches };
+let net = makeNet(P);
+
+const canvas = $('c'), view = $('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x16191c);
+const camera = new THREE.PerspectiveCamera(40, 1, .01, 200); camera.position.set(6.4, 4.8, 7.6);
+const controls = new THREE.OrbitControls(camera, canvas); controls.target.set(0, 1.9, 0); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x303844, .95));
+const sun = new THREE.DirectionalLight(0xffffff, .75); sun.position.set(5, 9, 4); scene.add(sun);
+msg.remove();
+
+function hsv(h, s, v) { const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+  return [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][((i % 6) + 6) % 6]; }
+const hueCol = ph => { const [r, g, b] = hsv(((ph % TAU) + TAU) % TAU / TAU, .78, .95); return new THREE.Color(r, g, b); };
+function stick(a, b, rad, color) { const d = b.clone().sub(a), L = d.length();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, L, 8), new THREE.MeshStandardMaterial({ color, roughness: .6 }));
+  m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return m; }
+const ball = (r, color) => new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: .4 }));
+const disposeTree = o => o.traverse(c => { c.geometry && c.geometry.dispose(); c.material && c.material.dispose(); });
+
+// phase surface: the surface flow slips against the vortex; the ridge is the root's shear above q*
+const SN = 120, SL = 7.2, sgeo = new THREE.PlaneGeometry(SL, SL, SN, SN); sgeo.rotateX(-Math.PI / 2);
+const scol = new Float32Array(sgeo.attributes.position.count * 3); sgeo.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+scene.add(new THREE.Mesh(sgeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+function updateSurface(phase, s) {
+  const Pp = sgeo.attributes.position, sig = .85 - (1 - s * s), H = sig > 0 ? .9 * Math.sqrt(Math.min(1, sig / .3)) : 0;
+  for (let i = 0; i < Pp.count; i++) {
+    const x = Pp.getX(i), z = Pp.getZ(i), r = Math.hypot(x, z), seam = Math.exp(-((x / .22) ** 2)) * Math.exp(-((z / 2.6) ** 2));
+    const th = Math.atan2(z, x) + 1.1 * Math.log(r + 1e-6) + 2.4 * s * z * Math.tanh(x / .15) * Math.exp(-((z / 2.2) ** 2)) + phase;
+    const [R, G, B] = hsv(((th % TAU) + TAU) % TAU / TAU, .8, .2 + .76 * Math.tanh(r / .45));
+    scol[3 * i] = R; scol[3 * i + 1] = G; scol[3 * i + 2] = B; Pp.setY(i, H * seam * Math.tanh(r / .5));
+  }
+  Pp.needsUpdate = true; sgeo.attributes.color.needsUpdate = true;
+}
+const C0 = V(0, 2.3, 0); scene.add(stick(V(0, 0, 0), C0, .03, 0xe9ecef));
+const baseT = new THREE.Mesh(new THREE.TorusGeometry(1.35, .26, 18, 72), new THREE.MeshStandardMaterial({ color: 0x9b7bff, transparent: true, opacity: .2, depthWrite: false }));
+baseT.rotation.x = Math.PI / 2; baseT.position.y = 1; scene.add(baseT);
+const baseDot = ball(.07, 0x9b7bff); scene.add(baseDot);
+
+// ---- scene graph mirrors the live tree; rebuilt only when a branch opens or closes ----
+const up = 1 / 3, rho = Math.sqrt(8) / 3;
+const LEGS = [V(0, -1, 0), ...[0, 1, 2].map(k => V(rho * Math.cos(k * TAU / 3), up, rho * Math.sin(k * TAU / 3)))];
+const DIST = [2.0, 1.75, 1.5];
+let rootView = null, shown = -1;
+function unitFor(i) {
+  const n = net.nodes[i], unit = new THREE.Group(), spin = new THREE.Group(); unit.add(spin);
+  LEGS.forEach((L, j) => spin.add(stick(V(0, 0, 0), L.clone().multiplyScalar(j ? 2.5 : 1.0), j ? .022 : .03, 0xdee2e6)));
+  const tips = LEGS.map(L => L.clone().multiplyScalar(.7)), ep = [];
+  for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) ep.push(tips[a], tips[b]);
+  spin.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(ep), new THREE.LineBasicMaterial({ color: 0x8d969e })));
+  const tori = [];
+  for (const c of n.kids) {
+    const ch = net.nodes[c]; if (!ch.alive) continue;
+    const f = ch.phi / n.phi, R = .25 + 2.6 * f, r = .05 + .45 * f, L = LEGS[ch.k + 1];
+    const tg = new THREE.Group(); tg.position.copy(L).multiplyScalar(DIST[ch.k]); tg.quaternion.setFromUnitVectors(V(0, 0, 1), L);
+    const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .3, roughness: .4, depthWrite: false, emissive: 0xe8251a, emissiveIntensity: 0 });
+    const mesh = new THREE.Mesh(new THREE.TorusGeometry(R, r, 16, 56), mat); tg.add(mesh);
+    const dot = ball(Math.max(.03, r * .45), 0xffffff); tg.add(dot); spin.add(tg);
+    const t = { c, tg, mesh, dot, R, r, sub: null };
+    if (ch.kids.some(g => net.nodes[g].alive)) {
+      const prof = []; for (let q = 0; q <= 20; q++) { const y = q / 20 * .7; prof.push(new THREE.Vector2(.24 * Math.exp(-y / .3) + .012, y)); }
+      const th = new THREE.Mesh(new THREE.LatheGeometry(prof, 32), new THREE.MeshStandardMaterial({ color: 0x0b0d10, emissive: 0x9aa4ad, emissiveIntensity: .15, transparent: true, opacity: .55, side: THREE.DoubleSide, depthWrite: false }));
+      th.position.set(R, 0, r); th.quaternion.setFromUnitVectors(V(0, 1, 0), V(0, 0, -1)); tg.add(th);
+      const sub = unitFor(c); sub.unit.position.set(R, 0, r - .5); sub.unit.quaternion.setFromUnitVectors(V(0, 1, 0), V(0, 0, -1));
+      sub.unit.scale.setScalar(LAM); tg.add(sub.unit); t.sub = sub;
+    }
+    tori.push(t);
+  }
+  return { i, unit, spin, tori };
+}
+function rebuild() {
+  if (rootView) { scene.remove(rootView.unit); disposeTree(rootView.unit); }
+  rootView = unitFor(0); rootView.unit.position.copy(C0); scene.add(rootView.unit); shown = net.events.length;
+}
+const arg = (x, y) => Math.atan2(y, x);
+function animateView(v) {
+  const n = net.nodes[v.i]; v.spin.rotation.y = arg(n.z[0], n.z[1]);
+  for (const t of v.tori) {
+    const ch = net.nodes[t.c], a = Math.max(0, Math.min(1, ch.a));
+    t.tg.scale.setScalar(.25 + .75 * a); t.mesh.material.opacity = .08 + .32 * a;
+    t.mesh.material.color.copy(hueCol(arg(ch.z[2], ch.z[3]) - arg(ch.z[0], ch.z[1])));
+    t.mesh.material.emissiveIntensity = ch.s > QSTAR ? .5 * Math.min(1, (ch.s - QSTAR) / .2) : 0;
+    const u = arg(ch.z[0], ch.z[1]), w = arg(ch.z[2], ch.z[3]);
+    t.dot.position.set((t.R + t.r * Math.cos(w)) * Math.cos(u), (t.R + t.r * Math.cos(w)) * Math.sin(u), t.r * Math.sin(w));
+    if (t.sub) animateView(t.sub);
+  }
+}
+
+// ---- instruments ----
+const spark = $('spark'), sctx = spark.getContext('2d'), hist = [];
+function drawSpark() {
+  const W = spark.clientWidth, H = spark.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+  if (spark.width !== Math.round(W * dpr)) { spark.width = Math.round(W * dpr); spark.height = Math.round(H * dpr); }
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0); sctx.clearRect(0, 0, W, H);
+  sctx.strokeStyle = getComputedStyle(document.body).color; sctx.lineWidth = 1.3; sctx.beginPath();
+  const N = hist.length; hist.forEach((v, i) => { const x = i / Math.max(1, N - 1) * W, y = H / 2 - v * (H / 2 - 6); i ? sctx.lineTo(x, y) : sctx.moveTo(x, y); }); sctx.stroke();
+}
+function spectrum() {
+  if (hist.length < 256) return;
+  const x = hist.slice(-256), m = x.reduce((a, b) => a + b, 0) / 256, Pw = [];
+  for (let k = 1; k < 128; k++) { let re = 0, im = 0;
+    for (let j = 0; j < 256; j++) { const w = .5 - .5 * Math.cos(TAU * j / 255), v = (x[j] - m) * w; re += v * Math.cos(TAU * k * j / 256); im -= v * Math.sin(TAU * k * j / 256); }
+    Pw.push(re * re + im * im); }
+  const S = Pw.reduce((a, b) => a + b, 0) || 1, p = Pw.map(v => v / S);
+  const Hn = -p.reduce((a, v) => a + v * Math.log(v + 1e-30), 0) / Math.log(p.length);
+  let peaks = 0; for (let k = 1; k < p.length - 1; k++) if (p[k] > p[k - 1] && p[k] > p[k + 1] && p[k] > .02) peaks++;
+  const kind = peaks <= 2 && Hn < .25 ? 'locked / periodic' : Hn < .45 ? 'quasi-periodic' : 'aperiodic';
+  $('spec').textContent = `Spectrum of the root's motion: ${kind} (${peaks} strong line${peaks === 1 ? '' : 's'}, spectral entropy ${Hn.toFixed(2)}). Labels use fixed cut-offs, so read them as rough.`;
+}
+function logEvents() {
+  const ul = $('log'), ev = net.events.slice(-8).reverse();
+  ul.replaceChildren(...(ev.length ? ev.map(([t, kind, i]) => {
+    const li = document.createElement('li'), sp = document.createElement('span'), tg = document.createElement('span');
+    sp.textContent = 't = ' + t.toFixed(1); tg.className = 'tag t-' + kind; tg.textContent = kind === 'open' ? 'opened' : 'closed';
+    const n = net.nodes[i]; li.append(sp, tg, ` level ${n.depth}${kind === 'open' ? ` → ${n.kids.length} branches` : ' branch'} (node ${i})`); return li;
+  }) : [Object.assign(document.createElement('li'), { textContent: 'one vortex, no branches yet' })]));
+}
+function readouts() {
+  const live = net.alive(), open = live.filter(i => net.nodes[i].a > .5).length, r = net.nodes[0];
+  $('bigN').textContent = open; $('bigT').textContent = 't = ' + net.t.toFixed(1);
+  $('rs').textContent = r.s.toFixed(3); $('rs').className = r.s > QSTAR ? 'hot' : '';
+  const sg = .85 - (1 - r.s * r.s); $('rsig').textContent = (sg >= 0 ? '+' : '−') + Math.abs(sg).toFixed(3);
+  $('rd').textContent = Math.max(...live.map(i => net.nodes[i].depth));
+  const B = net.bargmann(); $('rB').textContent = B === null ? '–' : (B * 180 / Math.PI).toFixed(1) + '°';
+}
+
+// ---- controls ----
+function bind(id, key, fmt, obj = P) {
+  const el = $(id), out = $(id + 'O'), set = () => { obj[key] = +el.value; out.textContent = fmt(obj[key]); };
+  el.addEventListener('input', set); set();
+}
+bind('dw', 'dw', v => v.toFixed(2)); bind('K', 'K', v => v.toFixed(2)); bind('imb', 'imbalance', v => v.toFixed(2));
+bind('a0', 'a0', v => v.toFixed(3)); bind('spd', 'spd', v => v + ' steps/frame', UI);
+const dbtn = [...document.querySelectorAll('[data-d]')];
+dbtn.forEach(b => b.addEventListener('click', () => { dbtn.forEach(x => x.setAttribute('aria-pressed', x === b)); P.max_depth = +b.dataset.d; }));
+function reset() { net = makeNet(P); hist.length = 0; rebuild(); logEvents(); }
+$('reset').addEventListener('click', reset);
+const presets = { calm: { dw: .1, K: .8 }, edge: { dw: .3, K: 1.6 }, cascade: { dw: .6, K: .8 } };
+document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+  const pr = presets[b.dataset.p]; for (const k in pr) { P[k] = pr[k]; $(k).value = pr[k]; $(k).dispatchEvent(new Event('input')); } reset(); }));
+$('pause').addEventListener('click', e => { UI.paused = !UI.paused; e.target.setAttribute('aria-pressed', UI.paused); e.target.textContent = UI.paused ? 'Play' : 'Pause'; });
+let fly = null;
+const vb = [$('v-whole'), $('v-top')];
+vb.forEach(b => b.addEventListener('click', () => { vb.forEach(x => x.setAttribute('aria-pressed', x === b));
+  fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: b.id === 'v-top' ? V(.01, 10, .01) : V(6.4, 4.8, 7.6), t1: b.id === 'v-top' ? V(0, 0, 0) : V(0, 1.9, 0), s: 0 }; }));
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(view);
+rebuild(); resize();
+let last = performance.now(), frameN = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; frameN++;
+  if (!UI.paused) {
+    for (let s = 0; s < UI.spd; s++) { net.step(DT); if (s % 3 === 0) { hist.push(net.nodes[0].z[0]); if (hist.length > 600) hist.shift(); } }
+    if (net.events.length !== shown) { rebuild(); logEvents(); }
+  }
+  const r = net.nodes[0];
+  updateSurface(-(1 + P.dw) * net.t + arg(r.z[0], r.z[1]), r.s);
+  baseDot.position.set(1.35 * Math.cos(arg(r.z[0], r.z[1])), 1, 1.35 * Math.sin(arg(r.z[0], r.z[1])));
+  animateView(rootView);
+  if (frameN % 6 === 0) readouts();
+  if (frameN % 60 === 0) spectrum();
+  drawSpark();
+  if (fly) { fly.s = Math.min(1, fly.s + dt / 1.1); const e = fly.s < .5 ? 2 * fly.s * fly.s : 1 - (-2 * fly.s + 2) ** 2 / 2;
+    camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.s >= 1) fly = null; }
+  controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+}
+readouts(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

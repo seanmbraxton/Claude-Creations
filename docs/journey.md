@@ -122,6 +122,12 @@ Code and notes in `phase_field/` (README has every number); figures in `results/
 - A spin-2 condensate simulation, where tetrahedral vortex charges arise from the equations
   rather than being imposed.
 
-### Page built
+8. **A working model.** The owner's rules run as equations: a tree of 3-spheres joined by 120°
+   transitions, opened by shear and closing when it relaxes. Weak drive flickers and settles back
+   to one vortex; strong drive cascades to full depth; strong coupling at the edge keeps a partial
+   tree breathing. A printable STL of one of its states was made.
 
-Vortex Branching Explorer (`viewer/vortex_branching.html`).
+### Pages built
+
+Vortex Branching Explorer (`viewer/vortex_branching.html`, a schematic) and Vortex Network Model
+(`viewer/vortex_model.html`, the live computed model).

@@ -1,0 +1,42 @@
+{
+ "T": 150.0,
+ "dw": 0.6,
+ "K": 0.8,
+ "max_depth": 2,
+ "open_nodes": 13,
+ "live_nodes": 13,
+ "root_shear": 0.5040423563188412,
+ "events": [
+  [
+   0.0,
+   "open",
+   0
+  ],
+  [
+   21.86,
+   "open",
+   1
+  ],
+  [
+   21.86,
+   "open",
+   2
+  ],
+  [
+   21.86,
+   "open",
+   3
+  ]
+ ],
+ "method": "boolean union (manifold)",
+ "watertight": true,
+ "bodies": 1,
+ "faces": 138432,
+ "size_mm": [
+  98.0,
+  98.0,
+  58.2
+ ],
+ "volume_cm3": 44.6,
+ "parts_all_watertight": true
+}

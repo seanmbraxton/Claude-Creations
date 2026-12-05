@@ -17,6 +17,8 @@ a periodic grid with dx = 1 and dt = 0.05. Every number below comes from the out
 | `hyper.py` | Tier 3: nonlinear hypergraph Laplacian, λ₂, power-iteration eigenpairs, antieigen descent |
 | `shear_escape.py` | does the extra dimension open wherever shear makes the flow discontinuous? |
 | `picture.py` | schematic of the owner's branching picture (still + animation) |
+| `network.py` | the working model: a tree of 3-spheres joined by 120° transitions, opened by shear |
+| `print_model.py` | a printable STL of a state the working model reaches |
 
 ```bash
 python run.py --b 2 --c -1 --init noise --steps 8000 --out out/turb
@@ -138,3 +140,49 @@ Single runs: illustrations, not statistics.
   imbalance, rational vs incommensurate winding, recursion depth, shear escape vs tearing, the
   measuring loop's path-dependent phase, and one cycle through the three branches returning −1
   after 360° and +1 after 720°). Schematic: sizes, rates and λ are illustrative.
+
+## The working model (`network.py`; live page `viewer/vortex_model.html`)
+
+Every shape is computed. A tree of nodes; each node is its own 3-sphere, z = (z₁, z₂) ∈ ℂ²,
+with arg z₁ the toroidal phase and arg z₂ the poloidal phase.
+
+**Owner's rules:**
+- each node turns freely in its own 3-sphere;
+- children join their parent by a 120° transition U_k about tetrahedral leg k, with U_k³ = −1,
+  U_k⁶ = +1, and the U_k not commuting (all checked);
+- shear above threshold opens three unequal branches; a branch opens only while the shear lasts;
+- the measuring loop reads the Bargmann product around the root's three branches.
+
+**My choices** (flagged in the code):
+- shear is driven by the surface slipping at Δω;
+- the pull between nodes is weighted by flux, and strain is shared by flux;
+- branches grow at σ = μ − β(1 − s²) (the measured escape rate);
+- smaller flux spins faster;
+- split shares are set by the parent's phase.
+
+The Python model and the browser model agree to five decimal places on identical inputs.
+
+**Regimes (sweep over Δω and K, T = 200, one start state):**
+
+| | what happens |
+|---|---|
+| Δω ≤ 0.2, any K | branches flicker (2–4 openings, 6–9 closings) and the tree settles back to one vortex |
+| Δω ≥ 0.3, K ≤ 0.8 | cascade to depth 4 with 34–41 open nodes; nothing closes |
+| K = 1.6, Δω = 0.3 | a partial tree (about 14 open nodes, depth 3) that keeps opening and closing (9 closings) |
+| K = 1.6, Δω = 0.6 | the tree stops at about 26 nodes |
+
+The threshold rule is built in. Where the switch falls (between Δω = 0.2 and 0.3, nearly
+independent of K), flicker versus cascade, and the partial trees at strong coupling all emerge.
+The periodic / quasi-periodic / aperiodic labels use fixed entropy cut-offs and vary between runs:
+read them as rough.
+
+## Printable snapshot (`print_model.py`)
+
+- **State:** Δω = 0.6, K = 0.8, depth limited to 2, frozen at t = 150 with 13 live nodes.
+- **Solid:** one watertight body, 98 × 98 × 58 mm, 44.6 cm³, 138k faces
+  (`results/phase_field/vortex_snapshot.stl`).
+- **What's in it:** the plate carries the phase as relief (ridges where cos(phase) is high)
+  fading into the vortex. Tori are sized by flux and turned to their computed phase; the throat
+  and sub-unit sit on branches that opened further.
+- **Print rules:** rods ≥ 1.2 mm radius, tubes ≥ 1.1 mm, every torus held to its leg by spokes.
+- **Printing:** tilted tori overhang, so print FDM with tree supports, or use resin.

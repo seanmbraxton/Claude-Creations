@@ -1,0 +1,223 @@
+{
+ "algebra": {
+  "U0^3 = -1": true,
+  "U0^6 = +1": true,
+  "U1^3 = -1": true,
+  "U1^6 = +1": true,
+  "U2^3 = -1": true,
+  "U2^6 = +1": true,
+  "U0 U1 != U1 U0": true
+ },
+ "grid": {
+  "K=0.3,dw=0.0": {
+   "kind": "quasi-periodic",
+   "peaks": 1,
+   "entropy": 0.31408397487688966,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.10670584394313075,
+   "n_open_events": 2,
+   "n_close_events": 6
+  },
+  "K=0.3,dw=0.1": {
+   "kind": "quasi-periodic",
+   "peaks": 2,
+   "entropy": 0.3182829438276031,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.18369326893875068,
+   "n_open_events": 3,
+   "n_close_events": 9
+  },
+  "K=0.3,dw=0.2": {
+   "kind": "quasi-periodic",
+   "peaks": 2,
+   "entropy": 0.2986844483433649,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.3229979737114531,
+   "n_open_events": 4,
+   "n_close_events": 9
+  },
+  "K=0.3,dw=0.3": {
+   "kind": "quasi-periodic",
+   "peaks": 3,
+   "entropy": 0.28990985212160536,
+   "open_mean_late": 34.65,
+   "depth_max": 4,
+   "s_root_late": 0.4390379951125135,
+   "n_open_events": 16,
+   "n_close_events": 0
+  },
+  "K=0.3,dw=0.6": {
+   "kind": "quasi-periodic",
+   "peaks": 4,
+   "entropy": 0.4301542163101931,
+   "open_mean_late": 40.0,
+   "depth_max": 4,
+   "s_root_late": 0.4877829236443252,
+   "n_open_events": 16,
+   "n_close_events": 0
+  },
+  "K=0.3,dw=1.0": {
+   "kind": "quasi-periodic",
+   "peaks": 4,
+   "entropy": 0.36182779258113185,
+   "open_mean_late": 39.0,
+   "depth_max": 4,
+   "s_root_late": 0.5118473654983509,
+   "n_open_events": 17,
+   "n_close_events": 0
+  },
+  "K=0.3,dw=1.5": {
+   "kind": "quasi-periodic",
+   "peaks": 3,
+   "entropy": 0.34945139537690484,
+   "open_mean_late": 38.0,
+   "depth_max": 4,
+   "s_root_late": 0.716722965038552,
+   "n_open_events": 16,
+   "n_close_events": 0
+  },
+  "K=0.8,dw=0.0": {
+   "kind": "quasi-periodic",
+   "peaks": 1,
+   "entropy": 0.31910248008367065,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.10691839013851506,
+   "n_open_events": 2,
+   "n_close_events": 6
+  },
+  "K=0.8,dw=0.1": {
+   "kind": "quasi-periodic",
+   "peaks": 2,
+   "entropy": 0.2771369877403308,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.1901994664008309,
+   "n_open_events": 3,
+   "n_close_events": 9
+  },
+  "K=0.8,dw=0.2": {
+   "kind": "quasi-periodic",
+   "peaks": 2,
+   "entropy": 0.2898793666869491,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.3270610517758361,
+   "n_open_events": 4,
+   "n_close_events": 9
+  },
+  "K=0.8,dw=0.3": {
+   "kind": "quasi-periodic",
+   "peaks": 3,
+   "entropy": 0.34054168317460864,
+   "open_mean_late": 33.56,
+   "depth_max": 4,
+   "s_root_late": 0.3916809856003959,
+   "n_open_events": 15,
+   "n_close_events": 0
+  },
+  "K=0.8,dw=0.6": {
+   "kind": "aperiodic",
+   "peaks": 5,
+   "entropy": 0.4958238829615608,
+   "open_mean_late": 40.0,
+   "depth_max": 4,
+   "s_root_late": 0.5115727828958151,
+   "n_open_events": 17,
+   "n_close_events": 0
+  },
+  "K=0.8,dw=1.0": {
+   "kind": "quasi-periodic",
+   "peaks": 3,
+   "entropy": 0.36001784734429537,
+   "open_mean_late": 39.0,
+   "depth_max": 4,
+   "s_root_late": 0.5650366076466968,
+   "n_open_events": 16,
+   "n_close_events": 0
+  },
+  "K=0.8,dw=1.5": {
+   "kind": "quasi-periodic",
+   "peaks": 1,
+   "entropy": 0.3233923803933245,
+   "open_mean_late": 41.0,
+   "depth_max": 4,
+   "s_root_late": 0.483788049663058,
+   "n_open_events": 17,
+   "n_close_events": 0
+  },
+  "K=1.6,dw=0.0": {
+   "kind": "quasi-periodic",
+   "peaks": 1,
+   "entropy": 0.326991122484684,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.10837337559703161,
+   "n_open_events": 2,
+   "n_close_events": 6
+  },
+  "K=1.6,dw=0.1": {
+   "kind": "locked/periodic",
+   "peaks": 2,
+   "entropy": 0.23550214875646705,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.1907576010570852,
+   "n_open_events": 3,
+   "n_close_events": 9
+  },
+  "K=1.6,dw=0.2": {
+   "kind": "quasi-periodic",
+   "peaks": 2,
+   "entropy": 0.2945363454426673,
+   "open_mean_late": 1.0,
+   "depth_max": 1,
+   "s_root_late": 0.3076559496679668,
+   "n_open_events": 4,
+   "n_close_events": 9
+  },
+  "K=1.6,dw=0.3": {
+   "kind": "locked/periodic",
+   "peaks": 2,
+   "entropy": 0.24042789914350648,
+   "open_mean_late": 13.592,
+   "depth_max": 3,
+   "s_root_late": 0.38504459497792676,
+   "n_open_events": 13,
+   "n_close_events": 9
+  },
+  "K=1.6,dw=0.6": {
+   "kind": "quasi-periodic",
+   "peaks": 3,
+   "entropy": 0.3840706020085896,
+   "open_mean_late": 26.0,
+   "depth_max": 4,
+   "s_root_late": 0.45497660119146244,
+   "n_open_events": 11,
+   "n_close_events": 0
+  },
+  "K=1.6,dw=1.0": {
+   "kind": "quasi-periodic",
+   "peaks": 3,
+   "entropy": 0.41260638920160014,
+   "open_mean_late": 38.958,
+   "depth_max": 4,
+   "s_root_late": 0.5724603037742446,
+   "n_open_events": 15,
+   "n_close_events": 0
+  },
+  "K=1.6,dw=1.5": {
+   "kind": "quasi-periodic",
+   "peaks": 2,
+   "entropy": 0.26606606539216127,
+   "open_mean_late": 29.538,
+   "depth_max": 4,
+   "s_root_late": 0.491127865732696,
+   "n_open_events": 17,
+   "n_close_events": 0
+  }
+ }
+}
