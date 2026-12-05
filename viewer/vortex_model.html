@@ -24,8 +24,11 @@ h1{font:600 clamp(22px,2.6vw,30px)/1.05 "Inter Tight",Inter,sans-serif;letter-sp
 header p{margin:0;color:var(--muted);font-size:14px}
 .view{position:relative;background:#16191c;min-height:320px}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.view #disk{display:none;inset:auto;width:auto;height:auto}
+.view[data-mode=both] #disk,.view[data-mode=disk] #disk{display:block}
+.view[data-mode=disk] #c{visibility:hidden}
 .msg{position:absolute;inset:0;display:grid;place-items:center;color:#9aa4ad;font-size:14px}
-.hud{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 150px)}
 .hud button{background:rgba(22,25,28,.78);color:#eef1f3;border:1px solid #3a4148}
 .hud button[aria-pressed=true]{background:#eef1f3;color:#16191c}
 .big{position:absolute;right:12px;top:10px;text-align:right;color:#eef1f3;font:600 13px Inter,sans-serif;background:rgba(22,25,28,.7);padding:8px 12px;border-radius:6px}
@@ -63,17 +66,21 @@ button:focus-visible,input:focus-visible{outline:2px solid #4c9ffe;outline-offse
 <h1>Vortex network model</h1>
 <p>Every node is its own 3-sphere; shear above threshold opens three branches, which close again when the shear relaxes. Nothing here is drawn by hand.</p>
 </header>
-<div class="view" id="view">
+<div class="view" id="view" data-mode="both">
 <canvas id="c" aria-label="Live 3-D view of the branching network"></canvas>
+<canvas id="disk" aria-label="Hyperbolic disk projection of the live tree"></canvas>
 <div class="msg" id="msg">Loading 3-D viewer…</div>
 <div class="hud" role="group" aria-label="View and run controls">
 <button id="v-whole" aria-pressed="true">Whole</button>
 <button id="v-top" aria-pressed="false">Top</button>
+<button id="m-3d" aria-pressed="false">3-D</button>
+<button id="m-disk" aria-pressed="false">Disk</button>
+<button id="m-both" aria-pressed="true">Both</button>
 <button id="pause" aria-pressed="false">Pause</button>
 <button id="reset">Reset</button>
 </div>
 <div class="big"><span>open nodes</span><b id="bigN">1</b><span id="bigT">t = 0</span></div>
-<div class="legend">Torus size = flux · opacity = how far the branch has opened · dot = the node's two phases · red glow = shear above q* · drag to orbit</div>
+<div class="legend" id="legend">3-D: torus size = flux · opacity = how far the branch has opened · dot = the node's two phases · red glow = shear above q*. Disk: same tree, hue = phase carried from the root, width = flux, rim = main enclosure.</div>
 </div>
 <aside>
 <section>
@@ -92,6 +99,10 @@ button:focus-visible,input:focus-visible{outline:2px solid #4c9ffe;outline-offse
 <button data-d="1" aria-pressed="false">1</button><button data-d="2" aria-pressed="false">2</button><button data-d="3" aria-pressed="false">3</button><button data-d="4" aria-pressed="true">4</button></div>
 <div class="seg"><button data-p="calm">Calm (Δω 0.1)</button><button data-p="edge">Edge (K 1.6, Δω 0.3)</button><button data-p="cascade">Cascade (Δω 0.6)</button></div>
 <p class="note">Changing a slider takes effect immediately; Reset restarts from one vortex.</p>
+</section>
+<section>
+<h2>Hyperbolic disk</h2>
+<p class="note">The same live tree, projected into a disk. The root vortex is at the centre and the rim is the main enclosure. Each branch is one exact hyperbolic step from its parent (the three onward legs 60° apart, the fourth leg back to the parent), so every level has the same hyperbolic size and the whole tree always fits inside the circle, however deep it grows. Hue is the phase carried from the root through every 120° join (each step compared with the one before), width is flux, opacity is how far a branch has opened, and the disk turns with the root's own rotation. On each node, the white hand is its toroidal phase and the dark hand its poloidal phase.</p>
 </section>
 <section>
 <h2>Instruments</h2>
@@ -353,7 +364,77 @@ const vb = [$('v-whole'), $('v-top')];
 vb.forEach(b => b.addEventListener('click', () => { vb.forEach(x => x.setAttribute('aria-pressed', x === b));
   fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: b.id === 'v-top' ? V(.01, 10, .01) : V(6.4, 4.8, 7.6), t1: b.id === 'v-top' ? V(0, 0, 0) : V(0, 1.9, 0), s: 0 }; }));
 
-function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); }
+// ---- hyperbolic disk: the live tree projected into the Poincare disk ----
+const disk = $('disk'), dctx = disk.getContext('2d');
+const cm = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+const cd = (a, b) => { const q = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / q, (a[1] * b[0] - a[0] * b[1]) / q]; };
+const Tp = (p, w) => { const pw = cm([p[0], -p[1]], w); return cd([w[0] + p[0], w[1] + p[1]], [1 + pw[0], pw[1]]); };   // moves 0 to p, keeps angles
+const STEP = 1.7, OFFS = [-Math.PI / 3, 0, Math.PI / 3];
+let dsize = 300;
+function layoutDisk() {
+  const W = view.clientWidth, H = view.clientHeight, mode = view.dataset.mode;
+  if (mode === '3d') return;
+  const hud = document.querySelector('.hud'), big = document.querySelector('.big'), leg = $('legend');
+  const top = Math.max(hud.offsetTop + hud.offsetHeight, big.offsetTop + big.offsetHeight) + 8;
+  const bottom = H - leg.offsetTop + 8;
+  if (mode === 'both') { dsize = Math.max(120, Math.min(.42 * W, H - top - bottom, 360)); disk.style.right = '10px'; disk.style.left = 'auto'; disk.style.top = top + 'px'; }
+  else { dsize = Math.max(140, Math.min(W - 20, H - top - bottom)); disk.style.left = ((W - dsize) / 2) + 'px'; disk.style.right = 'auto'; disk.style.top = (top + (H - top - bottom - dsize) / 2) + 'px'; }
+  disk.style.width = disk.style.height = dsize + 'px';
+  const dpr = Math.min(devicePixelRatio, 2); disk.width = disk.height = Math.round(dsize * dpr);
+}
+function drawDisk() {
+  if (view.dataset.mode === '3d') return;
+  const s = dsize, dpr = Math.min(devicePixelRatio, 2), R = s / 2 - 6, cx = s / 2, cy = s / 2;
+  dctx.setTransform(dpr, 0, 0, dpr, 0, 0); dctx.clearRect(0, 0, s, s);
+  dctx.fillStyle = 'rgba(22,25,28,.82)'; dctx.beginPath(); dctx.arc(cx, cy, R + 5, 0, TAU); dctx.fill();
+  dctx.strokeStyle = '#9b7bff'; dctx.lineWidth = 2.5; dctx.beginPath(); dctx.arc(cx, cy, R, 0, TAU); dctx.stroke();
+  const X = q => cx + R * q[0], Y = q => cy - R * q[1];
+  const hue = ph => { const [r, g, b] = hsv(((ph % TAU) + TAU) % TAU / TAU, .8, .98); return `rgb(${r * 255 | 0},${g * 255 | 0},${b * 255 | 0})`; };
+  const root = net.nodes[0], rot = arg(root.z[0], root.z[1]);
+  const edges = [], nodes = [];
+  (function place(i, p, head, Phi, depth) {
+    const n = net.nodes[i]; nodes.push([p, Phi, n]);
+    for (const c of n.kids) {
+      const ch = net.nodes[c]; if (!ch.alive) continue;
+      const dir = depth === 0 ? rot + ch.k * TAU / 3 : head + OFFS[ch.k];
+      const r = Math.tanh(STEP * (.25 + .75 * Math.min(1, ch.a)) / 2), w = [r * Math.cos(dir), r * Math.sin(dir)];
+      const q = Tp(p, w), den = [1 + cm([p[0], -p[1]], w)[0], cm([p[0], -p[1]], w)[1]];
+      const headC = dir - 2 * Math.atan2(den[1], den[0]);
+      const t = net.vdot(n.z, net.mv(net.U[ch.k], ch.z)), dPhi = Math.atan2(t[1], t[0]);
+      edges.push([p, w, Phi, Phi + dPhi, ch]);
+      place(c, q, headC, Phi + dPhi, depth + 1);
+    }
+  })(0, [0, 0], rot, 0, 0);
+  dctx.lineCap = 'round';
+  for (const [p, w, f0, f1, ch] of edges) {
+    let prev = p;
+    for (let j = 1; j <= 14; j++) {
+      const t = j / 14, q = Tp(p, [w[0] * t, w[1] * t]), m = [(prev[0] + q[0]) / 2, (prev[1] + q[1]) / 2];
+      const conf = 1 - (m[0] * m[0] + m[1] * m[1]);
+      dctx.strokeStyle = hue(f0 + (f1 - f0) * t); dctx.globalAlpha = .2 + .8 * Math.min(1, ch.a);
+      dctx.lineWidth = Math.max(.6, s * (.008 + .09 * Math.sqrt(ch.phi)) * conf);
+      dctx.beginPath(); dctx.moveTo(X(prev), Y(prev)); dctx.lineTo(X(q), Y(q)); dctx.stroke(); prev = q;
+    }
+  }
+  dctx.globalAlpha = 1;
+  for (const [p, Phi, n] of nodes) {
+    const conf = 1 - (p[0] * p[0] + p[1] * p[1]), rr = Math.max(1.5, s * .045 * conf * (n === root ? 1.4 : 1));
+    dctx.fillStyle = hue(Phi); dctx.beginPath(); dctx.arc(X(p), Y(p), rr, 0, TAU); dctx.fill();
+    if (rr > 4) {
+      const a1 = arg(n.z[0], n.z[1]) - (n === root ? rot : 0), a2 = arg(n.z[2], n.z[3]);
+      dctx.lineWidth = Math.max(1, rr * .22);
+      dctx.strokeStyle = '#ffffff'; dctx.beginPath(); dctx.moveTo(X(p), Y(p)); dctx.lineTo(X(p) + rr * .95 * Math.cos(a1), Y(p) - rr * .95 * Math.sin(a1)); dctx.stroke();
+      dctx.strokeStyle = '#16191c'; dctx.beginPath(); dctx.moveTo(X(p), Y(p)); dctx.lineTo(X(p) + rr * .6 * Math.cos(a2), Y(p) - rr * .6 * Math.sin(a2)); dctx.stroke();
+    }
+  }
+  dctx.fillStyle = '#b9a7ff'; dctx.font = '600 12px Inter, sans-serif'; dctx.textAlign = 'right';
+  dctx.fillText('rim =', s - 2, s - 20); dctx.fillText('main enclosure', s - 2, s - 6);
+}
+const mb = [$('m-3d'), $('m-disk'), $('m-both')];
+mb.forEach(b => b.addEventListener('click', () => { mb.forEach(x => x.setAttribute('aria-pressed', x === b));
+  view.dataset.mode = b.id.slice(2); layoutDisk(); }));
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); layoutDisk(); }
 const ro = new ResizeObserver(resize); ro.observe(view);
 rebuild(); resize();
 let last = performance.now(), frameN = 0;
@@ -370,6 +451,7 @@ function frame(now) {
   if (frameN % 6 === 0) readouts();
   if (frameN % 60 === 0) spectrum();
   drawSpark();
+  drawDisk();
   if (fly) { fly.s = Math.min(1, fly.s + dt / 1.1); const e = fly.s < .5 ? 2 * fly.s * fly.s : 1 - (-2 * fly.s + 2) ** 2 / 2;
     camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.s >= 1) fly = null; }
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);

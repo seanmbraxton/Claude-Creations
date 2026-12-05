@@ -176,6 +176,19 @@ independent of K), flicker versus cascade, and the partial trees at strong coupl
 The periodic / quasi-periodic / aperiodic labels use fixed entropy cut-offs and vary between runs:
 read them as rough.
 
+**Hyperbolic disk view** (on the same page, Disk or Both): the live tree projected into a
+Poincaré disk.
+- **Layout:** the root vortex sits at the centre and the rim is the main enclosure.
+- **Placement:** each branch is one exact hyperbolic step from its parent, made by a Möbius move
+  that keeps angles. The three onward legs are 60° apart, with the fourth leg back to the parent,
+  so every level has the same hyperbolic size and the whole tree fits inside the circle at any
+  depth.
+- **Encoding:**
+  - hue is the phase carried from the root through every 120° join, the step-by-step comparison
+    the measuring loop uses;
+  - width is flux; opacity is how far a branch has opened;
+  - the whole disk turns with the root's rotation.
+
 ## Printable snapshot (`print_model.py`)
 
 - **State:** Δω = 0.6, K = 0.8, depth limited to 2, frozen at t = 150 with 13 live nodes.
