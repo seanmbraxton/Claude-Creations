@@ -381,3 +381,43 @@ and an opposite void outside at once, and the field resists that.
 
 Single run; the capacity of 13 and the burst size are not yet explained (disk size, edge width
 and noise are my choices).
+
+## Playing with the counting place (`counting_lab.py`)
+
+Ten runs in parallel. The calm field and rotation drive are the same as in `counting_disk.py`,
+with noise 0.02 unless stated. Event lists are in `results/phase_field/counting/lab_events.json`;
+the figure is `lab.png`.
+
+**Memory (R = 24, drive 0 → 0.2 → 0):**
+- **Up:** the count enters at Ω = 0.106 (0 → 13 in a burst), then 13 → 14 at 0.196.
+- **Down:** the count holds until the drive falls to 0.053, half the drive that made it. It then
+  leaves mostly one at a time (14 → 4 by Ω = 0.045).
+- **A last 4 hold on:** they stay down to Ω ≈ 0.013 before leaving.
+- The count outlasts its cause: hysteresis, a remembered count.
+
+**Size (R = 8–32; first break, then the count held after it):**
+
+| R | 8 | 12 | 16 | 20 | 24 | 28 | 32 |
+|---|---|---|---|---|---|---|---|
+| first break, Ω | 0.449 | 0.260 | 0.177 | 0.132 | 0.106 | 0.087 | 0.074 |
+| Ω × R² | 28.7 | 37.4 | 45.2 | 53.0 | 61.3 | 67.9 | 75.6 |
+| count held | 4 | 5 | 7 | 9 | 13 | 14 | 16 |
+
+- **Count follows the edge:** the count held grows roughly as R/2, with the size of the edge, not
+  the area. The opposite voids sit evenly spaced on the rim.
+- **Barrier grows with size:** the drive needed, scaled by area, rises steadily with size.
+- **Entry pattern:** R = 16 and 20 enter almost one at a time; larger places burst.
+
+**Second break:** at roughly 1.8–2× the first drive, a second group enters:
+- R = 28: 14 → 17 at Ω ≈ 0.167–0.170;
+- R = 32: 16 → 21 at Ω ≈ 0.143–0.148;
+- R = 24: 14 → 22 at Ω ≈ 0.21–0.24 in the push run.
+
+**Push run:** the field blew up numerically at Ω ≈ 0.24 (the explicit step is too large for
+that drive). Everything past that point is invalid.
+
+**Noise:** more noise (0.05, 0.08) brings entry slightly earlier (0.102, 0.099) and splits
+bursts into smaller steps. The second stage arrives at Ω ≈ 0.18–0.19.
+
+Single runs per setting: illustrations. The disk size, edge width, noise and ramp rate are my
+choices.
