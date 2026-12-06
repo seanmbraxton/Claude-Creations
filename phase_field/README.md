@@ -446,3 +446,27 @@ radius 22, with the n opposite voids held far out at radius 54. Each run settles
   is not settled. The evenness test (are remainder gaps only floor(k/r) and ceil(k/r)?) is not
   answered yet.
 - The second ring's radius is set by my wall.
+
+## Births measured against a cyclic relation, not time (`relational_births.py`)
+
+**Why a relation:** a single phase means nothing here (shifting all phases by the same amount
+changes nothing), so the "clock" is a relation. Each core's own phase offset is read on a loop of
+radius 2, with angles measured toward its nearest neighbour. The relation is the difference of the
+two offsets, a cyclic number from −180° to 180°.
+
+**Comparison:** for every birth, I read the relation between the parent and its nearest
+neighbour just before the birth, and compare it with the same relation sampled across all core
+pairs.
+
+**Results (4 seeds):** births strongly prefer the half-cycle, where the relation is near ±180°
+(e^{iΔ} ≈ −1), and avoid the in-phase region near 0°.
+
+| relation | −180…−150° | −150…−120° | −30…0° | 0…30° | 150…180° |
+|---|---|---|---|---|---|
+| births / expected, same-turning pairs | 1.5–3.8 | 2.3–5.2 | 0.6–1.2 | 0.5–0.9 | 2.1–3.5 |
+| births / expected, opposite-turning pairs | 2.9–4.5 | 1.6–3.0 | 0.8–0.9 | 0.8–0.9 | 1.1–2.4 |
+
+- χ² against the control: 68–206 with 11 degrees of freedom in every seed and pair type.
+- Same-turning pairs: 237–314 births per seed; opposite-turning pairs: 977–1068.
+- **Caveat:** an emerging pair may already bias the relation just before it is detected (the
+  precursor question again).
