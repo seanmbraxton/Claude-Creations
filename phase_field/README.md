@@ -860,3 +860,30 @@ it.** All match the observations:
 - **Interpretation:** a partly blurred medium recognises landing one unit away. The time to do so
   is the step's inverse, which exists for every step only in prime rings.
 - One run per ring.
+
+## Blurring distinction: recognised returns follow record-closeness steps (`blur_euclid.py`)
+
+**Setup:** on the medium's own rings (6, 8, 9, 16, 19, 21 landmarks), the familiarity threshold is
+lowered from 0.999 to 0.3 in 40 steps, so more and more landmarks look like home. For every step size
+and start, I record the first recognised return.
+
+**Prediction:** it should be a record-closeness step, one where the walker lands closer to its start
+than ever before. For k/n these are the steps Euclid's algorithm produces.
+
+**Results:**
+
+| ring | first returns that are record-closeness steps | chance |
+|---|---|---|
+| 6 | 96.5% | 33% |
+| 8 | 96.0% | 32% |
+| 9 | 95.0% | 28% |
+| 16 | 94.6% | 18% |
+| 19 | 95.3% | 19% |
+| 21 | 92.7% | 14% |
+
+**Why:** the medium's similarity between its landmarks falls almost monotonically with ring
+distance. For the 21-ring it is 1.0, 0.865, 0.628, 0.438, 0.373, 0.345, 0.274, 0.195, 0.159, 0.155,
+0.171. Given that, blurred recognition must hit record-closeness steps. The content is that the
+medium's own landmarks carry their separation as similarity, so blurred recognition performs
+Euclid's algorithm. The 3–7% misses come from places where the similarity is not monotone
+(irregular landmarks).

@@ -1,0 +1,98 @@
+{
+ "results": [
+  {
+   "ring": 6,
+   "similarity_by_ring_distance": [
+    1.0,
+    0.688,
+    0.417,
+    0.307
+   ],
+   "first_returns_that_are_record_steps": 0.965,
+   "cases": 1200
+  },
+  {
+   "ring": 8,
+   "similarity_by_ring_distance": [
+    1.0,
+    0.77,
+    0.503,
+    0.34,
+    0.272
+   ],
+   "first_returns_that_are_record_steps": 0.9598,
+   "cases": 2240
+  },
+  {
+   "ring": 9,
+   "similarity_by_ring_distance": [
+    1.0,
+    0.831,
+    0.604,
+    0.456,
+    0.375
+   ],
+   "first_returns_that_are_record_steps": 0.9503,
+   "cases": 2880
+  },
+  {
+   "ring": 16,
+   "similarity_by_ring_distance": [
+    1.0,
+    0.812,
+    0.524,
+    0.384,
+    0.333,
+    0.238,
+    0.173,
+    0.149,
+    0.151
+   ],
+   "first_returns_that_are_record_steps": 0.9465,
+   "cases": 9600
+  },
+  {
+   "ring": 19,
+   "similarity_by_ring_distance": [
+    1.0,
+    0.844,
+    0.577,
+    0.401,
+    0.358,
+    0.299,
+    0.219,
+    0.178,
+    0.159,
+    0.155
+   ],
+   "first_returns_that_are_record_steps": 0.9534,
+   "cases": 13680
+  },
+  {
+   "ring": 21,
+   "similarity_by_ring_distance": [
+    1.0,
+    0.865,
+    0.628,
+    0.438,
+    0.373,
+    0.345,
+    0.274,
+    0.195,
+    0.159,
+    0.155,
+    0.171
+   ],
+   "first_returns_that_are_record_steps": 0.927,
+   "cases": 16800
+  }
+ ],
+ "chance": [
+  0.3333333333333333,
+  0.32142857142857145,
+  0.2777777777777778,
+  0.175,
+  0.18713450292397657,
+  0.14285714285714285
+ ]
+}
