@@ -887,3 +887,23 @@ distance. For the 21-ring it is 1.0, 0.865, 0.628, 0.438, 0.373, 0.345, 0.274, 0
 medium's own landmarks carry their separation as similarity, so blurred recognition performs
 Euclid's algorithm. The 3–7% misses come from places where the similarity is not monotone
 (irregular landmarks).
+
+## Forgetting as the blur (`forgetting_blur.py`)
+
+**Setup:** the walker's carried image of the start is smoothed more with every step (blur width =
+rate × steps, in cells). It compares at the resolution its memory still has, and recognises a return
+at 95% similarity. Rings of 6–21 landmarks; forgetting rates 0–2.
+
+**Results:**
+- **Slow forgetting recognises only true returns** (100% true returns, 100% record steps). This holds
+  up to a rate of 0.8–1.2 for small rings, but only up to 0.1 for the 19- and 21-rings. Larger rings
+  need a more persistent memory to keep their true returns.
+- **Faster forgetting settles for earlier, farther returns.** For the 19-ring at rate 2.0, it
+  recognises home at step 12.7 instead of 19, on average 3.1 landmarks from the start, with only 19%
+  true returns. The mean rung of the record ladder falls (19: 3.56 → 3.23; 21: 3.0 → 2.59).
+- **Forgetting during the walk breaks Euclid's order.** The share of recognitions at record steps
+  falls (19: 100% → 29%; 21: 100% → 55%). The walker accepts a return worse than one it had already
+  passed, because by then it remembers less. A fixed blur, set before the walk, kept the record order
+  (93–97%); a blur that grows as it travels does not.
+- **Reading:** to keep succession coherent, memory must keep the record of its past comparisons even
+  as the detail of the start fades.

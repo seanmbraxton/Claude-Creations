@@ -1,0 +1,488 @@
+[
+ {
+  "ring": 6,
+  "rate": 0.0,
+  "mean_step": 4.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 0.05,
+  "mean_step": 4.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 0.1,
+  "mean_step": 4.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 0.2,
+  "mean_step": 4.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 0.35,
+  "mean_step": 4.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 0.5,
+  "mean_step": 4.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 0.8,
+  "mean_step": 4.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 1.2,
+  "mean_step": 3.93,
+  "mean_distance": 0.067,
+  "true_return": 0.933,
+  "record_steps": 0.933,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 6,
+  "rate": 2.0,
+  "mean_step": 3.57,
+  "mean_distance": 0.433,
+  "true_return": 0.833,
+  "record_steps": 0.833,
+  "mean_rung": 2.0
+ },
+ {
+  "ring": 8,
+  "rate": 0.0,
+  "mean_step": 6.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.57
+ },
+ {
+  "ring": 8,
+  "rate": 0.05,
+  "mean_step": 6.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.57
+ },
+ {
+  "ring": 8,
+  "rate": 0.1,
+  "mean_step": 6.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.57
+ },
+ {
+  "ring": 8,
+  "rate": 0.2,
+  "mean_step": 6.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.57
+ },
+ {
+  "ring": 8,
+  "rate": 0.35,
+  "mean_step": 6.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.57
+ },
+ {
+  "ring": 8,
+  "rate": 0.5,
+  "mean_step": 6.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.57
+ },
+ {
+  "ring": 8,
+  "rate": 0.8,
+  "mean_step": 6.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.57
+ },
+ {
+  "ring": 8,
+  "rate": 1.2,
+  "mean_step": 5.36,
+  "mean_distance": 0.571,
+  "true_return": 0.696,
+  "record_steps": 0.696,
+  "mean_rung": 2.36
+ },
+ {
+  "ring": 8,
+  "rate": 2.0,
+  "mean_step": 4.68,
+  "mean_distance": 1.25,
+  "true_return": 0.625,
+  "record_steps": 0.661,
+  "mean_rung": 2.43
+ },
+ {
+  "ring": 9,
+  "rate": 0.0,
+  "mean_step": 7.5,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.5
+ },
+ {
+  "ring": 9,
+  "rate": 0.05,
+  "mean_step": 7.5,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.5
+ },
+ {
+  "ring": 9,
+  "rate": 0.1,
+  "mean_step": 7.5,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.5
+ },
+ {
+  "ring": 9,
+  "rate": 0.2,
+  "mean_step": 7.5,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.5
+ },
+ {
+  "ring": 9,
+  "rate": 0.35,
+  "mean_step": 7.5,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.5
+ },
+ {
+  "ring": 9,
+  "rate": 0.5,
+  "mean_step": 7.5,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.5
+ },
+ {
+  "ring": 9,
+  "rate": 0.8,
+  "mean_step": 7.22,
+  "mean_distance": 0.222,
+  "true_return": 0.806,
+  "record_steps": 0.806,
+  "mean_rung": 2.48
+ },
+ {
+  "ring": 9,
+  "rate": 1.2,
+  "mean_step": 6.38,
+  "mean_distance": 0.694,
+  "true_return": 0.556,
+  "record_steps": 0.583,
+  "mean_rung": 2.33
+ },
+ {
+  "ring": 9,
+  "rate": 2.0,
+  "mean_step": 5.57,
+  "mean_distance": 1.042,
+  "true_return": 0.444,
+  "record_steps": 0.583,
+  "mean_rung": 2.21
+ },
+ {
+  "ring": 16,
+  "rate": 0.0,
+  "mean_step": 11.33,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.8
+ },
+ {
+  "ring": 16,
+  "rate": 0.05,
+  "mean_step": 11.33,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.8
+ },
+ {
+  "ring": 16,
+  "rate": 0.1,
+  "mean_step": 11.33,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.8
+ },
+ {
+  "ring": 16,
+  "rate": 0.2,
+  "mean_step": 11.33,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.8
+ },
+ {
+  "ring": 16,
+  "rate": 0.35,
+  "mean_step": 11.33,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.8
+ },
+ {
+  "ring": 16,
+  "rate": 0.5,
+  "mean_step": 11.33,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 2.8
+ },
+ {
+  "ring": 16,
+  "rate": 0.8,
+  "mean_step": 11.13,
+  "mean_distance": 0.133,
+  "true_return": 0.933,
+  "record_steps": 0.933,
+  "mean_rung": 2.79
+ },
+ {
+  "ring": 16,
+  "rate": 1.2,
+  "mean_step": 10.25,
+  "mean_distance": 0.954,
+  "true_return": 0.692,
+  "record_steps": 0.692,
+  "mean_rung": 2.74
+ },
+ {
+  "ring": 16,
+  "rate": 2.0,
+  "mean_step": 8.6,
+  "mean_distance": 1.771,
+  "true_return": 0.517,
+  "record_steps": 0.533,
+  "mean_rung": 2.66
+ },
+ {
+  "ring": 19,
+  "rate": 0.0,
+  "mean_step": 19.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 3.56
+ },
+ {
+  "ring": 19,
+  "rate": 0.05,
+  "mean_step": 19.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 3.56
+ },
+ {
+  "ring": 19,
+  "rate": 0.1,
+  "mean_step": 19.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 3.56
+ },
+ {
+  "ring": 19,
+  "rate": 0.2,
+  "mean_step": 18.75,
+  "mean_distance": 0.07,
+  "true_return": 0.93,
+  "record_steps": 0.93,
+  "mean_rung": 3.58
+ },
+ {
+  "ring": 19,
+  "rate": 0.35,
+  "mean_step": 18.15,
+  "mean_distance": 0.146,
+  "true_return": 0.86,
+  "record_steps": 0.889,
+  "mean_rung": 3.53
+ },
+ {
+  "ring": 19,
+  "rate": 0.5,
+  "mean_step": 17.56,
+  "mean_distance": 0.292,
+  "true_return": 0.772,
+  "record_steps": 0.83,
+  "mean_rung": 3.49
+ },
+ {
+  "ring": 19,
+  "rate": 0.8,
+  "mean_step": 16.87,
+  "mean_distance": 0.485,
+  "true_return": 0.69,
+  "record_steps": 0.76,
+  "mean_rung": 3.46
+ },
+ {
+  "ring": 19,
+  "rate": 1.2,
+  "mean_step": 15.62,
+  "mean_distance": 1.336,
+  "true_return": 0.453,
+  "record_steps": 0.535,
+  "mean_rung": 3.44
+ },
+ {
+  "ring": 19,
+  "rate": 2.0,
+  "mean_step": 12.68,
+  "mean_distance": 3.061,
+  "true_return": 0.187,
+  "record_steps": 0.292,
+  "mean_rung": 3.23
+ },
+ {
+  "ring": 21,
+  "rate": 0.0,
+  "mean_step": 15.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 3.0
+ },
+ {
+  "ring": 21,
+  "rate": 0.05,
+  "mean_step": 15.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 3.0
+ },
+ {
+  "ring": 21,
+  "rate": 0.1,
+  "mean_step": 15.0,
+  "mean_distance": 0.0,
+  "true_return": 1.0,
+  "record_steps": 1.0,
+  "mean_rung": 3.0
+ },
+ {
+  "ring": 21,
+  "rate": 0.2,
+  "mean_step": 14.56,
+  "mean_distance": 0.114,
+  "true_return": 0.886,
+  "record_steps": 0.886,
+  "mean_rung": 2.96
+ },
+ {
+  "ring": 21,
+  "rate": 0.35,
+  "mean_step": 13.76,
+  "mean_distance": 0.186,
+  "true_return": 0.814,
+  "record_steps": 0.862,
+  "mean_rung": 2.89
+ },
+ {
+  "ring": 21,
+  "rate": 0.5,
+  "mean_step": 13.27,
+  "mean_distance": 0.395,
+  "true_return": 0.75,
+  "record_steps": 0.821,
+  "mean_rung": 2.86
+ },
+ {
+  "ring": 21,
+  "rate": 0.8,
+  "mean_step": 12.31,
+  "mean_distance": 0.76,
+  "true_return": 0.657,
+  "record_steps": 0.752,
+  "mean_rung": 2.79
+ },
+ {
+  "ring": 21,
+  "rate": 1.2,
+  "mean_step": 10.99,
+  "mean_distance": 1.55,
+  "true_return": 0.569,
+  "record_steps": 0.686,
+  "mean_rung": 2.71
+ },
+ {
+  "ring": 21,
+  "rate": 2.0,
+  "mean_step": 9.21,
+  "mean_distance": 2.424,
+  "true_return": 0.455,
+  "record_steps": 0.552,
+  "mean_rung": 2.59
+ }
+]
