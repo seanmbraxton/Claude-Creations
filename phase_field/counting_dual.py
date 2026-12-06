@@ -5,7 +5,8 @@ in a dual way once the phase has picked up enough vorticity or shear.
 
 Setup: the counting place (counting_disk.py) in the LIFTED field (lift.py, calm b = c = 0): a
 rotation drive Omega inside a disk of radius 24, ramped 0 -> 0.2 (t = 0..1000) and back to 0
-(t = 1000..2000), small noise 0.02. Periodic box, so each unit entering the disk is matched by an
+(t = 1000..2000), small noise 0.02 in A AND in h (first sweep: noise in A only; the lift had decayed
+to ~1e-145 before any void entered and never took part, so every setting matched the baseline). Periodic box, so each unit entering the disk is matched by an
 opposite one outside.
 
 Per setting (mu, beta, D), measured:
@@ -55,6 +56,7 @@ def run(args):
         st["Om"] = float(np.interp(sim.t, *zip(*SCHED)))
         sim.step()
         sim.A = sim.A + NOISE * np.sqrt(DT) * (rng.standard_normal((N, N)) + 1j * rng.standard_normal((N, N)))
+        sim.h = sim.h + NOISE * np.sqrt(DT) * rng.standard_normal((N, N))      # the lift fluctuates too
         if n % int(RECORD / DT) == 0:
             pos, q = cgl.defect_positions(cgl.plaquette_winding(sim.A))
             rr = np.hypot(pos[:, 1] - N / 2, pos[:, 0] - N / 2) if len(pos) else np.zeros(0)
