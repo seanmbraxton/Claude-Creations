@@ -1,0 +1,62 @@
+[
+ {
+  "mu": 0.75,
+  "beta": 1.4,
+  "D": 0.1,
+  "seed": 7,
+  "kappa": 0.0,
+  "peak": 12,
+  "final": 0,
+  "omega_in": 0.108,
+  "omega_out": 0.0372,
+  "memory_width": 0.656,
+  "forgotten": 1.0,
+  "duality": 0.0,
+  "Q2_at_peak": 0.0
+ },
+ {
+  "mu": 0.75,
+  "beta": 1.4,
+  "D": 0.1,
+  "seed": 7,
+  "kappa": 0.05,
+  "peak": 12,
+  "final": 0,
+  "omega_in": 0.108,
+  "omega_out": 0.038,
+  "memory_width": 0.648,
+  "forgotten": 1.0,
+  "duality": 1.0,
+  "Q2_at_peak": 12.0
+ },
+ {
+  "mu": 0.75,
+  "beta": 1.4,
+  "D": 0.1,
+  "seed": 7,
+  "kappa": 0.2,
+  "peak": 12,
+  "final": 0,
+  "omega_in": 0.108,
+  "omega_out": 0.0384,
+  "memory_width": 0.644,
+  "forgotten": 1.0,
+  "duality": 1.0,
+  "Q2_at_peak": 12.0
+ },
+ {
+  "mu": 0.75,
+  "beta": 1.4,
+  "D": 0.1,
+  "seed": 7,
+  "kappa": 0.5,
+  "peak": 12,
+  "final": 0,
+  "omega_in": 0.1084,
+  "omega_out": 0.0408,
+  "memory_width": 0.624,
+  "forgotten": 1.0,
+  "duality": 1.0,
+  "Q2_at_peak": 12.0
+ }
+]

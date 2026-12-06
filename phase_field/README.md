@@ -636,3 +636,39 @@ The lift statistics come from one run per setting at t = 200, seed 11.
   β = 1.4, D = 0.1. It has nearly the same effect (mean 1.33) with the lift on 14% of the area, but
   fewer dual births, so it needs more seeds.
 - μ = 0.65 lifts too little to form dual pairs.
+
+## A regime that remembers, forgets and counts dually (`counting_dual.py`)
+
+**Goal (the owner's):** a stable condition that both remembers and forgets, where the count rises in
+a dual way once enough shear or vorticity has built up.
+
+**Setup:** the counting place in the lifted calm field. The drive ramps 0 → 0.2 → 0 (t = 0–1000–2000).
+
+**Measures:**
+- memory width: (entry drive − half-gone drive) / entry drive;
+- forgotten: the share of the peak count released by the end;
+- duality: |Q₂| / count, the share of units carrying a whole unit at the next level.
+
+**Sweep 1, noise in A only: invalid.** The lift had decayed to about 1e-145 before any void entered,
+so every setting matched the no-lift baseline.
+
+**Sweep 2, noise in A and h:**
+- Every setting remembers (memory width 0.65) and fully forgets.
+- Duality is 0–25%, no better than the baseline, because escape directions are independent coin
+  flips. Partners sit more than 24 cells apart and cannot coordinate.
+
+**Sweep 3, handedness coupling (my choice, motivated by the owner's helicity coupling):** the lift
+is nudged along the local rotation of the flow with strength κ. Setting: μ = 0.75, β = 1.4, D = 0.1.
+
+| κ | peak count | memory width | forgotten | duality (Q₂/count) |
+|---|---|---|---|---|
+| 0 | 12 | 0.656 | 1.0 | 0.00 |
+| 0.05 | 12 | 0.648 | 1.0 | **1.00** |
+| 0.2 | 12 | 0.644 | 1.0 | **1.00** |
+| 0.5 | 12 | 0.624 | 1.0 | **1.00** |
+
+- With κ ≥ 0.05, every unit enters as a dual pair, and the median of Q₂/count is 1.0 throughout.
+- Remembering and forgetting are kept.
+- With κ = 0.05 and 0.2, Q₂ = 2 remained after the in-plane count was fully released; its cause is
+  being checked.
+- Single seed per setting.
