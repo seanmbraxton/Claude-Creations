@@ -669,6 +669,13 @@ is nudged along the local rotation of the flow with strength κ. Setting: μ = 0
 
 - With κ ≥ 0.05, every unit enters as a dual pair, and the median of Q₂/count is 1.0 throughout.
 - Remembering and forgetting are kept.
-- With κ = 0.05 and 0.2, Q₂ = 2 remained after the in-plane count was fully released; its cause is
-  being checked.
+- With κ = 0.05 and 0.2, Q₂ = 2 remained after the in-plane count was fully released.
+- **What holds the residue:** a rerun of κ = 0.2 (stochastic; this time Q₂ = 1 remained) shows one
+  + void and one − void left inside the place. Their net in-plane count is 0, but they escaped
+  opposite ways (h from −0.85 to +0.83 across the pair), so together they carry one whole unit at
+  the next level (Q₂ = +0.97 in that region, 61 cells; min|A| 0.042, min|Ψ| 0.118).
+- **Why it stays:** a dual pair can only cancel by passing |Ψ| through zero, which the lift
+  protects against. The place has forgotten its count in the plane but still holds a count at the
+  next level.
+- **Not yet checked:** whether the pair survives indefinitely; this is a single run.
 - Single seed per setting.
