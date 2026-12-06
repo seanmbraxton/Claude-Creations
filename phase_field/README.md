@@ -604,3 +604,35 @@ with the three-component lifted field.
 - Pairs (ten directions) close about 3% of the time. Closed pairs have more births in 3 of 4 seeds
   (ratio 1.01, 1.27, 1.75, 1.41), the same direction as the dual pairs in the lifted field, on small
   numbers.
+
+## Tuning the dual-pair effect (`optimize_dual.py`)
+
+**Objective:** the contrast, dual-pair birth ratio divided by neutral-pair birth ratio, with at
+least 40 dual births per seed.
+
+**Method:** a grid over μ ∈ {0.65, 0.75, 0.85}, β ∈ {1.1, 1.25, 1.4}, D ∈ {0.02, 0.05, 0.1},
+searched on seeds 3 and 4. The three best settings, plus the original, were then re-run on held-out
+seeds 11–14. Full tables are in `results/phase_field/optimize/`.
+
+| setting (μ, β, D) | held-out contrast (seeds 11–14) | dual births per seed | area lifted (\|h\| > 0.3) | \|h\| in bulk (rms) |
+|---|---|---|---|---|
+| 0.85, 1.25, 0.10 | 1.42, 1.41, 1.30, 1.29 (mean 1.36) | 111–127 | 48% | 0.28 |
+| 0.75, 1.40, 0.10 | 1.09, 1.60, 1.20, 1.41 (mean 1.33) | 48–58 | **14%** | **0.12** |
+| 0.85, 1.10, 0.10 | 1.34, 1.40, 1.21, 1.23 (mean 1.30) | 54–88 | 61% | 0.35 |
+| 0.75, 1.25, 0.05 (original) | 0.90, 1.29, 1.05, 1.17 (mean 1.11) | 67–124 | 22% | 0.18 |
+
+The lift statistics come from one run per setting at t = 200, seed 11.
+
+**Results:**
+- **D = 0.1 wins:** all three winners use the widest lift spread. A more spread-out extra
+  dimension around each core sharpens the dual effect.
+- **Closure is insensitive to the parameters:** dual pairs close 66–72% of the time in every
+  setting.
+- **The original estimate was optimistic:** the original setting gives a mean contrast of 1.11 on
+  new seeds (one seed below 1), against 1.3–1.5 on the seeds it was first measured on.
+- **The strongest setting changes the medium:** at μ = 0.85, β = 1.25 the lift covers half the
+  area, no longer only the voids.
+- **The setting that keeps the owner's picture (lift only where the plane fails):** μ = 0.75,
+  β = 1.4, D = 0.1. It has nearly the same effect (mean 1.33) with the lift on 14% of the area, but
+  fewer dual births, so it needs more seeds.
+- μ = 0.65 lifts too little to form dual pairs.
