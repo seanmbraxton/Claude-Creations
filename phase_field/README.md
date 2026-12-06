@@ -796,3 +796,34 @@ the rest. Measure correlation of correlation.
   window, and patches persist only 0.73.
 - A landmark in a flowing medium cannot be recognised from a fixed place: it has to be carried,
   following the patch that best matches its own past.
+
+## Arithmetic relative to what the medium can distinguish (`ring_arithmetic.py`)
+
+**Setup:** the counting place leaves rings of evenly spaced voids around its edge; place radii 8–32
+gave rings of 4, 6, 8, 9, 16, 19 and 21 landmarks. A walker steps k landmarks at a time, carrying
+the field around the starting landmark in a fixed orientation. A return is recognised when the
+similarity reaches the familiarity threshold. Bookkeeping predicts the first return at n/gcd(n, k).
+
+**Results:**
+- **When landmarks are distinguishable, recognition reproduces the bookkeeping exactly** (100% in
+  every ring). This holds with wide patches (21 cells), or narrow patches (11 cells) with strict
+  familiarity (0.99, and 0.95 except in the 21-ring).
+  - The prime ring (19) never returns early, at any step size.
+  - Composite rings return early at exactly their shared-factor step sizes: 4-ring 1 of 3, 6-ring
+    3 of 5, 8-ring 3 of 7, 9-ring 2 of 8, 16-ring 7 of 15, 21-ring 8 of 20.
+- **When neighbouring landmarks look more alike than the familiarity threshold, the arithmetic
+  collapses.** This happens with narrow patches at familiarity 0.8, and in the 21-ring at 0.95.
+  Every step size "returns" early (100%), and the prime ring loses its character (agreement with
+  bookkeeping 0–21%).
+- **Bigger rings are harder to tell apart:** neighbour similarity with narrow patches rises with
+  ring size (0.60 for 4, 0.69 for 6, 0.77 for 8, 0.83 for 9, 0.81 for 16, 0.84 for 19, 0.87 for 21).
+  A given resolution supports arithmetic only up to the ring size where neighbours become
+  indistinguishable.
+
+**Caveats:**
+- When everything is distinguishable, reproducing the bookkeeping is expected; the informative part
+  is how it fails.
+- Failure is total, not selective: false recognitions come from neighbours (the most similar), not
+  from symmetric positions. So a blurred medium did not produce a different factorisation; it lost
+  arithmetic altogether.
+- One ring per size, one seed.
