@@ -752,3 +752,22 @@ and the most-direct transfer.
 - **Finer resolution:** a growing share of ι never closes within 400 steps (24% at ε = 0.01 for
   orientation, 62% for the full 3-sphere).
 - **The full 3-sphere return needs twice the steps in places** (5 → 10).
+
+### Recognition as autocorrelation (owner: correlation of the memory carried with the memory now)
+
+Read the closure iteration with no ε at all. C(n) = |correlation of the carried frame with the
+starting frame| after n steps (the scalar part of the accumulated quaternion; ι = 0).
+
+**Record peaks** (each a return more familiar than any before): n = 5 (C = 0.99794), 46 (0.99929),
+51 (0.99965), 97 (0.99994), 245 (0.99999), 587 (0.99999). These are exactly the
+continued-fraction return times. The threshold is not imposed: a step is recognised when the
+correlation exceeds every earlier one, so it is set by the memory's own history. 1 − C is what is
+left unclosed at each recognition.
+
+Reproduce:
+
+```
+python -c "import numpy as np, closure_iteration as ci; w,_=ci.iterate(0.0,700); C=np.abs(w); b=0
+for i in range(1,len(C)-1):
+    if C[i]>C[i-1] and C[i]>=C[i+1] and C[i]>b: print(i+1, C[i]); b=C[i]"
+```
