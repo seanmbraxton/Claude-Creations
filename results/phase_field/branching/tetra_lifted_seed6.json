@@ -1,0 +1,23 @@
+{
+ "seed": 6,
+ "births": 1209,
+ "control": 25374,
+ "closed_births": 0.016,
+ "closed_control": 0.008,
+ "lifted_births": 0.583,
+ "lifted_control": 0.727,
+ "closed_given_lifted_births": 0.009,
+ "closed_given_lifted_control": 0.005,
+ "cover_births": [
+  0.002,
+  0.007,
+  0.031,
+  0.115
+ ],
+ "cover_control": [
+  0.003,
+  0.011,
+  0.035,
+  0.107
+ ]
+}

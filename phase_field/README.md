@@ -506,3 +506,23 @@ of its three nearest neighbours.
 
 **Reading:** a flat field cannot hold a tetrahedron. Its fourth direction is the out-of-plane one,
 so a fair test needs the lifted field or a 3-D field.
+
+## The tetrahedral unit in the lifted field (`tetra_lifted.py`)
+
+**Setup:** lifted turbulence (μ = 0.75, β = 1.25), four seeds, about 1,000–1,300 births each. At a
+core, the four field-space directions are the core's own and the field read 2 cells toward each
+of its three nearest neighbours. They close a tetrahedron around the void when the centre of
+field space lies inside them.
+
+**Results:**
+- **Closed tetrahedra are rare everywhere:** 0.9–1.6% at births against 0.8–1.0% for all cores.
+  There is a slight excess in 3 of 4 seeds, from only about 10–20 births, so it is not
+  established. The covered fraction of the sphere looks the same (medians 0.007–0.010 against
+  0.011–0.012).
+- **Lifted cores branch less, consistently:** the parent's core is lifted (|h| > 0.3) in 55–59%
+  of births, against 71–74% of all cores, in all four seeds. Escaping into the extra dimension
+  and branching act as alternatives: a core that has resolved its continuity through the lift
+  needs to branch less.
+- **Why closure almost never happens:** with one extra component, the lift bulges toward one pole
+  at a core, while its neighbours sit near the in-plane equator. Closing around the void needs
+  directions on both sides, which this medium rarely produces.
