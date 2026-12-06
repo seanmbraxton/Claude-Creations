@@ -550,3 +550,34 @@ the same in every seed.
   pairs. Opposite-side pairs reach the unlifted rate but do not exceed it.
 - **Closure doesn't predict births** within a class: 0–2% of births across classes, from a few
   births each.
+
+## Dual tetrahedra: counter-rotating pairs (`tetra_dual.py`)
+
+**The owner's idea:** a dual tetrahedron is the pair counter-rotating. Turning a unit inside out
+through the centre reverses both its rotation (winding) and its escape (sign of h).
+
+**Setup:** pairs where both cores are lifted, sorted by rotation × escape, in four seeds. About
+13,800–15,600 control pairs and 470–560 births per seed.
+
+| class | share of pairs | eight directions close around the void | birth ratio |
+|---|---|---|---|
+| dual: counter-rotating, opposite escape | 0.17–0.20 | **64–70%** | **1.17–1.29** |
+| counter-rotating, same escape | 0.60–0.65 | 2–3% | **0.86–0.90** |
+| co-rotating, opposite escape | 0.05–0.07 | 78–81% | 0.70–1.35 (21–44 births) |
+| co-rotating, same escape | 0.11–0.14 | 4–5% | 1.04–1.37 |
+
+**Results:**
+- **Closure comes from opposite escape:** with opposite escapes, the two units together close
+  around the void 64–81% of the time, against about 1% for a single unit. Rotation direction
+  barely matters for closure.
+- **Branching follows the pair's net unit at the next level:** the out-of-plane count is
+  ½(W₁·sgn h₁ + W₂·sgn h₂).
+  - The dual pair and the co-rotating same-escape pair each carry a whole unit (±1), and branch
+    more (1.04–1.37).
+  - The counter-rotating same-escape pair is neutral (0), the most common pair, and branches
+    least (0.86–0.90).
+- **Dual against neutral:** dual pairs branch 1.3–1.5× as often as neutral pairs, in every seed.
+
+**Caveats:**
+- The co-rotating opposite-escape class is small (21–44 births per seed) and inconsistent.
+- The lift threshold, the 2-cell reading and the charge interpretation are my choices.

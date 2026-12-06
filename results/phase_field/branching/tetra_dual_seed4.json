@@ -1,0 +1,35 @@
+{
+ "seed": 4,
+ "births": 471,
+ "control": 14973,
+ "classes": {
+  "dual: counter-rotating, opposite escape": {
+   "share_of_cores": 0.192,
+   "birth_ratio": 1.26,
+   "closed_all": 0.679,
+   "n_births": 114,
+   "n_control": 2870
+  },
+  "counter-rotating, same escape": {
+   "share_of_cores": 0.604,
+   "birth_ratio": 0.86,
+   "closed_all": 0.02,
+   "n_births": 245,
+   "n_control": 9050
+  },
+  "co-rotating, opposite escape": {
+   "share_of_cores": 0.069,
+   "birth_ratio": 0.9,
+   "closed_all": 0.788,
+   "n_births": 29,
+   "n_control": 1027
+  },
+  "co-rotating, same escape": {
+   "share_of_cores": 0.135,
+   "birth_ratio": 1.3,
+   "closed_all": 0.05,
+   "n_births": 83,
+   "n_control": 2026
+  }
+ }
+}
