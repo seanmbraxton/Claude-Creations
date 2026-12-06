@@ -1,0 +1,61 @@
+{
+ "seed": 5,
+ "births": 1347,
+ "enclosed_births": 0.223,
+ "enclosed_all": 0.262,
+ "by_crowding": [
+  {
+   "nn": [
+    0,
+    4
+   ],
+   "births": 133,
+   "enclosed_births": 0.233,
+   "enclosed_all": 0.243,
+   "ratio": 0.96
+  },
+  {
+   "nn": [
+    4,
+    6
+   ],
+   "births": 130,
+   "enclosed_births": 0.2,
+   "enclosed_all": 0.265,
+   "ratio": 0.75
+  },
+  {
+   "nn": [
+    6,
+    8
+   ],
+   "births": 245,
+   "enclosed_births": 0.216,
+   "enclosed_all": 0.265,
+   "ratio": 0.82
+  },
+  {
+   "nn": [
+    8,
+    11
+   ],
+   "births": 461,
+   "enclosed_births": 0.197,
+   "enclosed_all": 0.275,
+   "ratio": 0.72
+  },
+  {
+   "nn": [
+    11,
+    null
+   ],
+   "births": 378,
+   "enclosed_births": 0.265,
+   "enclosed_all": 0.247,
+   "ratio": 1.07
+  }
+ ],
+ "birth_inside_enclosure": 0.641,
+ "random_point_inside": 0.62,
+ "n_enclosed_births": 301
+}

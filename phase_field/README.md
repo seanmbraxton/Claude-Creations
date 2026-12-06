@@ -490,3 +490,19 @@ cores, read without time. Four seeds, about 1,200–1,400 births each.
   relations is lower at births (0.54–0.57) than in the control (0.59–0.61), in all four seeds. The
   effect is small but consistent: strongly correlated relations hold together, and weaker
   correlation goes with branching.
+
+## Tetrahedral unit seen in the plane (`tetra_enclosure.py`): no effect
+
+**The owner's statement:** the smallest closed simplex in which new relations form is the
+tetrahedral unit around an ε-centre. In the plane I read this as a core enclosed by the triangle
+of its three nearest neighbours.
+
+**Results (four seeds, 1,214–1,382 births each):**
+- **Enclosure:** parents are enclosed about as often as cores in general (0.22–0.28 against
+  0.26). Within each crowding range the ratio scatters around 1, from 0.70 to 1.50, in both
+  directions.
+- **Location:** births of enclosed parents fall inside the enclosure about as often as random
+  points at the same distance would (0.53–0.64 against 0.56–0.62).
+
+**Reading:** a flat field cannot hold a tetrahedron. Its fourth direction is the out-of-plane one,
+so a fair test needs the lifted field or a 3-D field.
