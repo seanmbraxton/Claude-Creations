@@ -470,3 +470,23 @@ pairs.
 - Same-turning pairs: 237–314 births per seed; opposite-turning pairs: 977–1068.
 - **Caveat:** an emerging pair may already bias the relation just before it is detected (the
   precursor question again).
+
+## Third-order relations: the loop of relations around three cores (`relational_triads.py`)
+
+**The quantity:** T = D(p,o1) + D(o1,o2) + D(o2,p), around the parent p and its two nearest
+cores, read without time. Four seeds, about 1,200–1,400 births each.
+
+**Results:**
+- **No consistent preference beyond the pair relation:**
+  - across all triangles, χ² is 13–30 (11 degrees of freedom), and the bins that stand out
+    differ from seed to seed;
+  - among triangles whose parent pair is already near the half-cycle (155–188 births per seed),
+    χ² is 7–57, again with no repeated pattern.
+- **An exact identity from geometry:** when all three cores turn the same way, T is always ±180°
+  (a relation of −1). This is forced by how the relations are read (the angles of a triangle add
+  to a half-turn), so it is built in, not learned from the dynamics. Triangles with mixed turning
+  have no such constraint.
+- **Births where relations are less correlated:** the median correlation of the three pairwise
+  relations is lower at births (0.54–0.57) than in the control (0.59–0.61), in all four seeds. The
+  effect is small but consistent: strongly correlated relations hold together, and weaker
+  correlation goes with branching.

@@ -1,0 +1,65 @@
+{
+ "seed": 4,
+ "all": {
+  "label": "all triangles",
+  "births": 1382,
+  "control": 18588,
+  "chi2_11dof": 26.4,
+  "ratio": [
+   1.08,
+   1.04,
+   1.09,
+   0.99,
+   0.93,
+   0.99,
+   0.87,
+   1.03,
+   0.7,
+   0.92,
+   1.17,
+   1.25
+  ]
+ },
+ "given_half_cycle": {
+  "label": "parent pair already near half-cycle (|D| > 120)",
+  "births": 187,
+  "control": 1086,
+  "chi2_11dof": 11.7,
+  "ratio": [
+   1.48,
+   1.26,
+   0.73,
+   1.27,
+   0.56,
+   0.91,
+   1.0,
+   0.75,
+   0.89,
+   0.88,
+   1.09,
+   1.13
+  ]
+ },
+ "same_turning_triangles": {
+  "label": "all three cores turn the same way",
+  "births": 41,
+  "control": 490,
+  "chi2_11dof": 0.5,
+  "ratio": [
+   0.89,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   1.11
+  ]
+ },
+ "correlation_births": 0.559,
+ "correlation_control": 0.598
+}
