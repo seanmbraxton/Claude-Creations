@@ -1,0 +1,43 @@
+{
+ "seed": 5,
+ "births": 1285,
+ "control": 26154,
+ "classes": {
+  "same": {
+   "share_of_cores": 0.464,
+   "share_of_births": 0.312,
+   "birth_ratio": 0.67,
+   "closed_all": 0.0028,
+   "closed_births": 0.0,
+   "n_births": 401,
+   "n_control": 12129
+  },
+  "opposite": {
+   "share_of_cores": 0.134,
+   "share_of_births": 0.121,
+   "birth_ratio": 0.91,
+   "closed_all": 0.0165,
+   "closed_births": 0.0,
+   "n_births": 156,
+   "n_control": 3508
+  },
+  "one": {
+   "share_of_cores": 0.293,
+   "share_of_births": 0.384,
+   "birth_ratio": 1.31,
+   "closed_all": 0.0146,
+   "closed_births": 0.0223,
+   "n_births": 493,
+   "n_control": 7676
+  },
+  "neither": {
+   "share_of_cores": 0.109,
+   "share_of_births": 0.183,
+   "birth_ratio": 1.68,
+   "closed_all": 0.0201,
+   "closed_births": 0.017,
+   "n_births": 235,
+   "n_control": 2841
+  }
+ }
+}

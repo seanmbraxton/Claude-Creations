@@ -526,3 +526,27 @@ field space lies inside them.
 - **Why closure almost never happens:** with one extra component, the lift bulges toward one pole
   at a core, while its neighbours sit near the in-plane equator. Closing around the void needs
   directions on both sides, which this medium rarely produces.
+
+## Opposite escapes (`tetra_pairs.py`)
+
+**Setup:** each core is classed by itself and its nearest neighbour: both lifted to the same side,
+lifted to opposite sides, only one lifted, or neither lifted. Lifted turbulence, four seeds.
+
+**Branching by class:** a class's share of births divided by its share of cores. The ordering is
+the same in every seed.
+
+| class | share of cores | birth ratio | closed tetrahedra (all cores) |
+|---|---|---|---|
+| same side | 0.41–0.46 | 0.67–0.76 | 0.2–0.4% |
+| opposite sides | 0.13–0.15 | 0.88–0.91 | 1.3–2.0% |
+| one lifted | 0.29–0.31 | 1.10–1.31 | 1.0–1.5% |
+| neither | 0.11–0.14 | 1.59–1.74 | 1.4–2.0% |
+
+**Results:**
+- **Branching follows unresolved continuity:** a shared escape (both cores lifted the same way)
+  branches least. Opposite escapes branch more, then one lifted, then neither lifted, which
+  branches most.
+- **Closure is suppressed by a shared escape:** closed tetrahedra are 5–7× rarer in same-side
+  pairs. Opposite-side pairs reach the unlifted rate but do not exceed it.
+- **Closure doesn't predict births** within a class: 0–2% of births across classes, from a few
+  births each.
