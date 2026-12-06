@@ -679,3 +679,27 @@ is nudged along the local rotation of the flow with strength κ. Setting: μ = 0
   next level.
 - **Not yet checked:** whether the pair survives indefinitely; this is a single run.
 - Single seed per setting.
+
+## Is the dual regime an artefact of construction? (`robustness_dual.py`)
+
+Seven conditions × 2 seeds, at μ = 0.75, β = 1.4, D = 0.1.
+
+| case | entry drive | memory width | forgotten | duality | next-level count left |
+|---|---|---|---|---|---|
+| tuned (noise 0.02, κ = 0.2) | 0.106–0.108 | 0.54–0.64 | all | 1.0 | 0, 2 |
+| noise ×2.5 | 0.103–0.105 | 0.57–0.60 | all | 1.0 | 0, 0 |
+| noise ×5 | 0.097–0.099 | 0.49–0.54 | all | 1.0 | 1, 1 |
+| disorder ±30% | 0.081–0.090 | 0.40–0.47 | all | 1.0 | 2, 0 |
+| disorder + noise ×2.5 | 0.081–0.089 | 0.45–0.49 | all | 1.0 | 0, 0 |
+| weak coupling κ = 0.02 vs noise ×2.5 | 0.103–0.105 | 0.59–0.61 | all | 1.0 | 0, 2 |
+| no coupling, disorder + noise | 0.081–0.089 | 0.49–0.52 | all | 0.00–0.14 | 1, 0 |
+
+**Results:**
+- **Duality is built in by the coupling.** Without it, disorder and noise produce none (0–0.14).
+  With it, duality is 1.0 under 5× noise, 30% disorder and a 10× weaker coupling. The mechanism is
+  robust once present, but the medium does not supply it.
+- **Memory is robust but shrinks:** the width falls from 0.54–0.64 to 0.40–0.49 under disorder.
+  Weak spots let the count enter earlier (drive 0.081–0.09 against 0.107).
+- **Forgetting is complete in every case.**
+- **The next-level leftover is occasional, not reliable:** a protected trace of 1–2 remained in 7
+  of 14 runs.
