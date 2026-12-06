@@ -35,7 +35,8 @@ SCHED = [(0, 0.0), (1000, 0.2), (2000, 0.0)]
 
 
 def run(args):
-    mu, beta, D, seed = args
+    mu, beta, D, seed = args[:4]
+    kappa = args[4] if len(args) > 4 else 0.0
     sim = LiftedCGL(N, b=0.0, c=0.0, mu=mu, beta=beta, D=D, dt=DT)
     rng = np.random.default_rng(seed)
     sim.set_fields(np.ones((N, N), complex) + 1e-3 * cgl.init_noise(N, 1.0, seed), 1e-2 * rng.standard_normal((N, N)))
@@ -48,6 +49,10 @@ def run(args):
         NA, Nh = base()
         Ah = np.fft.fft2(sim.A)
         Ax, Ay = np.fft.ifft2(1j * KX * Ah), np.fft.ifft2(1j * KY * Ah)
+        if kappa:
+            jx = np.imag(np.conj(sim.A) * Ax); jy = np.imag(np.conj(sim.A) * Ay)
+            om = np.real(np.fft.ifft2(1j * KX * np.fft.fft2(jy) - 1j * KY * np.fft.fft2(jx)))   # local rotation of the flow
+            Nh = Nh + kappa * np.fft.fft2(om)          # handedness: the lift follows the sense of rotation
         return NA + np.fft.fft2(-1j * st["Om"] * prof * (X * Ay - Y * Ax)), Nh
     sim._nl = nl
     ts, Om, cnt, Q2 = [], [], [], []
@@ -65,7 +70,7 @@ def run(args):
             Q2.append(float(solid_angle_density(nv).sum() / (4 * np.pi)))
     ts, Om, cnt, Q2 = map(np.array, (ts, Om, cnt, Q2))
     peak = int(cnt.max()) if len(cnt) else 0
-    res = dict(mu=mu, beta=beta, D=D, seed=seed, peak=peak, final=int(cnt[-1]))
+    res = dict(mu=mu, beta=beta, D=D, seed=seed, kappa=kappa, peak=peak, final=int(cnt[-1]))
     if peak > 0:
         i_in = int(np.argmax(cnt > 0)); om_in = float(Om[i_in])
         down = ts > 1000
@@ -83,6 +88,19 @@ def run(args):
 GRID = [(mu, b, D) for mu in (0.6, 0.75, 0.9) for b in (1.2, 1.4) for D in (0.05, 0.1)] + [(-1.0, 1.2, 0.05)]
 
 
+def main_kappa():
+    """Handedness coupling: the lift is nudged along the local rotation (my choice, motivated by the
+    owner's helicity coupling). kappa = 0 is the plain lift."""
+    os.makedirs("out/counting", exist_ok=True)
+    with Pool(4) as pool:
+        res = pool.map(run, [(0.75, 1.4, 0.1, 7, k) for k in (0.0, 0.05, 0.2, 0.5)])
+    json.dump(res, open("out/counting/dual_kappa.json", "w"))
+    for d in res:
+        print(f"kappa={d['kappa']:<5} peak {d['peak']:3d} final {d['final']:3d}  " +
+              (f"enter at {d['omega_in']}  half-gone at {d['omega_out']}  memory {d['memory_width']}  forgotten {d['forgotten']}  "
+               f"duality {d['duality']} (Q2 {d['Q2_at_peak']})" if d['peak'] else "no count"))
+
+
 def main():
     os.makedirs("out/counting", exist_ok=True)
     with Pool(4) as pool:
@@ -96,4 +114,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main_kappa() if "kappa" in sys.argv else main()
