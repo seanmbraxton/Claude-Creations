@@ -827,3 +827,36 @@ similarity reaches the familiarity threshold. Bookkeeping predicts the first ret
   from symmetric positions. So a blurred medium did not produce a different factorisation; it lost
   arithmetic altogether.
 - One ring per size, one seed.
+
+## Partial landmarks (`partial_landmarks.py`)
+
+**Setup:** lifted rings in which each void escapes up or down, chosen by the medium. The walker sees
+the plane coarsely (neighbours look alike) but distinguishes the escape side.
+
+**The pattern of sides:** not arranged. Lag-1 correlations range from −0.33 to +0.37 and the up
+share from 0.25 to 0.67 across rings of 6, 8, 11, 17, 19 and 21. The medium does not alternate.
+
+**Recognised returns are neither the full arithmetic nor the up/down pattern alone. Each is one of:**
+- the full return;
+- a near-return landing exactly one landmark away from the start, when that neighbour shares the
+  start's side.
+
+**The steps to land one place forward or back are the step's inverse around the ring, and n minus
+it.** All match the observations:
+
+| ring n | step k | observed | inverse, n − inverse |
+|---|---|---|---|
+| 21 | 2 | 10, 11 | 11, 10 |
+| 21 | 4 | 5, 16 | 16, 5 |
+| 21 | 5 | 4, 17 | 17, 4 |
+| 17 | 3 | 6, 11 | 6, 11 |
+| 19 | 7 | 8, 11 | 11, 8 |
+| 8 | 3 | 3, 5 | 3, 5 |
+| 11 | 4 | 3, 8 | 3, 8 |
+
+- **Prime rings:** every step size has such near-returns.
+- **Composite rings:** only step sizes sharing no factor with n have them. The rest return fully, and
+  early, as before (21: steps of 3, 6, 9, … return at 7; steps of 7 and 14 return at 3).
+- **Interpretation:** a partly blurred medium recognises landing one unit away. The time to do so
+  is the step's inverse, which exists for every step only in prime rings.
+- One run per ring.

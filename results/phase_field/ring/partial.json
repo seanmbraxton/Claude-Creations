@@ -1,0 +1,884 @@
+[
+ {
+  "R_D": 12.0,
+  "n": 6,
+  "sides": "-+-+++",
+  "up_fraction": 0.67,
+  "lag1_side_correlation": -0.33,
+  "match_full": 1.0,
+  "match_pattern": 0.0,
+  "mean_recognised": 4.0,
+  "partial_arithmetic_steps": [],
+  "rows": [
+   {
+    "k": 1,
+    "full": 6,
+    "recognised": 6.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     6
+    ]
+   },
+   {
+    "k": 2,
+    "full": 3,
+    "recognised": 3.0,
+    "pattern_only": 1.5,
+    "recognised_values": [
+     3
+    ]
+   },
+   {
+    "k": 3,
+    "full": 2,
+    "recognised": 2.0,
+    "pattern_only": 1.67,
+    "recognised_values": [
+     2
+    ]
+   },
+   {
+    "k": 4,
+    "full": 3,
+    "recognised": 3.0,
+    "pattern_only": 1.5,
+    "recognised_values": [
+     3
+    ]
+   },
+   {
+    "k": 5,
+    "full": 6,
+    "recognised": 6.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "R_D": 16.0,
+  "n": 8,
+  "sides": "--+---+-",
+  "up_fraction": 0.25,
+  "lag1_side_correlation": 0.0,
+  "match_full": 0.43,
+  "match_pattern": 0.0,
+  "mean_recognised": 4.86,
+  "partial_arithmetic_steps": [],
+  "rows": [
+   {
+    "k": 1,
+    "full": 8,
+    "recognised": 6.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     7,
+     8
+    ]
+   },
+   {
+    "k": 2,
+    "full": 4,
+    "recognised": 4.0,
+    "pattern_only": 1.5,
+    "recognised_values": [
+     4
+    ]
+   },
+   {
+    "k": 3,
+    "full": 8,
+    "recognised": 6.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     5,
+     8
+    ]
+   },
+   {
+    "k": 4,
+    "full": 2,
+    "recognised": 2.0,
+    "pattern_only": 1.0,
+    "recognised_values": [
+     2
+    ]
+   },
+   {
+    "k": 5,
+    "full": 8,
+    "recognised": 6.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     5,
+     8
+    ]
+   },
+   {
+    "k": 6,
+    "full": 4,
+    "recognised": 4.0,
+    "pattern_only": 1.5,
+    "recognised_values": [
+     4
+    ]
+   },
+   {
+    "k": 7,
+    "full": 8,
+    "recognised": 6.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ {
+  "R_D": 20.0,
+  "n": 11,
+  "sides": "++---+-+---",
+  "up_fraction": 0.36,
+  "lag1_side_correlation": -0.09,
+  "match_full": 0.0,
+  "match_pattern": 0.0,
+  "mean_recognised": 8.0,
+  "partial_arithmetic_steps": [],
+  "rows": [
+   {
+    "k": 1,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     10,
+     11
+    ]
+   },
+   {
+    "k": 2,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     6,
+     11
+    ]
+   },
+   {
+    "k": 3,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     7,
+     11
+    ]
+   },
+   {
+    "k": 4,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     8,
+     11
+    ]
+   },
+   {
+    "k": 5,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     9,
+     11
+    ]
+   },
+   {
+    "k": 6,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     9,
+     11
+    ]
+   },
+   {
+    "k": 7,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     8,
+     11
+    ]
+   },
+   {
+    "k": 8,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     7,
+     11
+    ]
+   },
+   {
+    "k": 9,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     6,
+     11
+    ]
+   },
+   {
+    "k": 10,
+    "full": 11,
+    "recognised": 8.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     10,
+     11
+    ]
+   }
+  ]
+ },
+ {
+  "R_D": 24.0,
+  "n": 17,
+  "sides": "-+++-+----+----+-",
+  "up_fraction": 0.35,
+  "lag1_side_correlation": 0.06,
+  "match_full": 0.0,
+  "match_pattern": 0.0,
+  "mean_recognised": 11.53,
+  "partial_arithmetic_steps": [],
+  "rows": [
+   {
+    "k": 1,
+    "full": 17,
+    "recognised": 11.12,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     16,
+     17
+    ]
+   },
+   {
+    "k": 2,
+    "full": 17,
+    "recognised": 11.94,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     8,
+     9,
+     17
+    ]
+   },
+   {
+    "k": 3,
+    "full": 17,
+    "recognised": 11.71,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     6,
+     11,
+     17
+    ]
+   },
+   {
+    "k": 4,
+    "full": 17,
+    "recognised": 11.47,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     13,
+     17
+    ]
+   },
+   {
+    "k": 5,
+    "full": 17,
+    "recognised": 11.82,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7,
+     10,
+     17
+    ]
+   },
+   {
+    "k": 6,
+    "full": 17,
+    "recognised": 11.35,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     14,
+     17
+    ]
+   },
+   {
+    "k": 7,
+    "full": 17,
+    "recognised": 11.59,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     12,
+     17
+    ]
+   },
+   {
+    "k": 8,
+    "full": 17,
+    "recognised": 11.24,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     15,
+     17
+    ]
+   },
+   {
+    "k": 9,
+    "full": 17,
+    "recognised": 11.24,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     15,
+     17
+    ]
+   },
+   {
+    "k": 10,
+    "full": 17,
+    "recognised": 11.59,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     12,
+     17
+    ]
+   },
+   {
+    "k": 11,
+    "full": 17,
+    "recognised": 11.35,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     14,
+     17
+    ]
+   },
+   {
+    "k": 12,
+    "full": 17,
+    "recognised": 11.82,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7,
+     10,
+     17
+    ]
+   },
+   {
+    "k": 13,
+    "full": 17,
+    "recognised": 11.47,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     13,
+     17
+    ]
+   },
+   {
+    "k": 14,
+    "full": 17,
+    "recognised": 11.71,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     6,
+     11,
+     17
+    ]
+   },
+   {
+    "k": 15,
+    "full": 17,
+    "recognised": 11.94,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     8,
+     9,
+     17
+    ]
+   },
+   {
+    "k": 16,
+    "full": 17,
+    "recognised": 11.12,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     16,
+     17
+    ]
+   }
+  ]
+ },
+ {
+  "R_D": 28.0,
+  "n": 19,
+  "sides": "----+++---+-+++++++",
+  "up_fraction": 0.58,
+  "lag1_side_correlation": 0.37,
+  "match_full": 0.0,
+  "match_pattern": 0.0,
+  "mean_recognised": 11.05,
+  "partial_arithmetic_steps": [],
+  "rows": [
+   {
+    "k": 1,
+    "full": 19,
+    "recognised": 10.21,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     18,
+     19
+    ]
+   },
+   {
+    "k": 2,
+    "full": 19,
+    "recognised": 11.89,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     9,
+     10,
+     19
+    ]
+   },
+   {
+    "k": 3,
+    "full": 19,
+    "recognised": 11.26,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     6,
+     13,
+     19
+    ]
+   },
+   {
+    "k": 4,
+    "full": 19,
+    "recognised": 11.05,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     14,
+     19
+    ]
+   },
+   {
+    "k": 5,
+    "full": 19,
+    "recognised": 10.84,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     15,
+     19
+    ]
+   },
+   {
+    "k": 6,
+    "full": 19,
+    "recognised": 10.63,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     16,
+     19
+    ]
+   },
+   {
+    "k": 7,
+    "full": 19,
+    "recognised": 11.68,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     8,
+     11,
+     19
+    ]
+   },
+   {
+    "k": 8,
+    "full": 19,
+    "recognised": 11.47,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7,
+     12,
+     19
+    ]
+   },
+   {
+    "k": 9,
+    "full": 19,
+    "recognised": 10.42,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     17,
+     19
+    ]
+   },
+   {
+    "k": 10,
+    "full": 19,
+    "recognised": 10.42,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     17,
+     19
+    ]
+   },
+   {
+    "k": 11,
+    "full": 19,
+    "recognised": 11.47,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7,
+     12,
+     19
+    ]
+   },
+   {
+    "k": 12,
+    "full": 19,
+    "recognised": 11.68,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     8,
+     11,
+     19
+    ]
+   },
+   {
+    "k": 13,
+    "full": 19,
+    "recognised": 10.63,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     3,
+     16,
+     19
+    ]
+   },
+   {
+    "k": 14,
+    "full": 19,
+    "recognised": 10.84,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     15,
+     19
+    ]
+   },
+   {
+    "k": 15,
+    "full": 19,
+    "recognised": 11.05,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     14,
+     19
+    ]
+   },
+   {
+    "k": 16,
+    "full": 19,
+    "recognised": 11.26,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     6,
+     13,
+     19
+    ]
+   },
+   {
+    "k": 17,
+    "full": 19,
+    "recognised": 11.89,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     9,
+     10,
+     19
+    ]
+   },
+   {
+    "k": 18,
+    "full": 19,
+    "recognised": 10.21,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     18,
+     19
+    ]
+   }
+  ]
+ },
+ {
+  "R_D": 32.0,
+  "n": 21,
+  "sides": "--++++----++------+-+",
+  "up_fraction": 0.38,
+  "lag1_side_correlation": 0.24,
+  "match_full": 0.4,
+  "match_pattern": 0.0,
+  "mean_recognised": 9.11,
+  "partial_arithmetic_steps": [],
+  "rows": [
+   {
+    "k": 1,
+    "full": 21,
+    "recognised": 10.24,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     20,
+     21
+    ]
+   },
+   {
+    "k": 2,
+    "full": 21,
+    "recognised": 12.38,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     10,
+     11,
+     21
+    ]
+   },
+   {
+    "k": 3,
+    "full": 7,
+    "recognised": 7.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7
+    ]
+   },
+   {
+    "k": 4,
+    "full": 21,
+    "recognised": 11.19,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     16,
+     21
+    ]
+   },
+   {
+    "k": 5,
+    "full": 21,
+    "recognised": 10.95,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     17,
+     21
+    ]
+   },
+   {
+    "k": 6,
+    "full": 7,
+    "recognised": 7.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7
+    ]
+   },
+   {
+    "k": 7,
+    "full": 3,
+    "recognised": 3.0,
+    "pattern_only": 1.57,
+    "recognised_values": [
+     3
+    ]
+   },
+   {
+    "k": 8,
+    "full": 21,
+    "recognised": 11.9,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     8,
+     13,
+     21
+    ]
+   },
+   {
+    "k": 9,
+    "full": 7,
+    "recognised": 7.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7
+    ]
+   },
+   {
+    "k": 10,
+    "full": 21,
+    "recognised": 10.48,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     19,
+     21
+    ]
+   },
+   {
+    "k": 11,
+    "full": 21,
+    "recognised": 10.48,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     2,
+     19,
+     21
+    ]
+   },
+   {
+    "k": 12,
+    "full": 7,
+    "recognised": 7.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7
+    ]
+   },
+   {
+    "k": 13,
+    "full": 21,
+    "recognised": 11.9,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     8,
+     13,
+     21
+    ]
+   },
+   {
+    "k": 14,
+    "full": 3,
+    "recognised": 3.0,
+    "pattern_only": 1.57,
+    "recognised_values": [
+     3
+    ]
+   },
+   {
+    "k": 15,
+    "full": 7,
+    "recognised": 7.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7
+    ]
+   },
+   {
+    "k": 16,
+    "full": 21,
+    "recognised": 10.95,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     4,
+     17,
+     21
+    ]
+   },
+   {
+    "k": 17,
+    "full": 21,
+    "recognised": 11.19,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     5,
+     16,
+     21
+    ]
+   },
+   {
+    "k": 18,
+    "full": 7,
+    "recognised": 7.0,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     7
+    ]
+   },
+   {
+    "k": 19,
+    "full": 21,
+    "recognised": 12.38,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     10,
+     11,
+     21
+    ]
+   },
+   {
+    "k": 20,
+    "full": 21,
+    "recognised": 10.24,
+    "pattern_only": 2.0,
+    "recognised_values": [
+     1,
+     20,
+     21
+    ]
+   }
+  ]
+ }
+]
