@@ -1,0 +1,630 @@
+[
+ {
+  "k": 5,
+  "n": 7,
+  "seed": 1,
+  "q": 1,
+  "r": 2,
+  "occupancy": [
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "between": 3,
+  "between_radii": [
+   30.5,
+   30.5,
+   29.5
+  ],
+  "inner_net": 7,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.5
+ },
+ {
+  "k": 5,
+  "n": 7,
+  "seed": 2,
+  "q": 1,
+  "r": 2,
+  "occupancy": [
+   1,
+   2,
+   1,
+   1,
+   1
+  ],
+  "between": 1,
+  "between_radii": [
+   30.6
+  ],
+  "inner_net": 7,
+  "clean_division": false,
+  "remainder_sites": [
+   1
+  ],
+  "gaps": [
+   5
+  ],
+  "maximally_even": null,
+  "chance_random_is_even": 0.5
+ },
+ {
+  "k": 5,
+  "n": 8,
+  "seed": 1,
+  "q": 1,
+  "r": 3,
+  "occupancy": [
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "between": 2,
+  "between_radii": [
+   30.8,
+   30.7
+  ],
+  "inner_net": 8,
+  "clean_division": false,
+  "remainder_sites": [
+   4
+  ],
+  "gaps": [
+   5
+  ],
+  "maximally_even": null,
+  "chance_random_is_even": 0.5
+ },
+ {
+  "k": 5,
+  "n": 8,
+  "seed": 2,
+  "q": 1,
+  "r": 3,
+  "occupancy": [
+   0,
+   2,
+   2,
+   0,
+   2
+  ],
+  "between": 2,
+  "between_radii": [
+   31.1,
+   31.7
+  ],
+  "inner_net": 8,
+  "clean_division": false,
+  "remainder_sites": [
+   1,
+   2,
+   4
+  ],
+  "gaps": [
+   1,
+   2,
+   2
+  ],
+  "maximally_even": null,
+  "chance_random_is_even": 0.5
+ },
+ {
+  "k": 7,
+  "n": 9,
+  "seed": 1,
+  "q": 1,
+  "r": 2,
+  "occupancy": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "between": 3,
+  "between_radii": [
+   29.6,
+   31.5,
+   31.1
+  ],
+  "inner_net": 9,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.333
+ },
+ {
+  "k": 7,
+  "n": 9,
+  "seed": 2,
+  "q": 1,
+  "r": 2,
+  "occupancy": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1
+  ],
+  "between": 1,
+  "between_radii": [
+   31.6
+  ],
+  "inner_net": 9,
+  "clean_division": false,
+  "remainder_sites": [
+   4
+  ],
+  "gaps": [
+   7
+  ],
+  "maximally_even": null,
+  "chance_random_is_even": 0.333
+ },
+ {
+  "k": 7,
+  "n": 10,
+  "seed": 1,
+  "q": 1,
+  "r": 3,
+  "occupancy": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0
+  ],
+  "between": 5,
+  "between_radii": [
+   31.1,
+   30.4,
+   31.6,
+   31.1,
+   31.1
+  ],
+  "inner_net": 10,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.2
+ },
+ {
+  "k": 7,
+  "n": 10,
+  "seed": 2,
+  "q": 1,
+  "r": 3,
+  "occupancy": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   2,
+   0
+  ],
+  "between": 4,
+  "between_radii": [
+   31.3,
+   31.2,
+   31.5,
+   31.7
+  ],
+  "inner_net": 10,
+  "clean_division": false,
+  "remainder_sites": [
+   5
+  ],
+  "gaps": [
+   7
+  ],
+  "maximally_even": null,
+  "chance_random_is_even": 0.2
+ },
+ {
+  "k": 7,
+  "n": 11,
+  "seed": 1,
+  "q": 1,
+  "r": 4,
+  "occupancy": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "between": 5,
+  "between_radii": [
+   31.5,
+   31.7,
+   32.5,
+   31.3,
+   31.9
+  ],
+  "inner_net": 11,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.2
+ },
+ {
+  "k": 7,
+  "n": 11,
+  "seed": 2,
+  "q": 1,
+  "r": 4,
+  "occupancy": [
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0
+  ],
+  "between": 7,
+  "between_radii": [
+   31.5,
+   31.9,
+   31.3,
+   31.4,
+   31.7,
+   29.0,
+   31.1
+  ],
+  "inner_net": 11,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.2
+ },
+ {
+  "k": 7,
+  "n": 12,
+  "seed": 1,
+  "q": 1,
+  "r": 5,
+  "occupancy": [
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "between": 7,
+  "between_radii": [
+   31.7,
+   30.7,
+   31.5,
+   31.5,
+   31.9,
+   31.2,
+   31.6
+  ],
+  "inner_net": 12,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.667
+ },
+ {
+  "k": 7,
+  "n": 12,
+  "seed": 2,
+  "q": 1,
+  "r": 5,
+  "occupancy": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "between": 7,
+  "between_radii": [
+   31.5,
+   31.1,
+   31.6,
+   32.0,
+   31.7,
+   31.2,
+   31.5
+  ],
+  "inner_net": 12,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.667
+ },
+ {
+  "k": 8,
+  "n": 11,
+  "seed": 1,
+  "q": 1,
+  "r": 3,
+  "occupancy": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "between": 4,
+  "between_radii": [
+   32.3,
+   31.1,
+   32.0,
+   32.6
+  ],
+  "inner_net": 11,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.143
+ },
+ {
+  "k": 8,
+  "n": 11,
+  "seed": 2,
+  "q": 1,
+  "r": 3,
+  "occupancy": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "between": 5,
+  "between_radii": [
+   31.2,
+   31.9,
+   31.7,
+   31.8,
+   31.0
+  ],
+  "inner_net": 11,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.143
+ },
+ {
+  "k": 8,
+  "n": 13,
+  "seed": 1,
+  "q": 1,
+  "r": 5,
+  "occupancy": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "between": 8,
+  "between_radii": [
+   31.5,
+   31.5,
+   31.5,
+   31.7,
+   32.4,
+   32.1,
+   32.1,
+   31.8
+  ],
+  "inner_net": 13,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.286
+ },
+ {
+  "k": 8,
+  "n": 13,
+  "seed": 2,
+  "q": 1,
+  "r": 5,
+  "occupancy": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "between": 9,
+  "between_radii": [
+   32.2,
+   32.3,
+   32.1,
+   31.5,
+   31.7,
+   31.8,
+   32.4,
+   32.0,
+   32.0
+  ],
+  "inner_net": 13,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.286
+ },
+ {
+  "k": 9,
+  "n": 13,
+  "seed": 1,
+  "q": 1,
+  "r": 4,
+  "occupancy": [
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "between": 6,
+  "between_radii": [
+   32.0,
+   32.0,
+   32.0,
+   32.1,
+   32.6,
+   31.8
+  ],
+  "inner_net": 13,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.071
+ },
+ {
+  "k": 9,
+  "n": 13,
+  "seed": 2,
+  "q": 1,
+  "r": 4,
+  "occupancy": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "between": 8,
+  "between_radii": [
+   32.0,
+   31.7,
+   31.9,
+   31.7,
+   32.0,
+   31.9,
+   31.9,
+   31.9
+  ],
+  "inner_net": 13,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.071
+ },
+ {
+  "k": 9,
+  "n": 11,
+  "seed": 1,
+  "q": 1,
+  "r": 2,
+  "occupancy": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "between": 4,
+  "between_radii": [
+   31.0,
+   31.8,
+   32.6,
+   32.0
+  ],
+  "inner_net": 11,
+  "clean_division": false,
+  "remainder_sites": [],
+  "gaps": [],
+  "maximally_even": null,
+  "chance_random_is_even": 0.25
+ },
+ {
+  "k": 9,
+  "n": 11,
+  "seed": 2,
+  "q": 1,
+  "r": 2,
+  "occupancy": [
+   0,
+   1,
+   2,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0
+  ],
+  "between": 5,
+  "between_radii": [
+   31.2,
+   31.1,
+   31.4,
+   32.0,
+   31.5
+  ],
+  "inner_net": 11,
+  "clean_division": false,
+  "remainder_sites": [
+   2
+  ],
+  "gaps": [
+   9
+  ],
+  "maximally_even": null,
+  "chance_random_is_even": 0.25
+ }
+]

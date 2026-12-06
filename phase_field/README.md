@@ -421,3 +421,28 @@ bursts into smaller steps. The second stage arrives at Ω ≈ 0.18–0.19.
 
 Single runs per setting: illustrations. The disk size, edge width, noise and ramp rate are my
 choices.
+
+## Division in the medium (`remainder_ring.py`)
+
+**Setup:** n same-turning voids start at random. There are k pinning wells ("places") on a ring at
+radius 22, with the n opposite voids held far out at radius 54. Each run settles for T = 400, for
+10 divisions (n/k from 7/5 to 13/9) with 2 seeds each.
+
+**No wall (wells of width 3):**
+- Only 3–7 of the 7–13 voids stay inside.
+- Same-turning voids push the extras out to the far ring, where pairs cancel.
+- With no wall, this medium ejects its remainder.
+
+**Confining wall at r = 34–42 and wider wells (width 5):** all n stay inside.
+- **No stacking:** a place never holds two. The quotient never reaches 2, so "n = qk + r" with
+  remainder places never happens.
+- **A second ring:** everything the place ring does not take forms a second ring at r ≈ 31,
+  further out (at larger scale), pressed against the wall.
+- **Places given up:** the inner ring holds only 4–8 voids, often fewer than k. For example,
+  13 over 8 places settled as 4 inside + 9 outside, and 12 over 7 as 5 + 7.
+
+**Caveats:**
+- Gaps within each ring are still uneven at T = 400 (std/mean 0.36 inner, 0.51 outer), so the ring
+  is not settled. The evenness test (are remainder gaps only floor(k/r) and ceil(k/r)?) is not
+  answered yet.
+- The second ring's radius is set by my wall.
