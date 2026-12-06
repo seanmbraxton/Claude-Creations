@@ -1,0 +1,28 @@
+[
+ {
+  "kind": "calm",
+  "seed": 3,
+  "void_fraction_all": 0.015,
+  "void_fraction_top10_landmarks": 0.144,
+  "persistence_void": 0.999,
+  "persistence_other": 1.0,
+  "distinct_void": 0.397,
+  "distinct_other": 0.009,
+  "stability_void": 1.0,
+  "stability_other": 0.955,
+  "stability_top10": 1.0
+ },
+ {
+  "kind": "turbulent",
+  "seed": 3,
+  "void_fraction_all": 0.0,
+  "void_fraction_top10_landmarks": 0.0,
+  "persistence_void": null,
+  "persistence_other": 0.728,
+  "distinct_void": null,
+  "distinct_other": 0.333,
+  "stability_void": null,
+  "stability_other": 0.984,
+  "stability_top10": 0.984
+ }
+]

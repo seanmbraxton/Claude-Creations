@@ -771,3 +771,28 @@ python -c "import numpy as np, closure_iteration as ci; w,_=ci.iterate(0.0,700);
 for i in range(1,len(C)-1):
     if C[i]>C[i-1] and C[i]>=C[i+1] and C[i]>b: print(i+1, C[i]); b=C[i]"
 ```
+
+## What the field itself distinguishes as a landmark (`landmark_test.py`)
+
+**The owner's point:** before count, the field needs a reference point that is distinguishable from
+the rest. Measure correlation of correlation.
+
+**The measure:** for 8×8 patches over 60 frames (one per time unit), with no knowledge of voids:
+- persistence: correlation with the patch's own past, across lags;
+- distinctness: one minus the correlation with neighbouring patches at the same moment;
+- signature stability (correlation of correlation): the patch's lag-correlation profile in the
+  first half of the window, correlated with the profile in the second half.
+
+**Calm field:**
+- Every patch persists (about 1.0, since the field is nearly static), so distinctness decides.
+- Patches containing a void are 44× more distinct (0.397 against 0.009).
+- The top 10% of landmark scores contain voids 14.4% of the time, against a 1.5% base rate. That
+  means about 96% of void patches rank among the top 10% of landmarks.
+- Their signatures are the most stable (1.00 against 0.955).
+- Without being told, the field's own landmarks are its voids.
+
+**Turbulent field:**
+- Fixed patches find no landmarks. Voids move too fast to stay in any patch for more than half the
+  window, and patches persist only 0.73.
+- A landmark in a flowing medium cannot be recognised from a fixed place: it has to be carried,
+  following the patch that best matches its own past.
