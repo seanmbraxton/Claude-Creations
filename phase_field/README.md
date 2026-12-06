@@ -581,3 +581,26 @@ through the centre reverses both its rotation (winding) and its escape (sign of 
 **Caveats:**
 - The co-rotating opposite-escape class is small (21–44 births per seed) and inconsistent.
 - The lift threshold, the 2-cell reading and the charge interpretation are my choices.
+
+## The four-component field (`four_field.py`)
+
+**The field:** Ψ = (A, B), with A and B both complex. B grows where A is weak and is suppressed where
+A is strong. Turbulent regime, μ = 0.75, β = 1.25, D = 0.05, four seeds, compared on the same seeds
+with the three-component lifted field.
+
+**Continuity: the prediction did not hold at this resolution.**
+- min|Ψ| over the box has a median of 0.027–0.031 (four components) against 0.026–0.029 (three).
+- 88–94% of steps have min|Ψ| < 0.05 with four components, against 91–95% with three.
+- A-void births per unit time are unchanged (9.5–10.0 against 9.1–10.4).
+
+**B is active, so the cause is not a passive B:**
+- B's magnitude at A's cores: median 0.77–0.79; 77–84% of cores are lifted (|B| > 0.3).
+- Newborn cores start unlifted (|B| at cores as low as 0.002–0.005), the same race as before.
+- B develops its own voids, 120–220 of them, against 82–90 for A. The added dimension turns too:
+  it is a second phase with its own counts, not a filler.
+
+**Closure:**
+- Five-direction units (a core plus four neighbours) never enclose the centre: 0 of about 25,000.
+- Pairs (ten directions) close about 3% of the time. Closed pairs have more births in 3 of 4 seeds
+  (ratio 1.01, 1.27, 1.75, 1.41), the same direction as the dual pairs in the lifted field, on small
+  numbers.

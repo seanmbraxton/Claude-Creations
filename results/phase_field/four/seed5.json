@@ -1,0 +1,38 @@
+{
+ "seed": 5,
+ "four_component": {
+  "min_psi_quantiles": [
+   0.0004,
+   0.0049,
+   0.0139,
+   0.0293
+  ],
+  "frac_steps_below_0p1": 1.0,
+  "frac_steps_below_0p05": 0.9092,
+  "births_per_time": 9.99,
+  "unit_5": {
+   "closed_all": 0.0,
+   "closed_births": 0.0,
+   "birth_ratio_closed": 0.0,
+   "birth_ratio_open": 1.0
+  },
+  "pair_10": {
+   "closed_all": 0.029,
+   "closed_births": 0.05,
+   "birth_ratio_closed": 1.75,
+   "birth_ratio_open": 0.98
+  },
+  "births_measured": 1163
+ },
+ "three_component": {
+  "min_psi_quantiles": [
+   0.0007,
+   0.0043,
+   0.0123,
+   0.0279
+  ],
+  "frac_steps_below_0p1": 1.0,
+  "frac_steps_below_0p05": 0.9252,
+  "births_per_time": 10.36
+ }
+}
