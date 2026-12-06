@@ -703,3 +703,52 @@ Seven conditions × 2 seeds, at μ = 0.75, β = 1.4, D = 0.1.
 - **Forgetting is complete in every case.**
 - **The next-level leftover is occasional, not reliable:** a protected trace of 1–2 remained in 7
   of 14 runs.
+
+## Audit: what is scaffolding (owner's review)
+
+The owner's core:
+- the medium extends continuously into a direction it does not yet occupy, to stay stable;
+- the tetrahedral structure is the pathway for that extension while circulation on the surface is
+  kept;
+- singularities, at zero or at infinity, are transitions between domains.
+
+Count is not yet defined by the owner, so the count-based work above is provisional. That covers:
+vortex counts, place capacities, "remainders to the next whole", births tallied per class, and
+dual "units".
+
+Scaffolding of mine, not findings:
+- `network.py` and both explorer pages;
+- the cubic N law;
+- the closure operationalisation (sampled directions, hull test);
+- the κ coupling;
+- the counting-disk, well and wall scenarios.
+
+Continuous results that stand:
+- the escape threshold, and escape versus tearing;
+- the rate window;
+- the spread of the spiral probe over scale;
+- crowding and the half-cycle relation at new structure;
+- the opened domain developing its own singularities.
+
+## A count revealed by closure (`closure_iteration.py`)
+
+**The owner's condition:** count only if an iterative branching method returns to closure and the
+method reveals it.
+
+**The iteration:** at each step, turn about the incoming axis by a continuous 2πι, branch along the
+onward axis the turned frame points most toward, then transfer so the next node's back axis is the
+one just travelled. Closure means the accumulated frame returns to within ε of the start, either as
+an orientation or as a full return on the 3-sphere. Choices of mine: the most-aligned branching rule
+and the most-direct transfer.
+
+**Results:**
+- **Pure branching (ι = 0):** each step turns the frame by 70.53°, the tetrahedral angle
+  arccos(1/3). Five steps reach 352.64°: near closure, with a gap of 7.36° that never closes.
+- **The revealed counts are the step's return times:** the continued fraction of 70.53°/360° is
+  [0; 5, 9, 1, 1, 2, 2], so the closure step counts are 5, 46, 51, 97, 245, 587, …. Which one
+  appears depends on the resolution: 5 at coarse ε, then 51, 97 and 245 as ε shrinks.
+- **With continuous turning ι:** the first-closure count forms a fan of plateaus (5, 4, 3, 2, …)
+  between regions that close only at ever larger counts.
+- **Finer resolution:** a growing share of ι never closes within 400 steps (24% at ε = 0.01 for
+  orientation, 62% for the full 3-sphere).
+- **The full 3-sphere return needs twice the steps in places** (5 → 10).
