@@ -1,4 +1,4 @@
-# The journey so far (remembered shape of the first session)
+# The journey so far (remembered shape of earlier sessions)
 
 What follows is what was judged worth keeping. Everything else became "not this"; the full
 transcript of that session existed outside this file and is not carried forward.
@@ -41,6 +41,17 @@ transcript of that session existed outside this file and is not carried forward.
     others stabilise and orbit; memory as resistance to change relative to change; forgetting as
     what remembering leaves out.
 
+11. **Closed branching and the circle (second session).** Forms of 1 as trees of tips (where a
+    branch stops) and joints (where a reciprocal is recovered); asymmetric branching is the general
+    case; with grouping paused, closure shows only as matching shares, and a bracket is a
+    closure's boundary. Division is a circle: 1/z flips size across the unit circle and mirrors
+    phase, a half-turn of the sphere about the axis of self through 1 and -1. Degeneracy as loss
+    of history (1/1 = 1) at 0, 1 and infinity; the pair (top, bottom) remembers one more bit than
+    the value. The shell with holes at the poles (a cylinder or torus with seams): a dweller rolls
+    continuously while an outside observer sees two sign flips; a carried reflection with a lag
+    gives the infinitely thin hole a duration, and the dweller's observation is the interference
+    of its leading edge and lagging reflection. See `results/closure_and_inversion.md`.
+
 ## What ran aground (keep, so it is not repeated)
 
 - "Primes are an artifact of digits": primality does not depend on the base; it needs a unit and
@@ -50,6 +61,11 @@ transcript of that session existed outside this file and is not carried forward.
 - Cube roots do not need a new imaginary unit (all roots live in the complex plane); but 3D phase
   needs roll, and with roll it works.
 - "A prime written in its own base is 10" says nothing: every n is 10 in base n.
+- Counting the numerator 1s as slots that branch (they are the joints); the "odd count" result
+  came from it.
+- Finding closures by evaluating trees and filtering on value 1: closure must be carried by the
+  form, not found by arithmetic.
+- "The ends of the size axis cannot be reached": a compacting map makes 0 and infinity places.
 
 ## Open threads
 
@@ -58,6 +74,9 @@ transcript of that session existed outside this file and is not carried forward.
 - A lineage zeta from closed lineages under the owner's rules.
 - Information cost of finite-resolution return; moiré (twisted lattice) physics as a test bed.
 - A number module: chord of prime clocks + magnitude clock + rotating memory with levels.
+- Closure as phase balance across levels of a branching tree (open water; literature check).
+- What gives the carried mirror its own phase; whether the lag changes at the edge.
+- n branches out and n^2 tips filling the disc: coincidence of the symmetric case or a thread.
 
 ## Pages (artifacts) built in the first session
 

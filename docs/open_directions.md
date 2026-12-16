@@ -46,3 +46,13 @@ Caution: analog has its own limits (noise, chaos); whether it can do more than d
 Coupled-winding colour view (phase-coloured tori, open seams, the climb level by level) with loop
 detection: which lineages rest, which turn inward (and whether the loop is prime, not a smaller
 loop repeated), which run on.
+
+## Direction 3: closure, inversion and the dweller (second session)
+
+- Division as a half-turn about the axis of self; inside and outside swap through the circle.
+- The shell with holes at the poles: sign lives in presentation, seen only from outside.
+- A self with extent (leading edge and lagging reflection) can perceive holes that a point
+  passes unaware. Open: where the mirror's own phase comes from; what the lag does at the edge;
+  whether the loop count can be read from the interference.
+- Possible build: a page where a dweller and its reflection roll over the shell and the
+  interference is shown, with the holes appearing as dark intervals.
