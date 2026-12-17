@@ -52,7 +52,7 @@ transcript of that session existed outside this file and is not carried forward.
     gives the infinitely thin hole a duration, and the dweller's observation is the interference
     of its leading edge and lagging reflection. Three levels of memory about the turn: the value
     (none), the pair under division as a turn (a factor i per division, mod 4), and the dweller
-    with extent (level 3, the full count). See `results/closure_and_inversion.md`.
+    with extent (level 3, the full count). "Memory is the inherited geometry of possibility." See `results/closure_and_inversion.md`.
 
 ## What ran aground (keep, so it is not repeated)
 
