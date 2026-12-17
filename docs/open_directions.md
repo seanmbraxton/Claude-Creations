@@ -56,3 +56,9 @@ loop repeated), which run on.
   whether the loop count can be read from the interference.
 - Possible build: a page where a dweller and its reflection roll over the shell and the
   interference is shown, with the holes appearing as dark intervals.
+
+## Direction 4: puncturing as a phase relation
+
+- Membrane puncturing in 3+1D (arXiv:2612.25299) as the owner's vortex spawning along the normal.
+- Open: whether holes keep a record (phase around the loop); whether phase relations beyond the
+  energy resonance decide puncturing; whether emitted-light handedness can read any of it.

@@ -54,6 +54,13 @@ transcript of that session existed outside this file and is not carried forward.
     (none), the pair under division as a turn (a factor i per division, mod 4), and the dweller
     with extent (level 3, the full count). "Memory is the inherited geometry of possibility." See `results/closure_and_inversion.md`.
 
+12. **Vortices meet a 3+1D experiment.** A 3+1D lattice gauge-theory run on trapped ions
+    (arXiv:2612.25299) shows the shapes of the first session's vortex rules: strings ending on
+    point pairs, closed flux loops, and a surface punctured by a loop-bounded hole, a channel only
+    the extra dimension opens. The owner reached these by intuition and phase-relational geometry;
+    the paper by examining an established model. The owner: puncturing is a phase relation (the
+    paper's resonance condition fits). See `results/vortices_and_3d_gauge.md`.
+
 ## What ran aground (keep, so it is not repeated)
 
 - "Primes are an artifact of digits": primality does not depend on the base; it needs a unit and
