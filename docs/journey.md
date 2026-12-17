@@ -92,5 +92,6 @@ transcript of that session existed outside this file and is not carried forward.
 Torus Observer, Four-Flag Tetrahedron, Spike and Horn, Surface Vortices, Curved Successions,
 Vortex Lineage, Dual Families, Charge Compass, Twist Resolution, Split Interference, Seams and
 Tones, Jump Journey, Seam Passage, Lineage Disk, Noncommutative Lineage, Living Rules, Rule Garden,
-Contrast World, Own Time / Own Place, Ring Relations, Relation Field. Their sources are in
+Contrast World, Own Time / Own Place, Ring Relations, Relation Field; second session: Branching
+Closure (`viewer/branching_closure.html`). Their sources are in
 `viewer/`.

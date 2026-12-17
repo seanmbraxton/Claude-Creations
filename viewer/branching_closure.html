@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branching closure</title>
+<meta name="claude:search" content="An interactive tree of branching forms of 1, such as 1/(1/(1+1)+1/(1+1)), where tips are unit objects with a phase and joints take the reciprocal of the sum of their branches. Set the number of branches and the depth, open any tip into a new closure, turn tip phases, and choose how each node is shown: value, unreduced pair, rotor or spin exponent. Phase-coloured nodes on a white or dark ground with a live readout of whether the tree still closes to 1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1216);--panel:light-dark(#f2f4f7,#181c22);--ink:light-dark(#121820,#e6e9ee);
+  --muted:light-dark(#566170,#97a1ae);--line:light-dark(#d5dae1,#2c333c);--acc:light-dark(#d0193f,#ff5a7a);
+  --joint:light-dark(#121820,#e6e9ee);--ok:light-dark(#0b7a4b,#3ccf8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:18px max(16px,4vw)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,46px)/1.05 "IBM Plex Sans Condensed","Arial Narrow",sans-serif;margin:0 0 6px}
+h2{font:600 18px/1.2 "IBM Plex Sans Condensed","Arial Narrow",sans-serif;margin:0 0 8px}
+p{margin:0}
+.lede{color:var(--muted);max-width:70ch}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}}
+.verdict{font:600 clamp(22px,3.4vw,30px)/1.1 "IBM Plex Sans Condensed",sans-serif}
+.verdict.ok{color:var(--ok)}.verdict.off{color:var(--acc)}
+.figs{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:14px;margin-top:6px}
+.figs b{color:var(--ink);font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+select,input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px}
+input[type=range]{width:min(260px,70vw);min-height:44px;accent-color:var(--acc)}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.stage{background:var(--panel);border-block:1px solid var(--line)}
+.scroll{overflow-x:auto}
+svg#tree{display:block;margin:0 auto;touch-action:manipulation}
+.edge{stroke:var(--line);stroke-width:2}
+.jring{fill:var(--bg);stroke:var(--joint);stroke-width:2.5}
+.grp{fill:var(--bg);stroke:var(--muted);stroke-width:2;stroke-dasharray:4 3}
+.jtxt{fill:var(--joint);font:600 13px "IBM Plex Mono",monospace;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lab{fill:var(--ink);font:13px "IBM Plex Mono",monospace;text-anchor:middle;pointer-events:none}
+.sel{fill:none;stroke:var(--acc);stroke-width:3}
+.rotor{stroke:#fff;stroke-width:2.5;stroke-linecap:round;pointer-events:none}
+.node{cursor:pointer}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:800px){.panel{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.facts dt{color:var(--muted)}.facts dd{margin:0;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}
+.note{color:var(--muted);font-size:14px;margin-top:10px;max-width:70ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Branching closure</h1>
+      <p class="lede">Tips are unit objects with a phase. Each joint takes the reciprocal of the sum of its branches. Tap any node to open it, turn it, or change how it is shown.</p>
+    </div>
+    <div>
+      <div id="verdict" class="verdict">Root reads 1</div>
+      <div class="figs" id="figs"></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <label>Preset<select id="preset">
+      <option value="c2">1/(1/(1+1)+1/(1+1))</option>
+      <option value="c3">Three-way: 1/(1/(1+1+1)×3)</option>
+      <option value="i3">Three-way at a quarter turn (1+i−i)</option>
+      <option value="asym">Asymmetric six tips</option>
+      <option value="sym">Symmetric: choose branches and depth</option>
+    </select></label>
+    <label>Branches<input id="n" type="number" min="2" max="5" value="2"></label>
+    <label>Depth<input id="depth" type="number" min="1" max="3" value="1"></label>
+    <label>Show at nodes<select id="rep">
+      <option value="value">Value</option>
+      <option value="pair">Unreduced pair</option>
+      <option value="rotor">Rotor (phase, size)</option>
+      <option value="spin">Spin (exponent ±1)</option>
+      <option value="none">Nothing</option>
+    </select></label>
+    <label>Reciprocal on pairs<select id="mode">
+      <option value="turn">Turn (top, bottom) → (i·bottom, i·top)</option>
+      <option value="jump">Jump (top, bottom) → (bottom, top)</option>
+    </select></label>
+    <button id="build" type="button">Build</button>
+    <button id="undo" type="button">Undo</button>
+  </div>
+  <div class="ctl">
+    <label>Twist α (inner spread tied to outer rotation): <span id="alphaTxt" class="num">0</span>
+      <input id="alpha" type="range" min="0" max="360" step="1" value="0"></label>
+    <p class="note" style="margin:0">Twist sets every closure's tips to the same angle set its branches are rotated by. The root stays exactly 1 until the tips spread evenly and a branch sums to zero: the hole.</p>
+  </div>
+</div></header>
+
+<section class="stage"><div class="scroll" id="sc"><svg id="tree" role="img" aria-label="Branching tree of the current form of 1"></svg></div></section>
+
+<section class="band"><div class="wrap panel">
+  <div>
+    <h2 id="selTitle">Selected node</h2>
+    <dl class="facts" id="facts"></dl>
+  </div>
+  <div>
+    <h2>Change this node</h2>
+    <div id="edit"></div>
+    <p class="note">Spin is the node's exponent in the whole expression: +1 when it ends up in a numerator, −1 in a denominator, set by how many joints sit above it. A group (dashed) adds its branches without taking a reciprocal, so grouping can be paused or restored.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2;
+// complex numbers as [re, im]
+const C=(r,i=0)=>[r,i],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const inv=a=>{const d=a[0]*a[0]+a[1]*a[1];return d===0?[Infinity,0]:[a[0]/d,-a[1]/d]};
+const cis=t=>[Math.cos(t),Math.sin(t)],abs=a=>Math.hypot(a[0],a[1]),arg=a=>Math.atan2(a[1],a[0]);
+const I=[0,1];
+
+let st={tree:null,sel:[],rep:'value',mode:'turn',alpha:0,preset:'c2',n:2,depth:1};
+const hist=[];
+let hole=false,lastW=0;
+
+const tip=(ph=0)=>({k:'t',ph});
+const J=kids=>({k:'j',kids});
+function closure(n,d){return J(Array.from({length:n},()=>J(Array.from({length:n},()=>d>1?closure(n,d-1):tip()))))}
+function presetTree(p){
+  if(p==='c2')return closure(2,1);
+  if(p==='c3'||p==='i3')return closure(3,1);
+  if(p==='asym')return J([J([tip(),tip(),tip()]),J([tip(),J([tip(),tip()])])]);
+  return closure(st.n,st.depth);
+}
+// twist: a closure is a joint whose kids are joints holding exactly as many tips as there are kids
+function isClosure(nd){return nd.k==='j'&&nd.kids.length>1&&nd.kids.every(b=>b.k==='j'&&b.kids.length===nd.kids.length&&b.kids.every(t=>t.k==='t'))}
+function twist(nd,a){
+  if(!nd||nd.k==='t')return;
+  if(isClosure(nd)){
+    const n=nd.kids.length,A=Array.from({length:n},(_,j)=>(j-(n-1)/2)*a);
+    nd.kids.forEach((b,k)=>b.kids.forEach((t,j)=>t.ph=A[j]-A[k]));
+  } else nd.kids.forEach(c=>twist(c,a));
+}
+// evaluate: value, unreduced pair, joints above handled at draw time
+function ev(nd){
+  if(nd.k==='t'){const v=cis(nd.ph);nd.v=v;nd.p=[v,C(1)];return}
+  nd.kids.forEach(ev);
+  let s=C(0),pt=nd.kids[0].p[0],pb=nd.kids[0].p[1];
+  nd.kids.forEach(c=>s=add(s,c.v));
+  for(const c of nd.kids.slice(1)){pt=add(mul(pt,c.p[1]),mul(c.p[0],pb));pb=mul(pb,c.p[1])}
+  if(nd.k==='g'){nd.v=s;nd.p=[pt,pb]}
+  else{const m=abs(s);if(m<1e-9){hole=true;nd.v=[Infinity,0]}else nd.v=isFinite(m)?inv(s):C(0);nd.p=st.mode==='turn'?[mul(I,pb),mul(I,pt)]:[pb,pt]}
+}
+const get=path=>path.reduce((nd,i)=>nd.kids[i],st.tree);
+function count(nd,o={t:0,j:0,g:0,ph:0}){if(nd.k==='t'){o.t++;o.ph+=nd.ph}else{o[nd.k]++;nd.kids.forEach(c=>count(c,o))}return o}
+
+const r3=x=>{const a=Math.abs(x);if(a<5e-10)return'0';if(a>=1e5||a<1e-3)return x.toExponential(2);return String(+x.toFixed(3))};
+function fc(z){if(!isFinite(z[0])||!isFinite(z[1]))return'∞';const re=r3(z[0]),im=r3(z[1]);if(im==='0')return re;if(re==='0')return(im==='1'?'':im==='-1'?'−':im.replace('-','−'))+'i';const s=z[1]<0?'−':'+';const ai=r3(Math.abs(z[1]));return re.replace('-','−')+s+(ai==='1'?'':ai)+'i'}
+const turns=t=>{let x=t/TAU;x=x-Math.round(x);return r3(x)};
+function label(nd,depthJ,rep){
+  if(rep==='none')return'';
+  if(rep==='value')return fc(nd.v);
+  if(rep==='pair')return'('+fc(nd.p[0])+', '+fc(nd.p[1])+')';
+  if(rep==='rotor')return'∠'+turns(arg(nd.v))+' |'+r3(abs(nd.v))+'|';
+  return depthJ%2?'↓ −1':'↑ +1';
+}
+
+const NS='http://www.w3.org/2000/svg';
+function draw(){
+  hole=false;ev(st.tree);
+  const svg=$('tree');
+  // layout by leaf order
+  let leaf=0,maxD=0;const items=[];
+  (function lay(nd,d,path,jAbove){
+    maxD=Math.max(maxD,d);
+    let x;
+    if(nd.k==='t'){x=leaf++}
+    else{const xs=nd.kids.map((c,i)=>lay(c,d+1,path.concat(i),jAbove+(nd.k==='j'?1:0)));x=(xs[0]+xs[xs.length-1])/2}
+    items.push({nd,d,x,path,jAbove});return x;
+  })(st.tree,0,[],0);
+  const gap=st.rep==='pair'?118:st.rep==='rotor'?92:st.rep==='none'?40:70;
+  const W=Math.max($('sc').clientWidth||600,leaf*gap+40),H=(maxD+1)*96+40;
+  const ox=(W-(leaf-1)*gap)/2;
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const X=it=>ox+it.x*gap,Y=it=>36+it.d*96;
+  const byPath=new Map(items.map(it=>[it.path.join(','),it]));
+  let s='';
+  for(const it of items){if(it.path.length){const p=byPath.get(it.path.slice(0,-1).join(','));s+=`<line class="edge" x1="${X(p)}" y1="${Y(p)}" x2="${X(it)}" y2="${Y(it)}"/>`}}
+  const selKey=st.sel.join(',');
+  for(const it of items){
+    const x=X(it),y=Y(it),nd=it.nd,key=it.path.join(',');
+    const rep=nd.rep||st.rep;
+    // a node's own spin: tips count joints above; joints count joints above plus themselves when shown in the whole
+    const spinJ=it.jAbove;
+    s+=`<g class="node" data-p="${key}" tabindex="0" role="button" aria-label="${nd.k==='t'?'tip':nd.k==='g'?'group':'joint'} ${key||'root'}">`;
+    if(nd.k==='t'){
+      const hue=((nd.ph/TAU)*360%360+360)%360;
+      s+=`<circle cx="${x}" cy="${y}" r="15" fill="hsl(${hue.toFixed(0)} 75% 45%)"/>`;
+      s+=`<line class="rotor" x1="${x}" y1="${y}" x2="${(x+11*Math.cos(nd.ph)).toFixed(1)}" y2="${(y-11*Math.sin(nd.ph)).toFixed(1)}"/>`;
+    } else {
+      s+=`<circle class="${nd.k==='g'?'grp':'jring'}" cx="${x}" cy="${y}" r="17"/><text class="jtxt" x="${x}" y="${y}">${nd.k==='g'?'Σ':'1/Σ'}</text>`;
+    }
+    if(key===selKey)s+=`<circle class="sel" cx="${x}" cy="${y}" r="22"/>`;
+    const lb=label(nd,spinJ,rep);
+    if(lb)s+=`<text class="lab" x="${x}" y="${y+36}">${lb.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`;
+    s+='</g>';
+  }
+  svg.innerHTML=s;
+  if(W!==lastW){lastW=W;const sc=$('sc');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2}
+  // header readout
+  const v=st.tree.v,o=count(st.tree),dev=abs(add(v,C(-1)));
+  const vd=$('verdict');
+  if(hole||!isFinite(v[0])||!isFinite(v[1])||!isFinite(dev)){vd.textContent='A branch sums to zero: the hole';vd.className='verdict off'}
+  else if(dev<1e-9){vd.textContent='Root reads exactly 1';vd.className='verdict ok'}
+  else{vd.textContent='Root reads '+fc(v);vd.className='verdict off'}
+  const lam=st.tree.p[0];
+  $('figs').innerHTML=[['Tips',o.t],['Joints',o.j],['Groups',o.g],['|root − 1|',isFinite(dev)?r3(dev):'∞'],['Root pair top',fc(lam)],['Turn phase','i^'+o.j],['Mean tip phase','∠'+turns(o.t?o.ph/o.t:0)]].map(([a,b])=>`<span>${a} <b class="num">${String(b).replace(/</g,'&lt;')}</b></span>`).join('');
+  panel(byPath.get(selKey)||items.find(i=>!i.path.length));
+  $('alphaTxt').textContent=st.alpha+'°';
+  window.claude?.hot?.snapshot?.(()=>({tree:st.tree&&strip(st.tree),sel:st.sel,rep:st.rep,mode:st.mode,alpha:st.alpha,preset:st.preset,n:st.n,depth:st.depth}));
+}
+function strip(nd){return nd.k==='t'?{k:'t',ph:nd.ph,...(nd.rep?{rep:nd.rep}:{})}:{k:nd.k,kids:nd.kids.map(strip),...(nd.rep?{rep:nd.rep}:{})}}
+
+function panel(it){
+  const nd=it.nd,kind=nd.k==='t'?'Tip':nd.k==='g'?'Group':'Joint';
+  $('selTitle').textContent=kind+(it.path.length?' at '+it.path.map(i=>i+1).join('.'):' (root)');
+  const rows=[['Value',fc(nd.v)],['Unreduced pair','('+fc(nd.p[0])+', '+fc(nd.p[1])+')'],['Rotor','∠'+turns(arg(nd.v))+' turn, size '+r3(abs(nd.v))],['Spin in the whole',it.jAbove%2?'↓ −1 (denominator)':'↑ +1 (numerator)'],['Joints above',it.jAbove]];
+  if(nd.k==='t')rows.splice(1,0,['Phase','∠'+turns(nd.ph)+' turn']);
+  $('facts').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd class="num">${String(b).replace(/</g,'&lt;')}</dd>`).join('');
+  let h='';
+  if(nd.k==='t'){
+    h+=`<label>Phase of this tip: <span class="num" id="phTxt">${Math.round(nd.ph*180/Math.PI)}°</span><input id="ph" type="range" min="-180" max="180" step="1" value="${Math.round(nd.ph*180/Math.PI)}"></label>`;
+    h+=`<div class="row"><label>Open into<select id="openN">${[2,3,4].map(k=>`<option value="${k}">${k}-way closure</option>`).join('')}</select></label><button id="open" type="button">Open tip</button></div>`;
+  } else {
+    h+=`<div class="row"><button id="addB" type="button">Add a tip branch</button><button id="remB" type="button" ${nd.kids.length<3?'disabled':''}>Remove last branch</button>`;
+    if(it.path.length)h+=`<button id="collapse" type="button">Collapse to a tip</button><button id="toggleG" type="button">${nd.k==='g'?'Make it a joint (1/Σ)':'Pause grouping (Σ only)'}</button>`;
+    h+='</div>';
+  }
+  h+=`<div class="row"><label>Show this node as<select id="nrep"><option value="">Same as all nodes</option>${['value','pair','rotor','spin','none'].map(r=>`<option value="${r}" ${nd.rep===r?'selected':''}>${{value:'Value',pair:'Unreduced pair',rotor:'Rotor',spin:'Spin',none:'Nothing'}[r]}</option>`).join('')}</select></label></div>`;
+  $('edit').innerHTML=h;
+  const path=it.path;
+  const on=(id,ev,f)=>{const e=$(id);if(e)e.addEventListener(ev,f)};
+  on('ph','input',e=>{if(!e.target._pushed){push();e.target._pushed=1}get(path).ph=+e.target.value*Math.PI/180;draw()});
+  on('open','click',()=>{push();setAt(path,closure(+$('openN').value,1));draw()});
+  on('addB','click',()=>{push();get(path).kids.push(tip());draw()});
+  on('remB','click',()=>{push();get(path).kids.pop();draw()});
+  on('collapse','click',()=>{push();setAt(path,tip());draw()});
+  on('toggleG','click',()=>{push();const n=get(path);n.k=n.k==='g'?'j':'g';draw()});
+  on('nrep','change',e=>{push();const n=get(path);if(e.target.value)n.rep=e.target.value;else delete n.rep;draw()});
+}
+function setAt(path,nd){if(!path.length){st.tree=nd;return}get(path.slice(0,-1)).kids[path[path.length-1]]=nd}
+function push(){hist.push(JSON.stringify(strip(st.tree)));if(hist.length>60)hist.shift();$('undo').disabled=false}
+function build(){
+  st.preset=$('preset').value;st.n=Math.min(5,Math.max(2,+$('n').value||2));st.depth=Math.min(3,Math.max(1,+$('depth').value||1));
+  if(st.preset==='sym'&&st.n**(2*st.depth)>256){st.depth=Math.max(1,Math.floor(Math.log(256)/(2*Math.log(st.n))));$('depth').value=st.depth}
+  st.tree=presetTree(st.preset);st.sel=[];
+  st.alpha=st.preset==='i3'?90:+$('alpha').value;if(st.preset==='i3')$('alpha').value=90;
+  twist(st.tree,st.alpha*Math.PI/180);draw();
+}
+$('build').addEventListener('click',()=>{push();build()});
+$('preset').addEventListener('change',()=>{push();if($('preset').value!=='i3'){$('alpha').value=0}build()});
+$('alpha').addEventListener('input',e=>{st.alpha=+e.target.value;twist(st.tree,st.alpha*Math.PI/180);draw()});
+$('rep').addEventListener('change',e=>{st.rep=e.target.value;draw()});
+$('mode').addEventListener('change',e=>{st.mode=e.target.value;draw()});
+$('undo').addEventListener('click',()=>{const s=hist.pop();if(s){st.tree=JSON.parse(s);st.sel=[];draw()}$('undo').disabled=!hist.length});
+$('tree').addEventListener('click',e=>{const g=e.target.closest('.node');if(!g)return;st.sel=g.dataset.p?g.dataset.p.split(',').map(Number):[];draw()});
+$('tree').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.node');if(!g)return;e.preventDefault();st.sel=g.dataset.p?g.dataset.p.split(',').map(Number):[];draw();document.querySelector(`.node[data-p="${g.dataset.p}"]`)?.focus()});
+const ro=new ResizeObserver(()=>st.tree&&draw());ro.observe($('sc'));
+$('undo').disabled=true;
+function start(d){
+  if(d&&d.tree){Object.assign(st,d);['rep','mode','preset'].forEach(k=>$(k).value=st[k]);$('n').value=st.n;$('depth').value=st.depth;$('alpha').value=st.alpha;draw()}
+  else build();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
