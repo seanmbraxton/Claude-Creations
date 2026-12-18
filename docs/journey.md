@@ -61,6 +61,13 @@ transcript of that session existed outside this file and is not carried forward.
     the paper by examining an established model. The owner: puncturing is a phase relation (the
     paper's resonance condition fits). See `results/vortices_and_3d_gauge.md`.
 
+13. **Qubits as arithmetic objects.** The dweller's extent as ln(lead/lag) that counts turns about
+    holes, and the lag that rings like a chime at each passage; nested division as a chord of
+    clocks; the owner's ion protocol Ent(A,B) then G(F(A), P(B), tau); flips as eversions that keep
+    handedness; branches as the world seen from each object (relative phase tables that close only
+    when consistent); the qubit as a signed 1 whose base grows with entanglement while its partner
+    makes the coupled phase readable as a differential. See `results/qubits_as_arithmetic.md`.
+
 ## What ran aground (keep, so it is not repeated)
 
 - "Primes are an artifact of digits": primality does not depend on the base; it needs a unit and
@@ -74,6 +81,8 @@ transcript of that session existed outside this file and is not carried forward.
   came from it.
 - Finding closures by evaluating trees and filtering on value 1: closure must be carried by the
   form, not found by arithmetic.
+- "The phase gathered at a pass is always pi, whatever the lag": a wobble adds whole turns and a
+  long lag misses them.
 - "The ends of the size axis cannot be reached": a compacting map makes 0 and infinity places.
 
 ## Open threads

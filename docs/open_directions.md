@@ -62,3 +62,10 @@ loop repeated), which run on.
 - Membrane puncturing in 3+1D (arXiv:2612.25299) as the owner's vortex spawning along the normal.
 - Open: whether holes keep a record (phase around the loop); whether phase relations beyond the
   energy resonance decide puncturing; whether emitted-light handedness can read any of it.
+
+## Direction 5: arithmetic of interacting objects
+
+- Qubits as signed 1s; branching as entangling; closure as consistency of relative phases.
+- Open: does a loop mismatch among relative phases behave like the owner's vortex; how branching
+  ratios record complex phase relations; whether the ion protocol's fringe (and the emitted
+  light's handedness) can read passages and history.
